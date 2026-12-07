@@ -140,6 +140,10 @@ if (combobox) {
 
 The runtime bundle is optional and side-effect-free. Import the aggregate
 `@wpmoo/ui/moo-ui.js` entrypoint, or import only the component module you use.
+Host adapters import the component modules (`@wpmoo/ui/combobox.js` and so on),
+so a page loads only the components it uses. The aggregate bundles its own
+copies, so a page that also imports it loads those components twice, and the
+two copies do not share instances.
 Chart consumers install the optional peer explicitly (other components need no Chart dependency):
 
 ```sh

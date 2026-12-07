@@ -3,6 +3,20 @@
 This file records package-surface decisions that are intentionally broader
 than one component page.
 
+## Adapter Runtime Loading
+
+Each optional component has its own ESM entrypoint (`combobox.js`,
+`datatable.js`, `sidebar.js` and so on), and that module is the canonical one.
+Host adapters (Astro, Odoo, PHP) load a component through its own module, only
+on pages that render the component. The aggregate `moo-ui.js` remains for hosts
+that want every component at once. It bundles its own copies of the component
+classes, so its constructors are not the component modules' constructors: an
+instance created through one is not found through the other, and a page that
+loads both carries the shared components twice. Adapters therefore do not mix
+the two for one component. This rule adds no export and needs no release;
+making the aggregate re-export the component modules, so both share one
+instance registry, would be a later Core change.
+
 ## 2.3.0 Consent Block
 
 Consent adds the optional `@wpmoo/ui/consent.js` entrypoint with
