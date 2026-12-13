@@ -440,6 +440,11 @@ differences. Never paste implementation markup or styles here.
   JavaScript.
 - Odoo difference: generated item IDs are supported for stable Odoo fixture and
   form composition, while the HTML macro requires explicit item IDs.
+- Choice cards (`variant="cards"`, HTML): the native control leads the card on
+  the label's vertical centre. Each card may carry one square media item:
+  `code`, `icon`, or `image` (`{src, alt}`); an image with empty `alt` is
+  decorative, a non-empty `alt` joins the choice's accessible name. Odoo parity
+  for card media is not yet verified.
 
 ## Switch Contract
 
