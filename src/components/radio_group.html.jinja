@@ -13,13 +13,20 @@
       {% if not item.label | default("", true) | trim %}{{ fail("Radio Group item label is required") }}{% endif %}
       {% set code = item.code | default("", true) | trim | upper %}
       {% if cards and code and (code | length > 3 or not code.isalpha()) %}{{ fail("Radio Group card code must contain 1 to 3 letters") }}{% endif %}
-      {% if cards and code and item.icon | default("", true) %}{{ fail("Radio Group card accepts either code or icon") }}{% endif %}
+      {% set image = item.image | default(none, true) %}
+      {% if cards and ((code and item.icon | default("", true)) or (image and (code or item.icon | default("", true)))) %}{{ fail("Radio Group card accepts one of code, icon or image") }}{% endif %}
+      {% if cards and image and not image.src | default("", true) | trim %}{{ fail("Radio Group card image src is required") }}{% endif %}
+      {% set image_alt = image.alt | default("", true) | trim if image else "" %}
       {% set has_description = item.description is defined and item.description %}
       <div class="form-check{% if cards %} form-check-card{% if not show_control %} form-check-card--no-control{% endif %}{% elif reverse %} form-check-reverse{% endif %}">
-        <input class="form-check-input{% if cards and not show_control %} visually-hidden{% endif %}{% if invalid %} is-invalid{% endif %}" type="radio" name="{{ name }}" id="{{ item.id }}"{% if item.value is defined %} value="{{ item.value }}"{% endif %}{% if item.checked is defined and item.checked %} checked{% endif %}{% if item.disabled is defined and item.disabled %} disabled{% endif %}{% if required %} required{% endif %}{% if invalid %} aria-invalid="true"{% endif %}{% if cards %} aria-labelledby="{{ item.id }}-label"{% endif %}{% if has_description or has_feedback %} aria-describedby="{% if has_description %}{{ item.id }}-description{% endif %}{% if has_description and has_feedback %} {% endif %}{% if has_feedback %}{{ feedback_id }}{% endif %}"{% endif %}>
+        <input class="form-check-input{% if cards and not show_control %} visually-hidden{% endif %}{% if invalid %} is-invalid{% endif %}" type="radio" name="{{ name }}" id="{{ item.id }}"{% if item.value is defined %} value="{{ item.value }}"{% endif %}{% if item.checked is defined and item.checked %} checked{% endif %}{% if item.disabled is defined and item.disabled %} disabled{% endif %}{% if required %} required{% endif %}{% if invalid %} aria-invalid="true"{% endif %}{% if cards %} aria-labelledby="{% if image_alt %}{{ item.id }}-media {% endif %}{{ item.id }}-label"{% endif %}{% if has_description or has_feedback %} aria-describedby="{% if has_description %}{{ item.id }}-description{% endif %}{% if has_description and has_feedback %} {% endif %}{% if has_feedback %}{{ feedback_id }}{% endif %}"{% endif %}>
         {% if cards %}
         <label class="form-check-label" for="{{ item.id }}">
-          {% if code or item.icon | default("", true) %}
+          {% if image %}
+          <span class="form-check-card-media"{% if not image_alt %} aria-hidden="true"{% endif %}>
+            <img src="{{ image.src }}" alt="{{ image_alt }}"{% if image_alt %} id="{{ item.id }}-media"{% endif %} loading="lazy" decoding="async">
+          </span>
+          {% elif code or item.icon | default("", true) %}
           <span class="form-check-card-media" aria-hidden="true">
             {% if item.icon | default("", true) %}{{ render_icon(item.icon, "inline-start") }}{% else %}<span>{{ code }}</span>{% endif %}
           </span>

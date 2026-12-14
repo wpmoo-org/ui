@@ -1034,7 +1034,8 @@ report("line-area-hover-points", {{ reportByType }});
         self,
     ) -> None:
         raw_options = (
-            '{"indexAxis":"y","plugins":{"legend":{"display":false}},'
+            '{"indexAxis":"y","plugins":{"legend":{"display":false},'
+            '"customId":{"constructor":{"enabled":true},"keep":[{"prototype":1,"ok":2}]}},'
             '"__proto__":{"polluted":"yes"},'
             '"constructor":{"prototype":{"polluted":"yes"}},'
             '"prototype":{"polluted":"yes"}}'
@@ -1054,6 +1055,32 @@ const instance = MooChart.getOrCreateInstance(root, {{
     }},
   }},
 }});
+class NativeImage {{}}
+const image = new NativeImage();
+const shared = {{ size: 2 }};
+const sparse = [];
+sparse[2] = "c";
+const looped = {{ shared, again: shared, sparse }};
+looped.self = looped;
+const native = MooChart.getOrCreateInstance(makeRoot({{
+  "data-chart": "line",
+  "data-chart-data": {json.dumps(VALID_DATA)},
+}}), {{
+  options: {{
+    elements: {{ point: {{ pointStyle: image }} }},
+    plugins: {{ looped }},
+  }},
+}});
+// chart.options resolves through Chart.js proxies; config.options is the
+// object MooChart passed in.
+const nativeOptions = native.chart.config.options;
+const nativeLooped = nativeOptions.plugins.looped;
+const nativeReport = {{
+  imageKept: nativeOptions.elements.point.pointStyle === image,
+  sharedKept: nativeLooped.shared === nativeLooped.again,
+  cycleKept: nativeLooped.self === nativeLooped,
+  sparseKept: nativeLooped.sparse.length === 3 && !(0 in nativeLooped.sparse) && nativeLooped.sparse[2] === "c",
+}};
 report("safe-options", {{
   indexAxis: instance.chart.options.indexAxis,
   legendDisplay: instance.chart.options.plugins.legend.display,
@@ -1070,6 +1097,12 @@ report("safe-options", {{
     instance.chart.options,
     "__proto__",
   ),
+  nestedConstructor: Object.prototype.hasOwnProperty.call(
+    instance.chart.options.plugins.customId,
+    "constructor",
+  ),
+  nestedArray: instance.chart.options.plugins.customId.keep,
+  ...nativeReport,
 }});
 """
         )
@@ -1079,6 +1112,12 @@ report("safe-options", {{
         self.assertFalse(case["hasOwnConstructor"])
         self.assertFalse(case["hasOwnPrototype"])
         self.assertFalse(case["hasOwnProto"])
+        self.assertFalse(case["nestedConstructor"])
+        self.assertEqual(case["nestedArray"], [{"ok": 2}])
+        self.assertTrue(case["imageKept"])
+        self.assertTrue(case["sharedKept"])
+        self.assertTrue(case["cycleKept"])
+        self.assertTrue(case["sparseKept"])
 
     def test_reduced_motion_prefers_zero_duration_chart_animation(self) -> None:
         case = self.run_chart_case(

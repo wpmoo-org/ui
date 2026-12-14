@@ -158,6 +158,45 @@ class RadioGroupTests(CatalogTestCase):
         self.assertIn('data-lucide="folder-open"', output)
         self.assertIn('aria-labelledby="workspace-local-label"', output)
 
+    def test_card_images_are_decorative_without_alt(self) -> None:
+        output = self.render_radio_group(
+            'radio_group("trip", "Trip", '
+            '[{"id": "trip-dunes", "label": "Dunes", '
+            '"image": {"src": "/img/dunes.webp", "alt": ""}}], variant="cards")'
+        )
+        self.assertIn(
+            '<span class="form-check-card-media" aria-hidden="true"> '
+            '<img src="/img/dunes.webp" alt="" loading="lazy" decoding="async"> </span>',
+            output,
+        )
+        self.assertIn('aria-labelledby="trip-dunes-label"', output)
+
+    def test_card_image_alt_joins_the_accessible_name(self) -> None:
+        output = self.render_radio_group(
+            'radio_group("trip", "Trip", '
+            '[{"id": "trip-dunes", "label": "Dunes", '
+            '"image": {"src": "/img/dunes.webp", "alt": "Orange sand dunes"}}], variant="cards")'
+        )
+        self.assertIn('aria-labelledby="trip-dunes-media trip-dunes-label"', output)
+        self.assertIn('<span class="form-check-card-media"> <img', output)
+        self.assertIn('alt="Orange sand dunes" id="trip-dunes-media"', output)
+
+    def test_card_images_need_a_source_and_no_other_media(self) -> None:
+        with self.assertRaisesRegex(ValueError, "card image src is required"):
+            self.render_radio_group(
+                'radio_group("trip", "Trip", '
+                '[{"id": "trip-a", "label": "A", "image": {"src": " "}}], variant="cards")'
+            )
+        for other in ('"code": "ACS"', '"icon": "cloud"'):
+            with self.subTest(other=other), self.assertRaisesRegex(
+                ValueError, "accepts one of code, icon or image"
+            ):
+                self.render_radio_group(
+                    'radio_group("trip", "Trip", '
+                    f'[{{"id": "trip-a", "label": "A", {other}, '
+                    '"image": {"src": "/a.webp"}}], variant="cards")'
+                )
+
     def test_card_codes_render_one_to_three_uppercase_letters(self) -> None:
         for code, expected in (("a", "A"), (" art ", "ART"), ("üö", "ÜÖ")):
             with self.subTest(code=code):
@@ -181,7 +220,7 @@ class RadioGroupTests(CatalogTestCase):
                 )
 
     def test_cards_reject_ambiguous_media_and_unknown_variants(self) -> None:
-        with self.assertRaisesRegex(ValueError, "accepts either code or icon"):
+        with self.assertRaisesRegex(ValueError, "accepts one of code, icon or image"):
             self.render_radio_group(
                 'radio_group("category", "Category", '
                 '[{"id": "category-a", "label": "Category", '

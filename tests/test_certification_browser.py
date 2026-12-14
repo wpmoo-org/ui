@@ -3589,7 +3589,7 @@ class CertificationBrowserHarnessTests(unittest.TestCase):
                     self.assertTrue(response.ok)
                     prepare_page(page, case)
 
-                    for name in ('radio-plan-cards', 'radio-workspace-cards', 'radio-category-cards'):
+                    for name in ('radio-plan-cards', 'radio-workspace-cards', 'radio-trip-cards', 'radio-category-cards'):
                         group = page.locator(f'fieldset.radio-group:has(input[name="{name}"])')
                         preview = page.locator(f'.moo-example__preview:has(input[name="{name}"])')
                         self.assertIn('moo-example__preview--narrow', preview.get_attribute('class').split())
@@ -3609,6 +3609,42 @@ class CertificationBrowserHarnessTests(unittest.TestCase):
                         self.assertTrue(geometry['hasWidthLimit'], 'Choice Card Field must have a finite width limit')
                         self.assertLessEqual(geometry['width'], geometry['limit'])
                         self.assertAlmostEqual(geometry['center'], geometry['frameCenter'], delta=0.5)
+
+                    # The control leads the card and shares the label's vertical
+                    # centre; a checked checkbox in a card must not fall back into
+                    # the flow (Core's checked checkbox rule sets position).
+                    page.locator('#radio-plan-plus').evaluate("""input => {
+                        const card = input.closest('.form-check-card').cloneNode(true);
+                        const box = card.querySelector('input');
+                        box.type = 'checkbox';
+                        box.id = 'card-checkbox-probe';
+                        box.removeAttribute('name');
+                        box.checked = true;
+                        card.querySelector('label').htmlFor = box.id;
+                        input.closest('fieldset').append(card);
+                    }""")
+                    placements = page.evaluate("""() => [...document.querySelectorAll('.form-check-card')]
+                        .filter(card => !card.querySelector('.form-check-input').classList.contains('visually-hidden'))
+                        .map(card => {
+                            const input = card.querySelector('.form-check-input').getBoundingClientRect();
+                            const label = card.querySelector('.form-check-label').getBoundingClientRect();
+                            const body = card.querySelector('.form-check-card-media, .form-check-card-content').getBoundingClientRect();
+                            const rtl = getComputedStyle(card).direction === 'rtl';
+                            return {
+                                id: card.querySelector('.form-check-input').id,
+                                inside: input.top >= label.top && input.bottom <= label.bottom,
+                                leads: rtl
+                                    ? input.right <= label.right && input.left >= body.right
+                                    : input.left >= label.left && input.right <= body.left,
+                                offset: (input.top + input.height / 2) - (label.top + label.height / 2),
+                            };
+                        })""")
+                    self.assertIn('card-checkbox-probe', [item['id'] for item in placements])
+                    for placement in placements:
+                        self.assertTrue(placement['inside'], placement)
+                        self.assertTrue(placement['leads'], placement)
+                        self.assertAlmostEqual(placement['offset'], 0, delta=0.5, msg=placement['id'])
+                    page.locator('#card-checkbox-probe').evaluate("box => box.closest('.form-check-card').remove()")
 
                     page.locator('label[for="radio-plan-pro"]').click()
                     expect(page.locator('#radio-plan-pro')).to_be_checked()

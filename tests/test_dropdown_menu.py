@@ -275,6 +275,16 @@ class DropdownMenuTests(CatalogTestCase):
         self.assertNotIn("menuitemcheckbox", output)
         self.assertNotIn('role="checkbox"', output)
 
+    def test_nav_link_trigger_needs_an_accessible_name(self) -> None:
+        call = (
+            '{% from "components/dropdown_menu.html.jinja" import dropdown, dropdown_item %}'
+            '{% call dropdown(LABEL, trigger="nav-link"ARIA) %}{{ dropdown_item("A") }}{% endcall %}'
+        )
+        with self.assertRaisesRegex(ValueError, "needs a label or aria_label"):
+            self.render_template(call.replace("LABEL", '"  "').replace("ARIA", ""))
+        named = self.render_template(call.replace("LABEL", '""').replace("ARIA", ', aria_label="More"'))
+        self.assertIn('aria-label="More"', named)
+
     def test_dropdown_toggle_item_fails_fast_for_missing_label(self) -> None:
         with self.assertRaisesRegex(ValueError, "Dropdown toggle item label is required"):
             self.render_template(

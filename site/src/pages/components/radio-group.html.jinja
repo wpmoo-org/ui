@@ -107,7 +107,7 @@
     {% endset %}
     {{ render_component_example("radio-group", "Radio Group",
       "choice-card", "Choice Card",
-      "Make the whole card clickable while keeping the native radio visible at the trailing edge.",
+      "Make the whole card clickable while keeping the native radio visible at the leading edge, centred on the text.",
       choice_cards,
       preview_class="moo-example__preview--narrow"
     ) }}
@@ -129,6 +129,27 @@
       "choice-card-icon", "Choice Card with Icon",
       "Add a Lucide icon in a square frame beside the label and description. Selected frames use the theme's primary background and foreground. Unavailable cards retain native disabled behavior.",
       icon_cards,
+      preview_class="moo-example__preview--narrow"
+    ) }}
+
+    {% set gallery = root_path ~ "assets/images/gallery/" %}
+    {% set image_cards %}
+      {% call field() %}
+        {{ radio_group(
+          "radio-trip-cards", "Trip destination",
+          [
+            {"id": "radio-trip-valley", "value": "valley", "label": "Green valley", "description": "Easy trails, two days.", "image": {"src": gallery ~ "green-valley-640.webp", "alt": ""}, "checked": true},
+            {"id": "radio-trip-dunes", "value": "dunes", "label": "Dunes", "description": "Desert camp, three days.", "image": {"src": gallery ~ "dunes-640.webp", "alt": ""}},
+            {"id": "radio-trip-lake", "value": "lake", "label": "Misty lake", "description": "Canoe route, four days.", "image": {"src": gallery ~ "misty-lake-640.webp", "alt": ""}}
+          ],
+          variant="cards"
+        ) }}
+      {% endcall %}
+    {% endset %}
+    {{ render_component_example("radio-group", "Radio Group",
+      "choice-card-image", "Choice Card with Image",
+      "Show a photo in the square frame; it fills and is cropped to the frame. With an empty alt the photo is decorative; a non-empty alt joins the label as part of the choice's accessible name.",
+      image_cards,
       preview_class="moo-example__preview--narrow"
     ) }}
 

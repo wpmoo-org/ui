@@ -8,7 +8,10 @@
 {% block font_preload %}{% endblock %}
 
 {% block body %}
-  <main class="moo-block-standalone min-vh-100 bg-body" id="main-content" tabindex="-1">
+  {# A page landmark that precedes the content, such as a site header. #}
+  {% block before_main %}{% endblock %}
+  {# A page with content before main sets main_class so it fits the viewport. #}
+  <main class="moo-block-standalone {% block main_class %}min-vh-100{% endblock %} bg-body" id="main-content" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 {% endblock %}

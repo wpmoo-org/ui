@@ -14,8 +14,14 @@
 .form-check-input[type="checkbox"]:checked:not([role="switch"]) {
   --#{$prefix}form-check-bg-image: none;
 
-  position: relative;
   overflow: hidden;
+}
+
+// The overlay only needs a positioned box. Zero specificity keeps a layout
+// that already positions the input, such as the choice card's absolute
+// control, from being moved back into the flow when it is checked.
+:where(.form-check-input[type="checkbox"]:checked:not([role="switch"])) {
+  position: relative;
 }
 
 .form-check-input[type="checkbox"]:checked:not([role="switch"])::after {
