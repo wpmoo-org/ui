@@ -1104,9 +1104,9 @@ differences. Never paste implementation markup or styles here.
   listbox; disabled options stay visible but inert.
 - Accessibility: the input owns `role="combobox"`, `aria-expanded`,
   `aria-controls`, `aria-autocomplete`, and optional `aria-describedby`.
-  Options own `role="option"`, `aria-selected`, and runtime
-  `aria-current`/`aria-activedescendant` updates. The live region reports
-  filter result changes.
+  Options own `role="option"` and `aria-selected`. At runtime the input's
+  `aria-activedescendant` names the active option, which carries
+  `aria-current`. The live region reports filter result changes.
 - Behavior owner: Odoo owns the scoped interaction because Bootstrap 5.3.3 has
   no Combobox plugin. The interaction owns open/close, filtering, keyboard
   navigation, single/multiple selection, chip removal, clear behavior,
@@ -1408,7 +1408,7 @@ differences. Never paste implementation markup or styles here.
 - `data-chart-options` is an unbounded Chart.js options pass-through constrained
   to JSON objects. It is not a Moo-owned schema; callbacks and functions are not
   serializable in HTML and must use programmatic config. Unsafe keys
-  `__proto__`, `constructor`, and `prototype` are ignored, and programmatic
+  `__proto__`, `constructor`, and `prototype` are ignored at every depth, and programmatic
   `config.options` wins over HTML options.
 - Default dataset colors come from `--moo-chart-1` through `--moo-chart-5`,
   with Bootstrap semantic token fallbacks. Cartesian, radar, scatter, and
@@ -1621,7 +1621,8 @@ silently alter these interactions.
   Button and Dropdown Menu inside the accepted navigation/status wrapper;
   the panel spans the navigation width and long labels wrap. Bootstrap owns
   keyboard disclosure, Escape and menu dismissal; anchors retain native
-  scrolling/history. There is no new component CSS or scroll engine.
+  scrolling/history. Its only component CSS is `scss/components/_toc.scss`
+  (the list border and active marker); there is no scroll engine.
 - Optional ESM: `@wpmoo/ui/table-of-contents.js`, default `TableOfContents`,
   also named on the aggregate. Explicit `getOrCreateInstance`, `getInstance`,
   `refresh` and `dispose`; importing alone does not scan or initialize a host.
