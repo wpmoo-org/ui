@@ -139,6 +139,8 @@
 
 {% macro site_header(id, aria_label, brand, items=[], utility_items=[], breakpoint="lg", surface="default", container="container", menu_label="Menu", close_label="Close", extra_class="") -%}
   {% if id is not string or not id | trim or id.split() | length != 1 %}{{ fail("Site header id is required") }}{% endif %}
+  {# Bootstrap reads data-bs-target as a selector; surrounding space would break it. #}
+  {% if id != id | trim %}{{ fail("Site header id must not have surrounding whitespace") }}{% endif %}
   {% if not aria_label | trim %}{{ fail("Site header aria_label is required") }}{% endif %}
   {% if brand is not mapping or not brand.label | default("", true) | trim %}{{ fail("Site header brand label is required") }}{% endif %}
   {% if brand.logo | default(none) and not brand.logo.src | default("", true) %}{{ fail("Site header logo requires src") }}{% endif %}

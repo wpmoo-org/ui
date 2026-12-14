@@ -14,6 +14,7 @@
   {% if align not in dropdown_alignments %}{{ fail("Unknown dropdown alignment: " ~ align) }}{% endif %}
   {% if trigger not in dropdown_triggers %}{{ fail("Unknown dropdown trigger: " ~ trigger) }}{% endif %}
   {% if trigger == "button" and (active or disabled) %}{{ fail("Dropdown active and disabled require trigger=nav-link") }}{% endif %}
+  {% if trigger == "nav-link" and not label | string | trim and not aria_label | trim %}{{ fail("Dropdown nav-link trigger needs a label or aria_label") }}{% endif %}
   {% set items %}{{ caller() | trim | safe }}{% endset %}
   {% if trigger == "nav-link" %}
     <li class="nav-item dropdown{% if extra_class %} {{ extra_class }}{% endif %}">
