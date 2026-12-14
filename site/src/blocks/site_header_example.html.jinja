@@ -57,8 +57,9 @@
   {% elif kind == "logo" %}{{ render_site_header_logo_example(root_path, id) }}
   {% elif kind == "rtl" %}{{ render_site_header_rtl_example(id) }}
   {% else %}{{ render_site_header_dark_example(root_path, id) }}{% endif %}
-  <main class="container py-4">
+  {# The preview layout owns the page's main landmark; this is its content. #}
+  <div class="container py-4">
     <h1 class="h3">Welcome</h1>
     <p class="text-body-secondary">Resize the frame below the breakpoint to open the drawer with the Menu button.</p>
-  </main>
+  </div>
 {%- endmacro %}

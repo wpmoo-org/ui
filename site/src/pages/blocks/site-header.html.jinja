@@ -18,7 +18,9 @@
     {{ render_block_example("site-header-logo", "Logo and utility row", "An image logo with visible brand text (the image is then decorative), a small utility row above the main row from lg up, and a drawer-only Donate item. In the drawer the main list comes first.", logo, preview_class="moo-example__preview--shell", frame_src=site_href("blocks/previews/site-header-logo.html", root_path), frame_width=1280, frame_height=360, frame_viewports=header_viewports) }}
     {% set dark %}{{ render_site_header_dark_example(root_path) }}{% endset %}
     {{ render_block_example("site-header-dark", "Dark surface", "surface=\"dark\" with the xl breakpoint and a brand mark. The mark follows the dark owner by itself.", dark, preview_class="moo-example__preview--shell", frame_src=site_href("blocks/previews/site-header-dark.html", root_path), frame_width=1280, frame_height=360, frame_viewports=header_viewports) }}
-    {% set rtl %}{{ render_site_header_rtl_example("site-header-rtl") }}{% endset %}
+    {% set rtl %}<div dir="rtl">
+      {{ render_site_header_rtl_example("site-header-rtl") }}
+    </div>{% endset %}
     {{ render_block_example("site-header-rtl", "RTL", "The default header with dir=\"rtl\": spacing, the brand lockup, the actions and the drawer side follow the writing direction.", rtl, preview_class="moo-example__preview--shell", frame_src=site_href("blocks/previews/site-header-rtl.html", root_path), frame_width=1280, frame_height=360, frame_viewports=header_viewports) }}
     <section class="moo-example" aria-labelledby="site-header-notes-title" data-moo-component-guide>
       <h2 class="h4" id="site-header-notes-title" data-toc-label="Notes">Notes</h2>
