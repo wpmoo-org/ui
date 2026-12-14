@@ -781,13 +781,22 @@ function optionEntries(value) {
   );
 }
 
+// Unsafe keys are dropped at every depth, also where no default exists.
+function safeOptionValue(value) {
+  if (Array.isArray(value)) return value.map(safeOptionValue);
+  if (!isPlainObject(value)) return value;
+  return Object.fromEntries(
+    optionEntries(value).map(([key, entry]) => [key, safeOptionValue(entry)]),
+  );
+}
+
 function mergeChartOptions(defaults = {}, overrides = {}) {
   const merged = { ...defaults };
   optionEntries(overrides).forEach(([key, value]) => {
     merged[key] =
       isPlainObject(value) && isPlainObject(defaults[key])
         ? mergeChartOptions(defaults[key], value)
-        : value;
+        : safeOptionValue(value);
   });
   return merged;
 }

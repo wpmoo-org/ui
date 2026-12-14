@@ -1034,7 +1034,8 @@ report("line-area-hover-points", {{ reportByType }});
         self,
     ) -> None:
         raw_options = (
-            '{"indexAxis":"y","plugins":{"legend":{"display":false}},'
+            '{"indexAxis":"y","plugins":{"legend":{"display":false},'
+            '"customId":{"constructor":{"enabled":true},"keep":[{"prototype":1,"ok":2}]}},'
             '"__proto__":{"polluted":"yes"},'
             '"constructor":{"prototype":{"polluted":"yes"}},'
             '"prototype":{"polluted":"yes"}}'
@@ -1070,6 +1071,11 @@ report("safe-options", {{
     instance.chart.options,
     "__proto__",
   ),
+  nestedConstructor: Object.prototype.hasOwnProperty.call(
+    instance.chart.options.plugins.customId,
+    "constructor",
+  ),
+  nestedArray: instance.chart.options.plugins.customId.keep,
 }});
 """
         )
@@ -1079,6 +1085,8 @@ report("safe-options", {{
         self.assertFalse(case["hasOwnConstructor"])
         self.assertFalse(case["hasOwnPrototype"])
         self.assertFalse(case["hasOwnProto"])
+        self.assertFalse(case["nestedConstructor"])
+        self.assertEqual(case["nestedArray"], [{"ok": 2}])
 
     def test_reduced_motion_prefers_zero_duration_chart_animation(self) -> None:
         case = self.run_chart_case(
