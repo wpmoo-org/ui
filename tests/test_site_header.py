@@ -152,17 +152,17 @@ class SiteHeaderTests(CatalogTestCase):
         collect(root)
         self.assertEqual(len(brands), 2)  # bar and drawer header
         for brand in brands:
-            self.assertTrue({"d-flex", "align-items-center"} <= brand.classes)
+            self.assertLessEqual({"d-flex", "align-items-center"}, brand.classes)
             lockup = brand.children[0]
             self.assertEqual(lockup.tag, "span")
-            self.assertTrue({"d-inline-flex", "align-items-center", "gap-2"} <= lockup.classes)
+            self.assertLessEqual({"d-inline-flex", "align-items-center", "gap-2"}, lockup.classes)
             mark = lockup.children[0]
-            self.assertTrue({"sidebar-brand-mark", "sidebar-brand-mark--primary"} <= mark.classes)
+            self.assertLessEqual({"sidebar-brand-mark", "sidebar-brand-mark--primary"}, mark.classes)
             self.assertEqual(brand.find(lambda n: n.tag == "img"), None)
             text = lockup.children[1]
-            self.assertTrue({"d-flex", "flex-column", "lh-sm"} <= text.classes)
+            self.assertLessEqual({"d-flex", "flex-column", "lh-sm"}, text.classes)
             self.assertEqual(len(text.children), 2)
-            self.assertTrue({"small", "text-body-secondary"} <= text.children[1].classes)
+            self.assertLessEqual({"small", "text-body-secondary"}, text.children[1].classes)
         self.assertIn("Moo UI", html)
         self.assertIn("Component system", html)
 
@@ -227,6 +227,16 @@ class SiteHeaderTests(CatalogTestCase):
             with self.subTest(case=name):
                 with self.assertRaises(Exception):
                     header(args)
+
+    def test_id_with_surrounding_whitespace_fails(self) -> None:
+        # The drawer target is a selector; "hdr " would become "#hdr -drawer".
+        for bad in ("hdr ", " hdr"):
+            with self.subTest(id=bad):
+                with self.assertRaisesRegex(ValueError, "surrounding whitespace"):
+                    render(
+                        '{% from "blocks/site_header.html.jinja" import site_header %}'
+                        '{% call site_header("' + bad + '", "Main navigation", {"label": "A"}) %}{% endcall %}'
+                    )
 
     def test_logo_alt_defaults_to_label(self) -> None:
         html = header('brand={"label": "School", "logo": {"src": "/l.svg"}}')
@@ -301,7 +311,7 @@ class SiteHeaderTests(CatalogTestCase):
         self.assertLess(body.index("About"), body.index("Press"))
         self.assertEqual(body.count('class="navbar-nav'), 2)
         body_attrs = [a for t, a in tags(html) if "offcanvas-body" in classes(a)][0]
-        self.assertTrue({"d-flex", "flex-column", "flex-lg-column-reverse"} <= classes(body_attrs))
+        self.assertLessEqual({"d-flex", "flex-column", "flex-lg-column-reverse"}, classes(body_attrs))
         self.assertLess(html.index("</nav>") - 1, len(html))
         self.assertNotIn("</nav>", html[:html.index("Press")])
 
@@ -326,12 +336,12 @@ class SiteHeaderTests(CatalogTestCase):
         body = root.find(lambda n: "offcanvas-body" in n.classes)
         self.assertIsNotNone(body)
         row = body.children[0]
-        self.assertTrue({"d-flex", "flex-column", "flex-lg-row", "align-items-lg-center"} <= row.classes)
+        self.assertLessEqual({"d-flex", "flex-column", "flex-lg-row", "align-items-lg-center"}, row.classes)
         # Row children, in DOM order: the main list, then the actions wrapper.
         self.assertEqual([c.tag for c in row.children], ["ul", "div"])
         self.assertIn("navbar-nav", row.children[0].classes)
         actions = row.children[1]
-        self.assertTrue({"d-flex", "align-items-center"} <= actions.classes)
+        self.assertLessEqual({"d-flex", "align-items-center"}, actions.classes)
         self.assertIsNotNone(actions.find(lambda n: n.attrs.get("id") == "action-slot"))
         # The utility list follows the row wrapper, still inside the body.
         self.assertEqual([c.tag for c in body.children], ["div", "ul"])
@@ -359,9 +369,11 @@ class SiteHeaderTests(CatalogTestCase):
         self.assertIn("offcanvas", drawer.classes)
         self.assertEqual(toggler.attrs["data-bs-toggle"], "offcanvas")
         self.assertEqual(toggler.attrs["aria-controls"], drawer.attrs["id"])
-        self.assertTrue({"d-lg-none"} <= toggler.classes and "ms-auto" not in toggler.classes)
+        self.assertLessEqual({"d-lg-none"}, toggler.classes)
+        self.assertNotIn("ms-auto", toggler.classes)
         xl = dom(header('breakpoint="xl"')).find(lambda n: n.tag == "nav").children[0].children[2]
-        self.assertTrue({"d-xl-none"} <= xl.classes and "ms-auto" not in xl.classes)
+        self.assertLessEqual({"d-xl-none"}, xl.classes)
+        self.assertNotIn("ms-auto", xl.classes)
 
     def test_extra_class_and_container(self) -> None:
         html = header('extra_class="sticky-top", container="container-xl"')
