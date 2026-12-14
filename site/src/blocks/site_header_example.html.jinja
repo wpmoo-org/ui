@@ -52,12 +52,16 @@
   {% endcall %}
 {%- endmacro %}
 
+{# A preview page renders the header before its main landmark and the
+   welcome content inside it. #}
 {% macro render_site_header_page(kind, root_path, id) -%}
   {% if kind == "text" %}{{ render_site_header_text_example(id) }}
   {% elif kind == "logo" %}{{ render_site_header_logo_example(root_path, id) }}
   {% elif kind == "rtl" %}{{ render_site_header_rtl_example(id) }}
   {% else %}{{ render_site_header_dark_example(root_path, id) }}{% endif %}
-  {# The preview layout owns the page's main landmark; this is its content. #}
+{%- endmacro %}
+
+{% macro render_site_header_page_content() -%}
   <div class="container py-4">
     <h1 class="h3">Welcome</h1>
     <p class="text-body-secondary">Resize the frame below the breakpoint to open the drawer with the Menu button.</p>

@@ -4,8 +4,8 @@
     "hash": "sha256:a4093134339b601e"
   },
   "blocks/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:8c4071532f0688ac"
+    "updated": "2026-12-14",
+    "hash": "sha256:0e3ede108110567c"
   },
   "blocks/accordion-panels/": {
     "updated": "2026-10-14",
@@ -26,6 +26,10 @@
   "blocks/sidebar-inset/": {
     "updated": "2026-07-30",
     "hash": "sha256:78038bc8c311f7c2"
+  },
+  "blocks/site-header/": {
+    "updated": "2026-12-14",
+    "hash": "sha256:d7dba2d9d7b520c0"
   },
   "blocks/video-dialog/": {
     "updated": "2026-11-09",
@@ -168,8 +172,8 @@
     "hash": "sha256:f77f8a81f43416ad"
   },
   "components/radio-group/": {
-    "updated": "2026-11-08",
-    "hash": "sha256:2e77a940f7a86bb8"
+    "updated": "2026-12-14",
+    "hash": "sha256:ae3538fd14121231"
   },
   "components/select/": {
     "updated": "2026-11-08",
