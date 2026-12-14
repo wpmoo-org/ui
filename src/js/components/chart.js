@@ -794,10 +794,13 @@ function isJsonObject(value) {
 function safeOptionValue(value, seen = new WeakMap()) {
   if (!Array.isArray(value) && !isJsonObject(value)) return value;
   if (seen.has(value)) return seen.get(value);
-  const copy = Array.isArray(value) ? [] : {};
+  const copy = Array.isArray(value) ? new Array(value.length) : {};
   seen.set(value, copy);
   if (Array.isArray(value)) {
-    value.forEach((entry) => copy.push(safeOptionValue(entry, seen)));
+    // forEach skips holes, so a sparse array keeps its indices.
+    value.forEach((entry, index) => {
+      copy[index] = safeOptionValue(entry, seen);
+    });
   } else {
     optionEntries(value).forEach(([key, entry]) => {
       copy[key] = safeOptionValue(entry, seen);

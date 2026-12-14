@@ -1058,7 +1058,9 @@ const instance = MooChart.getOrCreateInstance(root, {{
 class NativeImage {{}}
 const image = new NativeImage();
 const shared = {{ size: 2 }};
-const looped = {{ shared, again: shared }};
+const sparse = [];
+sparse[2] = "c";
+const looped = {{ shared, again: shared, sparse }};
 looped.self = looped;
 const native = MooChart.getOrCreateInstance(makeRoot({{
   "data-chart": "line",
@@ -1077,6 +1079,7 @@ const nativeReport = {{
   imageKept: nativeOptions.elements.point.pointStyle === image,
   sharedKept: nativeLooped.shared === nativeLooped.again,
   cycleKept: nativeLooped.self === nativeLooped,
+  sparseKept: nativeLooped.sparse.length === 3 && !(0 in nativeLooped.sparse) && nativeLooped.sparse[2] === "c",
 }};
 report("safe-options", {{
   indexAxis: instance.chart.options.indexAxis,
@@ -1114,6 +1117,7 @@ report("safe-options", {{
         self.assertTrue(case["imageKept"])
         self.assertTrue(case["sharedKept"])
         self.assertTrue(case["cycleKept"])
+        self.assertTrue(case["sparseKept"])
 
     def test_reduced_motion_prefers_zero_duration_chart_animation(self) -> None:
         case = self.run_chart_case(
