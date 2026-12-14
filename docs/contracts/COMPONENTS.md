@@ -35,6 +35,9 @@ An additive or breaking semantic change must still move through
   `3fb665fa427e6a23f499106b41b45df5d2834ab7` (`@wpmoo/ui` `1.0.0-rc.4`
   package metadata on the HTML `dev` branch).
 - Previous selected target: `05f99aa79aa5626b412bb2c5adf496dd7e2cedf7`.
+  Component records below that cite `05f99aa` as the selected target name
+  the revision their parity evidence was reviewed against; they have not
+  been re-reviewed against `3fb665f`.
   The earlier RC4 tag target
   `8dc5cddb4ec8f9ec40fc8efff9b8e97dcfa3ad99` and Sidebar-era pin from
   `364a005a7beb726cbc135e9a3b43cb5e52a67bc9` to
@@ -110,6 +113,8 @@ As of the 2026-09-06 Batch C Date Picker pass:
 
 - Generated `odoo-release-parity.md` and
   `odoo-release-parity-status.json` exist for the selected target release.
+  Both files live in the maintainer workspace's `docs/contracts/`, outside
+  this repository.
   The current generated inventory reports 45 HTML components, 45 Odoo
   manifest-loaded target-reviewed components, 0 present components needing
   target review, 0 missing components, and no manifest/file drift.
