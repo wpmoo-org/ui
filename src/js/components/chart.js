@@ -781,13 +781,29 @@ function optionEntries(value) {
   );
 }
 
+function isJsonObject(value) {
+  if (!isPlainObject(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
 // Unsafe keys are dropped at every depth, also where no default exists.
-function safeOptionValue(value) {
-  if (Array.isArray(value)) return value.map(safeOptionValue);
-  if (!isPlainObject(value)) return value;
-  return Object.fromEntries(
-    optionEntries(value).map(([key, entry]) => [key, safeOptionValue(entry)]),
-  );
+// Only JSON-shaped objects and arrays are copied: native values such as an
+// image or a CanvasGradient pass through as they are. Each object is copied
+// once, so shared references stay shared and cycles end.
+function safeOptionValue(value, seen = new WeakMap()) {
+  if (!Array.isArray(value) && !isJsonObject(value)) return value;
+  if (seen.has(value)) return seen.get(value);
+  const copy = Array.isArray(value) ? [] : {};
+  seen.set(value, copy);
+  if (Array.isArray(value)) {
+    value.forEach((entry) => copy.push(safeOptionValue(entry, seen)));
+  } else {
+    optionEntries(value).forEach(([key, entry]) => {
+      copy[key] = safeOptionValue(entry, seen);
+    });
+  }
+  return copy;
 }
 
 function mergeChartOptions(defaults = {}, overrides = {}) {

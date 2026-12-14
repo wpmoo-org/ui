@@ -1055,6 +1055,29 @@ const instance = MooChart.getOrCreateInstance(root, {{
     }},
   }},
 }});
+class NativeImage {{}}
+const image = new NativeImage();
+const shared = {{ size: 2 }};
+const looped = {{ shared, again: shared }};
+looped.self = looped;
+const native = MooChart.getOrCreateInstance(makeRoot({{
+  "data-chart": "line",
+  "data-chart-data": {json.dumps(VALID_DATA)},
+}}), {{
+  options: {{
+    elements: {{ point: {{ pointStyle: image }} }},
+    plugins: {{ looped }},
+  }},
+}});
+// chart.options resolves through Chart.js proxies; config.options is the
+// object MooChart passed in.
+const nativeOptions = native.chart.config.options;
+const nativeLooped = nativeOptions.plugins.looped;
+const nativeReport = {{
+  imageKept: nativeOptions.elements.point.pointStyle === image,
+  sharedKept: nativeLooped.shared === nativeLooped.again,
+  cycleKept: nativeLooped.self === nativeLooped,
+}};
 report("safe-options", {{
   indexAxis: instance.chart.options.indexAxis,
   legendDisplay: instance.chart.options.plugins.legend.display,
@@ -1076,6 +1099,7 @@ report("safe-options", {{
     "constructor",
   ),
   nestedArray: instance.chart.options.plugins.customId.keep,
+  ...nativeReport,
 }});
 """
         )
@@ -1087,6 +1111,9 @@ report("safe-options", {{
         self.assertFalse(case["hasOwnProto"])
         self.assertFalse(case["nestedConstructor"])
         self.assertEqual(case["nestedArray"], [{"ok": 2}])
+        self.assertTrue(case["imageKept"])
+        self.assertTrue(case["sharedKept"])
+        self.assertTrue(case["cycleKept"])
 
     def test_reduced_motion_prefers_zero_duration_chart_animation(self) -> None:
         case = self.run_chart_case(
