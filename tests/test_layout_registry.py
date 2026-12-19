@@ -41,7 +41,7 @@ COMPONENT_MACROS_BY_FILE = {
     "button_group.html.jinja": {"button_group"},
     "card.html.jinja": {"card", "floating_panel"},
     "chart.html.jinja": {"chart"},
-    "checkbox.html.jinja": {"checkbox"},
+    "checkbox.html.jinja": {"checkbox", "checkbox_group"},
     "close_button.html.jinja": {"close_button"},
     "collapsible.html.jinja": {"collapsible"},
     "combobox.html.jinja": {

@@ -419,6 +419,19 @@ differences. Never paste implementation markup or styles here.
   not exposed in the Odoo adapter. The checked glyph browser contract belongs
   to the generated style-core snapshot; Odoo does not carry a manual CSS patch
   for it.
+- Checkbox Group (`checkbox_group()`, HTML): `name`, `legend` and `items`
+  as in Radio Group (`legend` omitted when `bare=true`); `invalid`, `feedback`,
+  `extra_class`, `bare` and `variant` (`default` or `cards`) are optional.
+  Items take `id`, `label`, and optional `name`, `value`, `checked`,
+  `disabled` and `description`; an item `name` replaces the group `name` for
+  forms that submit one field per option. It renders
+  `<fieldset class="checkbox-group">` with native checkboxes; no `required`
+  prop, because HTML `required` on a checkbox demands that one box.
+  `variant="cards"` renders the Radio Group choice-card markup
+  (`.form-check.form-check-card`, `.form-check-card-content`,
+  `.form-check-card-title`, `.form-text`) with the checkbox as the leading
+  control, so several cards can be selected. Card media is not offered. Odoo
+  parity is not yet verified.
 
 ## Radio Group Contract
 

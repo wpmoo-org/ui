@@ -90,7 +90,8 @@ COMPONENT_SELECTOR_PREFIXES = {
     # rule also references .is-invalid to keep the destructive ring
     # visible on mouse click (matching _focus.scss's pattern for
     # .form-control.is-invalid and .form-select.is-invalid).
-    "checkbox": ("form-check", "is-invalid"),
+    # Checkbox Group resets its fieldset legend like Radio Group does.
+    "checkbox": ("form-check", "is-invalid", "checkbox-group", "form-label"),
     # Choice Cards compose Bootstrap's native form-check controls, helper
     # text and validation/visibility states inside their radio/card scope.
     "radio_group": ("radio-group", "form-label", "form-check", "form-text", "is-invalid", "visually-hidden"),
