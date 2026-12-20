@@ -6070,6 +6070,9 @@ label.btn {
   }
 
   /* Checkbox */
+  .checkbox-group legend.form-label {
+    font-size: inherit;
+  }
   .form-check-input {
     margin-top: 0.125rem;
   }

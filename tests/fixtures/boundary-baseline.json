@@ -1408,7 +1408,7 @@
       "sha256": "d1f919027beb4c64450206f7bb9c9d8b56d4347d3ffa13c97e3fe9a890702fa3"
     },
     "site-dist/components/checkbox/index.html": {
-      "sha256": "84c7db1ac4584a7099583e2026a6d51e721d5b1dac1549a1cccc44fb13c67891"
+      "sha256": "10ed1c53e667b4f4d582a7346c04e12c5876e144c1190d0238c21ab799d9569e"
     },
     "site-dist/components/close-button/index.html": {
       "sha256": "42c5e4824bf645a4ca69632ac37b9ddd8739f0ad9e01195ac6b5c1773ca9af6e"
@@ -1747,13 +1747,13 @@
       "sha256": "af971266a10396df62c991d9e1f4b86be68d7d2bb248b83386a7ba7f1820fbde"
     },
     "site-dist/sitemap.xml": {
-      "sha256": "f7550fd9895c2a4f9b32ab162e94a0ed009a7bddc62e81a3cfead6d717fb1b0c"
+      "sha256": "f3da025cbe8069792f277aa3bbd56fd3d6d06c0d877f7f306e9b9363e575a224"
     },
     "site-dist/sitemap.xsl": {
       "sha256": "46579a53de0833d26c4078ef9d5a49cce573e13ee3b3d3c64368f64f50cd2e2b"
     },
     "site-dist/sitemap/index.html": {
-      "sha256": "f333cdfd20f3e88a19d9cca3d098a8bc58d8c64084a8222a4d31f6debc9778ed"
+      "sha256": "c0700a614d20c7131f49ef57895068b55ac33f06456e903ca0dc00c14e4cdc7a"
     },
     "site-dist/skills/index.html": {
       "sha256": "e0a7bf43b0f2f7d845a5fd66f6db836764fd6302e5ccf873ab04c858cbac3b1b"
