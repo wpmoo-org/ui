@@ -1,11 +1,11 @@
 {
   "./": {
-    "updated": "2026-11-11",
-    "hash": "sha256:a4093134339b601e"
+    "updated": "2026-12-20",
+    "hash": "sha256:aa0491324decee97"
   },
   "blocks/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:8c4071532f0688ac"
+    "updated": "2026-12-14",
+    "hash": "sha256:0e3ede108110567c"
   },
   "blocks/accordion-panels/": {
     "updated": "2026-10-14",
@@ -27,13 +27,17 @@
     "updated": "2026-07-30",
     "hash": "sha256:78038bc8c311f7c2"
   },
+  "blocks/site-header/": {
+    "updated": "2026-12-14",
+    "hash": "sha256:d7dba2d9d7b520c0"
+  },
   "blocks/video-dialog/": {
     "updated": "2026-11-09",
     "hash": "sha256:83afe166bb0cce1a"
   },
   "changelog/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:6e0cb23ccefcdb2b"
+    "updated": "2026-12-20",
+    "hash": "sha256:7028365c4ed7ba5d"
   },
   "charts/": {
     "updated": "2026-10-20",
@@ -84,8 +88,8 @@
     "hash": "sha256:4a0f5836dc63f8dc"
   },
   "components/checkbox/": {
-    "updated": "2026-11-08",
-    "hash": "sha256:aeb9c0dbffb67682"
+    "updated": "2026-12-20",
+    "hash": "sha256:0a74351354862490"
   },
   "components/close-button/": {
     "updated": "2026-11-08",
@@ -168,8 +172,8 @@
     "hash": "sha256:f77f8a81f43416ad"
   },
   "components/radio-group/": {
-    "updated": "2026-11-08",
-    "hash": "sha256:2e77a940f7a86bb8"
+    "updated": "2026-12-14",
+    "hash": "sha256:ae3538fd14121231"
   },
   "components/select/": {
     "updated": "2026-11-08",
@@ -288,8 +292,8 @@
     "hash": "sha256:a02af8cbd99eea33"
   },
   "installation/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:a3137676f64e1ce9"
+    "updated": "2026-12-20",
+    "hash": "sha256:5cbc2f44c60b1f36"
   },
   "introduction/": {
     "updated": "2026-09-01",
@@ -304,12 +308,12 @@
     "hash": "sha256:3f0a12f6d6d68b34"
   },
   "skills/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:ecb4948ec971cce0"
+    "updated": "2026-12-20",
+    "hash": "sha256:0e0b7f6860d549f2"
   },
   "support/": {
-    "updated": "2026-11-11",
-    "hash": "sha256:79d5c4c34485990e"
+    "updated": "2026-12-20",
+    "hash": "sha256:d4dd8d8201d0af77"
   },
   "utils/": {
     "updated": "2026-10-04",

@@ -140,6 +140,10 @@ if (combobox) {
 
 The runtime bundle is optional and side-effect-free. Import the aggregate
 `@wpmoo/ui/moo-ui.js` entrypoint, or import only the component module you use.
+Host adapters import the component modules (`@wpmoo/ui/combobox.js` and so on),
+so a page loads only the components it uses. The aggregate bundles its own
+copies, so a page that also imports it loads those components twice, and the
+two copies do not share instances.
 Chart consumers install the optional peer explicitly (other components need no Chart dependency):
 
 ```sh
@@ -223,11 +227,16 @@ document.addEventListener("moo:consent:change", (event) => console.log(event.det
 
 Without the module the card stays hidden and nothing optional loads. The
 choice is stored in a first-party cookie with the configuration revision and
-a time stamp; `consentRevision(categories, reask)` computes that revision.
-Adding or removing a category or service asks again; for a material change
-to a service's provider, purpose or storage, raise `reask`. Withdrawal removes
-declared first-party cookies on the root path and storage keys; cookies set on
-another path or by another host cannot be removed by the page.
+a time stamp. The runtime only compares the stored revision with
+`config.revision`; it never recomputes it. The host must recompute the
+revision with `consentRevision(categories, reask)`, or the same rule on the
+server, and supply it whenever a category or service is added or removed or
+`reask` changes, otherwise earlier grants stay valid for the new service. For
+a material change to a service's provider, purpose or storage, raise `reask`.
+Withdrawal removes declared first-party cookies on the root path, including
+`__Secure-` and `__Host-` cookies on HTTPS, and declared storage keys. The
+page cannot remove `HttpOnly` cookies, cookies on another path or cookies of
+another host; the server that sets them must clear them.
 See the [Consent block](https://ui.wpmoo.org/blocks/consent/) for markup.
 
 For an opt-in document overlay scrollbar, load the stylesheet first and pass
@@ -310,6 +319,13 @@ calm.
 
 ## Status And Support
 
+The `2.4.0` minor release adds the Site Header block and Checkbox Group with
+checkbox choice cards. Choice cards now lead with the native control on the
+label's vertical centre, so existing radio cards move their control from the
+top-trailing corner to the start, and cards accept an image as square media.
+Navigating anchor Buttons keep the native link role, and Chart option copying
+is hardened.
+
 The `2.3.0` minor release adds the Consent block: a first-visit consent card
 with categories and services, a settings trigger, an embed placeholder and a
 policy table, with the optional `@wpmoo/ui/consent.js` module that stores the
@@ -354,7 +370,7 @@ paths live in the [Installation guide](https://ui.wpmoo.org/installation/).
 Moo UI source code is MIT licensed. License details live in
 [LICENSE](LICENSE) and the [License page](https://ui.wpmoo.org/license/).
 Third-party distribution details and notices are kept separately in
-[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.3.0/THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.4.0/THIRD_PARTY_NOTICES.md).
 Catalog visual assets and their license are repository-only and are not
 included in the npm package. Asset terms live in the
-[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.3.0/ASSET_LICENSE.md).
+[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.4.0/ASSET_LICENSE.md).

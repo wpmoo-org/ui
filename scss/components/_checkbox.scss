@@ -1,4 +1,11 @@
 /* Checkbox */
+// A Checkbox Group legend gets the same reset as the Radio Group legend:
+// Bootstrap's <legend> default is heading-sized and .form-label keeps it.
+// Its choice cards reuse .form-check-card from the Radio Group partial.
+.checkbox-group legend.form-label {
+  font-size: inherit;
+}
+
 // Bootstrap's margin-top (0.25rem = 4px) was computed for the old 1em
 // checkbox (14px at the catalog's 0.875rem body font). The override to
 // 1rem (16px) shifted the geometric center by 1px; tightening the top
@@ -14,8 +21,14 @@
 .form-check-input[type="checkbox"]:checked:not([role="switch"]) {
   --#{$prefix}form-check-bg-image: none;
 
-  position: relative;
   overflow: hidden;
+}
+
+// The overlay only needs a positioned box. Zero specificity keeps a layout
+// that already positions the input, such as the choice card's absolute
+// control, from being moved back into the flow when it is checked.
+:where(.form-check-input[type="checkbox"]:checked:not([role="switch"])) {
+  position: relative;
 }
 
 .form-check-input[type="checkbox"]:checked:not([role="switch"])::after {

@@ -1,0 +1,14 @@
+{% extends "layouts/block-preview.html.jinja" %}
+{% from "blocks/site_header_example.html.jinja" import render_site_header_page, render_site_header_page_content %}
+
+{% block title %}Site Header Preview — Moo UI{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block before_main %}
+  {{ render_site_header_page("text", root_path, "site-header-preview") }}
+{% endblock %}
+
+{% block content %}
+  {{ render_site_header_page_content() }}
+{% endblock %}

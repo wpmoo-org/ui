@@ -20,10 +20,14 @@
     margin-block-start: $spacer * 0.5;
   }
 
+  // The control leads the card, as in the reference questionnaire choices, and
+  // sits on the card's vertical centre like the centred label content, so
+  // it lines up with the text at any site font size.
   > .form-check-input:not(.visually-hidden) {
     position: absolute;
-    inset-block-start: $spacer * 0.75;
-    inset-inline-end: $spacer * 0.75;
+    inset-block-start: 50%;
+    inset-inline-start: $spacer * 0.75;
+    transform: translateY(-50%);
     float: none;
     margin: 0;
   }
@@ -33,7 +37,7 @@
     align-items: center;
     gap: $spacer * 0.75;
     padding: $spacer * 0.75;
-    padding-inline-end: $spacer * 1.5 + $form-check-input-width;
+    padding-inline-start: $spacer * 1.5 + $form-check-input-width;
     border: var(--bs-border-width) solid var(--moo-border);
     border-radius: var(--bs-border-radius);
     color: var(--moo-foreground);
@@ -41,7 +45,7 @@
   }
 
   &.form-check-card--no-control > .form-check-label {
-    padding-inline-end: $spacer * 0.75;
+    padding-inline-start: $spacer * 0.75;
   }
 
   > .form-check-input:not(:disabled) ~ .form-check-label:hover,
@@ -104,6 +108,7 @@
   aspect-ratio: 1;
   border: var(--bs-border-width) solid var(--moo-border);
   border-radius: var(--bs-border-radius-sm);
+  overflow: hidden;
   background-color: var(--moo-muted-surface);
   color: var(--moo-foreground);
 
@@ -115,5 +120,12 @@
   > [data-icon] {
     width: $font-size-base;
     height: $font-size-base;
+  }
+
+  // A photo fills the square frame and is cropped to it.
+  > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 }

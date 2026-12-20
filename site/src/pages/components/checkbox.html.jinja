@@ -1,5 +1,5 @@
 {% extends "layouts/catalog.html.jinja" %}
-{% from "components/checkbox.html.jinja" import checkbox %}
+{% from "components/checkbox.html.jinja" import checkbox, checkbox_group %}
 {% from "components/field.html.jinja" import field, fieldset, field_group %}
 {% from "includes/documentation-reference.html.jinja" import render_reference with context %}
 {% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
@@ -135,6 +135,28 @@
       "Group",
       "Stack multiple checkboxes with a shared label and description to create a checkbox list.",
       group,
+      preview_class="moo-example__preview--narrow"
+    ) }}
+
+    {% set choice_cards %}
+      {% call field() %}
+        {{ checkbox_group(
+          "checkbox-support-cards", "How would you like to support us?",
+          [
+            {"id": "checkbox-support-mentoring", "value": "mentoring", "label": "Mentoring", "description": "Coach a student team for one season.", "checked": true},
+            {"id": "checkbox-support-jury", "value": "jury", "label": "Jury", "description": "Review projects at the final round."},
+            {"id": "checkbox-support-sponsoring", "value": "sponsoring", "label": "Sponsoring", "description": "Fund prizes, travel or materials.", "checked": true},
+            {"id": "checkbox-support-venue", "value": "venue", "label": "Venue", "description": "Host an event at your premises.", "disabled": true}
+          ],
+          variant="cards"
+        ) }}
+      {% endcall %}
+    {% endset %}
+    {{ render_component_example("checkbox", "Checkbox",
+      "choice-card",
+      "Choice Card",
+      "Use <code>checkbox_group()</code> with <code>variant=\"cards\"</code> when several options may be chosen and each needs a title and a short description. The cards match the Radio Group choice cards; the leading control is a checkbox, so any number can be selected. Items share the group <code>name</code> unless an item sets its own.",
+      choice_cards,
       preview_class="moo-example__preview--narrow"
     ) }}
 

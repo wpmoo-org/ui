@@ -45,7 +45,15 @@ COMPONENT_SELECTOR_PREFIXES = {
     # Dropdown also exposes directional wrappers such as .dropend;
     # the mobile sidebar placement rule retunes the native dropdown
     # surface while staying in the dropdown partial.
-    "dropdown": ("dropdown", "dropend", "active"),
+    # .dropup is Bootstrap Dropdown's own directional wrapper.
+    "dropdown": ("dropdown", "dropend", "dropup", "active"),
+    # Navbar mirrors Bootstrap's _navbar.scss, which styles the navbar
+    # drawer: .offcanvas and its transition states, plus the .sheet and
+    # .sidebar drawers the RTL flip excludes.
+    "navbar": ("navbar", "offcanvas", "showing", "show", "hiding", "sheet", "sidebar"),
+    # Offcanvas mirrors Bootstrap's _offcanvas.scss; its header owns the
+    # native .btn-close placement.
+    "offcanvas": ("offcanvas", "btn-close"),
     "input": ("form-control", "form-select"),
     # Table owns Bootstrap's static table family and the horizontal
     # scroll-fade helper used beside responsive table wrappers. The
@@ -82,7 +90,8 @@ COMPONENT_SELECTOR_PREFIXES = {
     # rule also references .is-invalid to keep the destructive ring
     # visible on mouse click (matching _focus.scss's pattern for
     # .form-control.is-invalid and .form-select.is-invalid).
-    "checkbox": ("form-check", "is-invalid"),
+    # Checkbox Group resets its fieldset legend like Radio Group does.
+    "checkbox": ("form-check", "is-invalid", "checkbox-group", "form-label"),
     # Choice Cards compose Bootstrap's native form-check controls, helper
     # text and validation/visibility states inside their radio/card scope.
     "radio_group": ("radio-group", "form-label", "form-check", "form-text", "is-invalid", "visually-hidden"),
@@ -2799,10 +2808,14 @@ class CatalogContractTests(CatalogTestCase):
         self.assertIn('aria-label="Next page: Sidebar (Floating)"', gallery_block)
 
         inset_block = self.read_output("blocks/sidebar-inset.html")
-        self.assertIn('aria-label="Next page: Video Dialog"', inset_block)
+        self.assertIn('aria-label="Next page: Site Header"', inset_block)
+
+        site_header_block = self.read_output("blocks/site-header.html")
+        self.assertIn('aria-label="Previous page: Sidebar (Inset)"', site_header_block)
+        self.assertIn('aria-label="Next page: Video Dialog"', site_header_block)
 
         last_block = self.read_output("blocks/video-dialog.html")
-        self.assertIn('aria-label="Previous page: Sidebar (Inset)"', last_block)
+        self.assertIn('aria-label="Previous page: Site Header"', last_block)
         self.assertIn('aria-label="Next page: Charts"', last_block)
 
         charts = self.read_output("charts.html")
@@ -4394,7 +4407,9 @@ class CatalogContractTests(CatalogTestCase):
         release_links.feed(active_release)
         hrefs = {link.get("href") for link in release_links.links}
         for feature_path in (
-            "../blocks/consent/",
+            "../blocks/site-header/",
+            "../components/checkbox/",
+            "../components/radio-group/",
         ):
             with self.subTest(feature_path=feature_path):
                 self.assertIn(feature_path, hrefs)
