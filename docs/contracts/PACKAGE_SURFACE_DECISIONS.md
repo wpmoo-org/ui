@@ -17,6 +17,20 @@ the two for one component. This rule adds no export and needs no release;
 making the aggregate re-export the component modules, so both share one
 instance registry, would be a later Core change.
 
+## 2.4.0 Site Header, Checkbox Group and Choice Cards
+
+Site Header is a block composed from Bootstrap's navbar and offcanvas with
+Moo macros; its Jinja recipe stays outside npm. The navbar and offcanvas SCSS
+partials it needs ship with the package. Button gains `aria_controls`, Nav
+Item gains `item_class`, and Dropdown accepts a native nav-link trigger; all
+three are additive and leave existing output unchanged. Checkbox Group adds
+the `.checkbox-group` legend reset and reuses the choice-card classes. Choice
+cards change visibly: the native control moves from the top-trailing corner
+to the start of the card on the label's vertical centre, and cards accept an
+image as square media. No ESM entrypoint is added; existing exports and peer
+ranges are preserved. These additions require a minor release; certification
+remains preview.
+
 ## 2.3.0 Consent Block
 
 Consent adds the optional `@wpmoo/ui/consent.js` entrypoint with

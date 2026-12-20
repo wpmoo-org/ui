@@ -431,7 +431,8 @@ differences. Never paste implementation markup or styles here.
   (`.form-check.form-check-card`, `.form-check-card-content`,
   `.form-check-card-title`, `.form-text`) with the checkbox as the leading
   control, so several cards can be selected. Card media is not offered. Odoo
-  parity is not yet verified.
+  offers it as `moo.checkbox_group`; visual parity follows the Odoo sync to
+  this release.
 
 ## Radio Group Contract
 

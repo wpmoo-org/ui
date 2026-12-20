@@ -319,6 +319,13 @@ calm.
 
 ## Status And Support
 
+The `2.4.0` minor release adds the Site Header block and Checkbox Group with
+checkbox choice cards. Choice cards now lead with the native control on the
+label's vertical centre, so existing radio cards move their control from the
+top-trailing corner to the start, and cards accept an image as square media.
+Navigating anchor Buttons keep the native link role, and Chart option copying
+is hardened.
+
 The `2.3.0` minor release adds the Consent block: a first-visit consent card
 with categories and services, a settings trigger, an embed placeholder and a
 policy table, with the optional `@wpmoo/ui/consent.js` module that stores the
@@ -363,7 +370,7 @@ paths live in the [Installation guide](https://ui.wpmoo.org/installation/).
 Moo UI source code is MIT licensed. License details live in
 [LICENSE](LICENSE) and the [License page](https://ui.wpmoo.org/license/).
 Third-party distribution details and notices are kept separately in
-[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.3.0/THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.4.0/THIRD_PARTY_NOTICES.md).
 Catalog visual assets and their license are repository-only and are not
 included in the npm package. Asset terms live in the
-[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.3.0/ASSET_LICENSE.md).
+[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.4.0/ASSET_LICENSE.md).

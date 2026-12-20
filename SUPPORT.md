@@ -4,6 +4,12 @@ Moo UI Core is an open-source Bootstrap component system. This document defines
 the public support boundary for the Core package. It does not cover separate
 platform integrations or commercial products.
 
+Moo UI `2.4.0` adds the Site Header block and Checkbox Group. The header
+composes Bootstrap's navbar and offcanvas and limits link targets to relative,
+`#`, `?`, `http(s)`, `mailto` and `tel`. Choice cards now lead with their
+control, a visible change for existing Radio Group cards. No new runtime
+module is added, and the preview certification status remains unchanged.
+
 Moo UI `2.3.0` adds the Consent block. Its optional runtime stores the visitor's
 choice in a first-party cookie and makes no request of its own. Scripts, frames
 and images it activates after a grant, or after a placeholder's one-time load,
@@ -224,9 +230,9 @@ conformance pass for that host. The runner needs Python 3 and Playwright
 only; no Moo UI build tooling is involved.
 
 The archive is reproducible byte-for-byte from the repository source at any
-time. The Moo UI 2.3.0 source carries kit contract
+time. The Moo UI 2.4.0 source carries kit contract
 version 1.0; its development archive hashes to SHA-256
-`e0204481f695253b19fe15d166891bf564c5fd11aa78364a87d165dddd414869`.
+`0e8ce862582fa561927c5b53b2da131d71aa749a326e5cd7423139a2217a1d8a`.
 The [released Moo UI 1.1.0 source](https://github.com/wpmoo-org/ui/releases/tag/v1.1.0)
 archive hashes to SHA-256
 `e4ab6c256ce4e2e1a3a82a42fdfbbf90f5c5871c14d4853fce928546a8cafbac`.

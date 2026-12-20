@@ -27,16 +27,26 @@
           </div>
           {{ typography("Moo UI " ~ product.version, variant="section-title", id=release_id, extra_class="mb-0") }}
           <p class="text-body-secondary mb-0">
-            A self-hosted cookie consent block for every Moo UI host.
+            A website header, multi-select choice cards and cards that lead with their control.
           </p>
         </header>
 
         <section aria-labelledby="{{ release_id }}-added">
           {{ typography("Added", variant="subsection-title", id=release_id ~ "-added", extra_class="mb-3") }}
           <ul class="mb-0 ps-4">
-            <li><a href="{{ root_path }}blocks/consent/">Consent</a>: a bottom-right consent card with one switch per category, equal Accept all, Decline and Save choices buttons, a Cookie settings trigger, an embed placeholder and a cookie policy table from the same configuration.</li>
-            <li>The optional <code>@wpmoo/ui/consent.js</code> module stores the choice in a first-party cookie with a revision and a time stamp, asks again when a category or service changes, loads gated scripts, frames and images only after consent and emits <code>moo:consent:*</code> events.</li>
-            <li>Accordion items accept an action beside the trigger, such as a switch.</li>
+            <li><a href="{{ root_path }}blocks/site-header/">Site Header</a>: a Bootstrap navbar with a brand mark or logo, a utility row above the main navigation, dropdowns, drawer-only links, header actions, a dark variant and right-to-left support.</li>
+            <li><a href="{{ root_path }}components/checkbox/">Checkbox Group</a> with a choice card variant, so several cards can be selected; an item may submit its own field name.</li>
+            <li><a href="{{ root_path }}components/radio-group/">Choice cards</a> accept an image as square media beside a code or an icon.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="{{ release_id }}-changed">
+          {{ typography("Changed", variant="subsection-title", id=release_id ~ "-changed", extra_class="mb-3") }}
+          <ul class="mb-0 ps-4">
+            <li>Choice cards lead with the native control on the label's vertical centre; existing cards move their control from the top-trailing corner to the start.</li>
+            <li>An anchor Button that only navigates keeps the native link role.</li>
+            <li>Chart copies only JSON-shaped options, drops unsafe keys at every depth and keeps sparse array indices.</li>
+            <li>Consent withdrawal also clears <code>__Secure-</code> and <code>__Host-</code> cookies on HTTPS.</li>
           </ul>
         </section>
 
