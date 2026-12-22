@@ -120,8 +120,8 @@
     "access": "public"
   },
   "devDependencies": {
-    "axe-core": "4.14.0",
-    "chart.js": "4.6.1",
+    "axe-core": "4.14.1",
+    "chart.js": "4.6.3",
     "esbuild": "0.28.2"
   }
 }
