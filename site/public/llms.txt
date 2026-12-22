@@ -227,8 +227,8 @@ explicitly. Importing `combobox.js`, `context-menu.js`, `datatable.js`,
 - Preserve Bootstrap behavior before adding custom behavior.
 - Use Moo UI ESM only for Combobox, Context Menu, DataTable, Sidebar, Chart,
   Datepicker, Slider, Sheet initialization, Table of Contents, Overlay Scrollbar,
-  FloatingPanel, PasswordRequirements, Image Gallery, Consent, or the documented
-  aggregate `moo-ui.js` entrypoint.
+  FloatingPanel, PasswordRequirements, Image Gallery, Image Note, Consent, or
+  the documented aggregate `moo-ui.js` entrypoint.
 - Do not invent public Sass APIs, undocumented JavaScript entrypoints, or
   certification claims.
 - Treat shadcn/ui as visual direction only; examples and implementation should

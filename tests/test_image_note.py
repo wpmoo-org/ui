@@ -1,4 +1,5 @@
 import re
+import subprocess
 import unittest
 
 from markupsafe import Markup
@@ -42,6 +43,32 @@ class ImageNoteTests(unittest.TestCase):
         self.assertIn('class="image-note image-note-end"', self.render_note(text='Photo', placement='end'))
         with self.assertRaisesRegex(Exception, 'Unknown image note placement'):
             self.render_note(text='Photo', placement='left')
+
+    def test_escape_is_left_to_a_focused_dialog_outside_the_note(self):
+        script = """
+import assert from "node:assert/strict";
+import ImageNote from "./src/js/components/image-note.js";
+const press = (dialogHoldsNote) => {
+  const dialog = dialogHoldsNote === null ? null : { contains: () => dialogHoldsNote };
+  const note = Object.create(ImageNote.prototype);
+  note._element = {
+    open: true, dataset: {}, matches: () => false,
+    ownerDocument: { activeElement: { closest: () => dialog } },
+  };
+  note._slip = { contains: () => false };
+  let stopped = false;
+  note._handleKeydown({ key: "Escape", stopPropagation: () => { stopped = true; } });
+  return [note._element.open, stopped];
+};
+assert.deepEqual(press(null), [false, true]);
+assert.deepEqual(press(true), [false, true]);
+assert.deepEqual(press(false), [true, false]);
+"""
+        result = subprocess.run(
+            ["node", "--input-type=module", "--eval", script],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_styles_lie_above_stretched_links_and_respect_reduced_motion(self):
         source = (ROOT / 'scss/components/_image_note.scss').read_text(encoding='utf-8')

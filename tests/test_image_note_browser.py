@@ -127,8 +127,27 @@ class ImageNoteBrowserTests(CatalogTestCase):
           const box = document.querySelector("#end-box").getBoundingClientRect();
           const sign = document.querySelector("#third").getBoundingClientRect();
           const rtl = getComputedStyle(document.querySelector("#end-box")).direction === "rtl";
-          return (rtl ? sign.left - box.left : box.right - sign.right) < 4;
+          return Math.abs(rtl ? sign.left - box.left : box.right - sign.right) < 4;
         }'''))
+
+        # Escape goes to a focused dialog outside the note first.
+        activate(trigger)
+        page.evaluate('''() => {
+          const dialog = document.createElement("div");
+          dialog.id = "other-dialog";
+          dialog.setAttribute("role", "dialog");
+          dialog.innerHTML = "<button type='button'>Close</button>";
+          dialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") dialog.remove();
+          });
+          document.querySelector("#before").after(dialog);
+          dialog.firstElementChild.focus();
+        }''')
+        page.keyboard.press("Escape")
+        expect(page.locator("#other-dialog")).to_have_count(0)
+        self.assertTrue(is_open())
+        page.keyboard.press("Escape")
+        self.assertFalse(is_open())
 
         # Dispose removes the script behavior and keeps the native toggle.
         page.evaluate("window.disposeNotes()")

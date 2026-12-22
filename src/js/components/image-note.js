@@ -77,7 +77,14 @@ export default class ImageNote {
     if (!element.open && !hovered) {
       return;
     }
-    if (this._slip.contains(element.ownerDocument.activeElement)) {
+    // Escape belongs to the dialog that holds the focus, unless the note lies
+    // inside it.
+    const active = element.ownerDocument.activeElement;
+    const dialog = active?.closest("dialog, [role='dialog'], [role='alertdialog']");
+    if (dialog && !dialog.contains(element)) {
+      return;
+    }
+    if (this._slip.contains(active)) {
       this._trigger.focus({ preventScroll: true });
     }
     element.open = false;

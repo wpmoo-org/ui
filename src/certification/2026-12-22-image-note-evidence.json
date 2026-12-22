@@ -41,9 +41,9 @@
       ],
       "checks": {
         "command": ".venv/bin/python3 -m unittest tests.test_image_note",
-        "testsPassed": 6,
+        "testsPassed": 7,
         "testsFailed": 0,
-        "scope": "Native details semantics, escaped text and attributes, required text and label, start and end placement, stacking above stretched links, and motion only without a reduced-motion preference"
+        "scope": "Native details semantics, escaped text and attributes, required text and label, start and end placement, Escape ownership beside a dialog, stacking above stretched links, and motion only without a reduced-motion preference"
       },
       "limitations": [
         "The public .image-note namespace owns the sign and slip styles. The optional runtime adds Escape, outside dismissal and viewport placement; hover display needs ::details-content support, and other browsers keep click, tap and Enter."
