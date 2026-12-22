@@ -33,6 +33,17 @@ class CardTests(CatalogTestCase):
         self.assertIn('<div class="card-footer justify-content-end">', output)
         self.assertIn('View ticket', output)
 
+    def test_card_image_frame_holds_an_optional_note(self) -> None:
+        source = (
+            '{% from "components/card.html.jinja" import card %}'
+            '{% from "components/image_note.html.jinja" import image_note %}'
+            '{% call card(image={"src": "a.webp", "alt": "A", NOTE}) %}Body{% endcall %}'
+        )
+        plain = self.render_card(source.replace("NOTE", ""))
+        self.assertIn('<img class="card-img-top" src="a.webp" alt="A"></div>', plain)
+        noted = self.render_card(source.replace("NOTE", '"note": image_note("Photo: Example")'))
+        self.assertRegex(noted, r'(?s)<div class="card-image"><img [^>]*>\s*<details class="image-note".*</details></div>')
+
     def test_card_renders_direction_attribute_for_rtl_content(self) -> None:
         output = self.render_card(
             '{% call card("مراجعة", "النسخة التجريبية", dir="rtl", footer="حفظ") %}'

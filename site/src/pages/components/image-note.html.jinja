@@ -1,4 +1,5 @@
 {% extends "layouts/catalog.html.jinja" %}
+{% from "components/card.html.jinja" import card %}
 {% from "components/image_note.html.jinja" import image_note %}
 {% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
 {% from "includes/page-header.html.jinja" import render_page_header with context %}
@@ -22,17 +23,11 @@
     {% endset %}
     {{ render_component_intro(basic, usage, preview_class="moo-example__preview--medium") }}
 
+    {% set linked_title %}<a class="stretched-link text-reset text-decoration-none" href="#card-with-a-link">An afternoon in the dunes</a>{% endset %}
     {% set linked_card %}
-      <article class="card w-100">
-        <div class="card-image">
-          <img class="card-img-top" src="{{ photos }}dunes-640.webp" width="1600" height="900" alt="Dunes in the afternoon">
-          {{ image_note("Illustration: drawn for the Moo UI catalog", label="Image credit") }}
-        </div>
-        <div class="card-body">
-          <h3 class="card-title h5"><a class="stretched-link text-reset text-decoration-none" href="#card-with-a-link">An afternoon in the dunes</a></h3>
-          <p class="card-text text-body-secondary mb-0">The whole card is a link; the note opens without following it.</p>
-        </div>
-      </article>
+      {% call card(title=linked_title, image={"src": photos ~ "dunes-640.webp", "alt": "Dunes in the afternoon", "note": image_note("Illustration: drawn for the Moo UI catalog", label="Image credit")}, extra_class="w-100") %}
+        <p class="text-body-secondary mb-0">The whole card is a link; the note opens without following it.</p>
+      {% endcall %}
     {% endset %}
     {{ render_component_example("image-note", "Image Note", "linked-card", "Card with a link", "The note lies above a stretched link, so a tap on the sign never leaves the page.", linked_card, preview_class="moo-example__preview--medium") }}
 

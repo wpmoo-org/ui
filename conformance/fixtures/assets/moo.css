@@ -4451,6 +4451,14 @@ label.btn {
     object-fit: cover;
     border-radius: 0;
   }
+  .card-image:has(> [data-image-note]) {
+    position: relative;
+    overflow: visible;
+  }
+  .card-image:has(> [data-image-note]) > .card-img-top {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
   .card-title {
     margin-bottom: 0;
     font-size: 1rem;
@@ -6571,19 +6579,10 @@ label.btn {
   .image-note {
     --moo-image-note-ink: var(--moo-image-note-sign-color, var(--bs-gray-900));
     --moo-image-note-paper: var(--moo-image-note-sign-bg, var(--bs-white));
-    --moo-image-note-ring-color: var(--moo-image-note-paper);
     position: absolute;
     inset-block-end: 0.125rem;
     inset-inline-start: 0.125rem;
     z-index: 2;
-  }
-  .card-image:has(> .image-note) {
-    position: relative;
-    overflow: visible;
-  }
-  .card-image:has(> .image-note) > .card-img-top {
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
   }
   .image-note-trigger {
     display: grid;
@@ -6609,9 +6608,8 @@ label.btn {
     fill: var(--moo-image-note-paper);
   }
   .image-note > .image-note-trigger:focus-visible {
-    outline: 2px solid var(--moo-image-note-ink);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 3px var(--moo-image-note-ring-color);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--moo-image-note-paper), 0 0 0 calc(3px + 2px) var(--moo-image-note-ink);
   }
   .image-note-slip {
     position: absolute;
@@ -6643,8 +6641,9 @@ label.btn {
     inset-inline-start: 0.5rem;
     width: 0.5rem;
     height: 0.5rem;
-    border: solid var(--moo-border);
-    border-width: 0 var(--bs-border-width) var(--bs-border-width) 0;
+    border: var(--bs-border-width) solid var(--moo-border);
+    border-top: 0;
+    border-left: 0;
     background-color: inherit;
     content: "";
     translate: calc(var(--moo-image-note-shift, 0px) * -1) 0;
