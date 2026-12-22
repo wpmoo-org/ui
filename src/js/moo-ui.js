@@ -12,6 +12,7 @@ import OverlayScrollbar from "./components/overlay-scrollbar.js";
 import { initSheets } from "./components/sheet.js";
 import FloatingPanel from "./components/floating-panel.js";
 import ImageGallery from "./components/image-gallery.js";
+import ImageNote from "./components/image-note.js";
 import ConsentManager from "./components/consent.js";
 import PasswordRequirements from "./password-requirements.js";
 
@@ -24,6 +25,7 @@ const MooUI = {
   PasswordRequirements,
   FloatingPanel,
   ImageGallery,
+  ImageNote,
   ConsentManager,
   loadChart,
   Combobox,
@@ -43,6 +45,7 @@ export {
   PasswordRequirements,
   FloatingPanel,
   ImageGallery,
+  ImageNote,
   ConsentManager,
   loadChart,
   Combobox,

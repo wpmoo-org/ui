@@ -126,6 +126,7 @@
     {"slug": "collapsible", "profile": "t1-bootstrap-data", "evidence": ["tests/test_collapsible.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
     {"slug": "tooltip", "profile": "t2-overlay", "evidence": ["tests/test_tooltip.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
     {"slug": "popover", "profile": "t2-overlay", "evidence": ["tests/test_popover.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
+    {"slug": "image-note", "profile": "t3-runtime-composite", "certificationCandidate": true, "evidence": ["tests/test_image_note.py", "tests/test_image_note_browser.py", "src/components/image_note.html.jinja", "src/js/components/image-note.js", "scss/components/_image_note.scss"]},
     {"slug": "dialog", "profile": "t2-overlay", "evidence": ["tests/test_dialog.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
     {"slug": "toast", "profile": "t2-overlay", "evidence": ["tests/test_toast.py"]},
     {"slug": "sheet", "profile": "t2-overlay", "evidence": ["tests/test_sheet.py"]},

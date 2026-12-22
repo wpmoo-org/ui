@@ -210,6 +210,12 @@
     "description": "Add compact, contextual details to workflow actions with Bootstrap's native popover behavior."
   },
   {
+    "slug": "image-note",
+    "label": "Image Note",
+    "status": "ready",
+    "description": "Keep a photo credit or another short image note behind a small i in the image's corner."
+  },
+  {
     "slug": "dialog",
     "label": "Dialog",
     "status": "ready",

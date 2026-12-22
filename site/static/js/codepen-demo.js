@@ -36,6 +36,7 @@
     "dropdown-menu": "Dropdown Menu",
     "field": "Field",
     "form": "Form",
+    "image-note": "Image Note",
     "input": "Input",
     "input-group": "Input Group",
     "kbd": "Kbd",
@@ -75,6 +76,7 @@
     { slug: "context-menu", selector: ".context-menu" },
     { slug: "datatable", selector: ".datatable" },
     { slug: "datepicker", selector: "[data-datepicker], [data-datepicker-range], [data-calendar]" },
+    { slug: "image-note", selector: "[data-image-note]" },
     { slug: "slider", selector: "[data-slider]" },
     { slug: "dialog", selector: ".modal" },
     { slug: "dropdown-menu", selector: ".dropdown-menu" },
@@ -1140,6 +1142,16 @@
         root.querySelectorAll(".datatable").forEach(function (element) {
           DataTable.getOrCreateInstance(element);
         });
+      }
+    },
+    "image-note": {
+      entrypoint: "dist/js/image-note.js",
+      selector: "[data-image-note]",
+      label: "Image Note",
+      init: function (module, root) {
+        if (module.initImageNotes) {
+          module.initImageNotes(root);
+        }
       }
     },
     "datepicker": {

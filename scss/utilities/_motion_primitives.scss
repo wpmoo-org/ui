@@ -9,3 +9,10 @@
     transform: scale(1);
   }
 }
+
+@keyframes moo-image-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(.25rem);
+  }
+}

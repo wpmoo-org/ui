@@ -1,0 +1,86 @@
+{% extends "layouts/catalog.html.jinja" %}
+{% from "components/image_note.html.jinja" import image_note %}
+{% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
+{% from "includes/page-header.html.jinja" import render_page_header with context %}
+{% from "includes/documentation-reference.html.jinja" import render_reference with context %}
+
+{% block content %}
+  {{ render_page_header("Image Note", "Keep a photo credit or another short note behind a small i in the image's corner.") }}
+  <div class="moo-component-examples">
+    {% set photos = root_path ~ "assets/images/gallery/" %}
+
+    {% set basic %}
+      <figure class="position-relative w-100 mb-0">
+        <img class="d-block w-100 h-auto rounded" src="{{ photos }}green-valley-640.webp" width="1600" height="1200" alt="A green valley in summer">
+        {{ image_note("Illustration: drawn for the Moo UI catalog", label="Image credit") }}
+      </figure>
+    {% endset %}
+    {% set usage %}
+      <p>Wrap the image in a <code>.position-relative</code> box and put <code>details.image-note</code> after it. The <code>summary</code> holds the sign and a visually hidden name for the control, such as "Image credit"; <code>.image-note-slip</code> holds the note. The text stays in the page, and click, tap and Enter open it without script.</p>
+      <p>Initialize the optional <code>@wpmoo/ui/image-note.js</code> module with <code>initImageNotes(root)</code>. It closes the note with Escape or a tap outside, and moves the slip sideways when it would leave the viewport. On devices with a pointer, hovering shows the note as well; keyboard focus alone does not open it.</p>
+      <p>Keep the note beside a link, never inside one, and do not clip its box with <code>.overflow-hidden</code>; round the image itself instead. Inside a card, put the note directly in <code>.card-image</code>, which then stops clipping. A site can set <code>--moo-image-note-sign-color</code> and <code>--moo-image-note-sign-bg</code> on any ancestor; keep the contrast between the two at 3:1 or more.</p>
+    {% endset %}
+    {{ render_component_intro(basic, usage, preview_class="moo-example__preview--medium") }}
+
+    {% set linked_card %}
+      <article class="card w-100">
+        <div class="card-image">
+          <img class="card-img-top" src="{{ photos }}dunes-640.webp" width="1600" height="900" alt="Dunes in the afternoon">
+          {{ image_note("Illustration: drawn for the Moo UI catalog", label="Image credit") }}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title h5"><a class="stretched-link text-reset text-decoration-none" href="#card-with-a-link">An afternoon in the dunes</a></h3>
+          <p class="card-text text-body-secondary mb-0">The whole card is a link; the note opens without following it.</p>
+        </div>
+      </article>
+    {% endset %}
+    {{ render_component_example("image-note", "Image Note", "linked-card", "Card with a link", "The note lies above a stretched link, so a tap on the sign never leaves the page.", linked_card, preview_class="moo-example__preview--medium") }}
+
+    {% set end_corner %}
+      <figure class="position-relative w-100 mb-0">
+        <img class="d-block w-100 h-auto rounded" src="{{ photos }}harbour-blue-640.webp" width="1600" height="1067" alt="Blue hour at the harbour">
+        {{ image_note("Illustration: drawn for the Moo UI catalog", label="Image credit", placement="end") }}
+      </figure>
+    {% endset %}
+    {{ render_component_example("image-note", "Image Note", "end-corner", "End corner", "Add <code>.image-note-end</code> to put the sign in the other bottom corner, for example when the start corner holds a badge.", end_corner, preview_class="moo-example__preview--medium") }}
+
+    {% set columns %}
+      <div class="row row-cols-3 g-2 w-100">
+        {% for name, alt in [("dawn-hills", "Hills at dawn"), ("harbour-blue", "Blue hour at the harbour"), ("meadow", "Meadow in spring")] %}
+          <div class="col">
+            <div class="position-relative">
+              <div class="ratio ratio-1x1"><img class="object-fit-cover rounded" src="{{ photos }}{{ name }}-640.webp" alt="{{ alt }}"></div>
+              {{ image_note("Illustration: drawn for the Moo UI catalog, free to reuse with this example", label="Image credit: " ~ alt) }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endset %}
+    {{ render_component_example("image-note", "Image Note", "narrow-images", "Narrow images", "The slip may be wider than its image. Near the viewport edge it moves back inside and its tip stays on the sign.", columns, preview_class="moo-example__preview--medium") }}
+
+    {% set arabic %}
+      <figure class="position-relative w-100 mb-0" dir="rtl">
+        <img class="d-block w-100 h-auto rounded" src="{{ photos }}green-valley-640.webp" width="1600" height="1200" alt="وادٍ أخضر في الصيف">
+        {{ image_note("رسم توضيحي: أُعد لكتالوج Moo UI", label="مصدر الصورة") }}
+      </figure>
+    {% endset %}
+    {% set hebrew %}
+      <figure class="position-relative w-100 mb-0" dir="rtl">
+        <img class="d-block w-100 h-auto rounded" src="{{ photos }}green-valley-640.webp" width="1600" height="1200" alt="עמק ירוק בקיץ">
+        {{ image_note("איור: צויר עבור הקטלוג של Moo UI", label="קרדיט לתמונה") }}
+      </figure>
+    {% endset %}
+    {{ render_rtl_example("image-note", "The sign and its slip start at the right edge in right-to-left text.", arabic, hebrew, basic, preview_class="moo-example__preview--medium") }}
+
+    {{ render_reference(
+      "Image Note is a Moo-owned component on the native details element. Bootstrap's own hint keeps its text in an attribute and needs script, see",
+      "https://getbootstrap.com/docs/5.3/components/popovers/",
+      "the Bootstrap Popover documentation",
+      extra_references=[{
+        "lead": "Its open state and keyboard behavior come from",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details",
+        "label": "the HTML details element"
+      }]
+    ) }}
+  </div>
+{% endblock %}

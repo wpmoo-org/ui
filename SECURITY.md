@@ -7,7 +7,7 @@ DataTable, Date Picker, FloatingPanel, Slider, and Sidebar.
 ## Supported Versions
 
 Security review covers the `2.0.0` stable line, the `2.1.1` patch release, the
-`2.2.0` and `2.3.0` minor releases and the `2.4.0` release target. Older
+`2.2.0`, `2.3.0` and `2.4.0` minor releases and the `2.5.0` release target. Older
 tags remain available for source inspection, but fixes are prepared against the
 current development branch.
 

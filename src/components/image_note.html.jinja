@@ -1,0 +1,21 @@
+{# A short note on an image, such as its credit, behind a small "i" in the
+   image's corner. A native <details> keeps the text in the page and opens on
+   click, tap or Enter without script; src/js/components/image-note.js adds
+   Escape, closing on an outside tap and keeping the slip inside the viewport.
+   Place it in a .position-relative box around the image, beside any link and
+   never inside one, and do not clip that box. `label` names the control for
+   assistive technology. `placement` "end" puts the sign in the other bottom
+   corner. `text` is escaped; a caller can pass safe markup, for
+   example a license link. #}
+{% macro image_note(text, label="Image note", placement="start", id="", extra_class="") -%}
+  {% if not text | trim %}{{ fail("Image note text is required") }}{% endif %}
+  {% if not label | trim %}{{ fail("Image note label is required") }}{% endif %}
+  {% if placement not in ["start", "end"] %}{{ fail("Unknown image note placement: " ~ placement) }}{% endif %}
+  <details class="image-note{% if placement == "end" %} image-note-end{% endif %}{% if extra_class %} {{ extra_class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %} data-image-note>
+    <summary class="image-note-trigger">
+      <svg class="image-note-sign" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="image-note-disc" cx="8" cy="8" r="8"/><circle cx="8" cy="4.5" r="1.15"/><rect x="7.1" y="6.75" width="1.8" height="5.5" rx=".9"/></svg>
+      <span class="visually-hidden">{{ label }}</span>
+    </summary>
+    <div class="image-note-slip">{{ text }}</div>
+  </details>
+{%- endmacro %}

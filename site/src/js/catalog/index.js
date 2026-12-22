@@ -23,6 +23,7 @@ const FEATURE_SELECTORS = {
   datepicker: "[data-datepicker], [data-datepicker-range], [data-calendar]",
   floatingPanel: "[data-floating-panel]",
   imageGallery: "[data-image-gallery]",
+  imageNote: "[data-image-note]",
   consent: "[data-consent]",
   slider: "[data-slider]",
   tableOfContents: "[data-toc]",
@@ -190,6 +191,13 @@ export function initCatalog(root = document) {
     FEATURE_SELECTORS.imageGallery,
     () => import("../../../../src/js/components/image-gallery.js"),
     ({ initImageGalleries }) => initImageGalleries(root),
+  );
+  pushLazyFeature(
+    disposers,
+    root,
+    FEATURE_SELECTORS.imageNote,
+    () => import("../../../../src/js/components/image-note.js"),
+    ({ initImageNotes }) => initImageNotes(root),
   );
   pushLazyFeature(
     disposers,
