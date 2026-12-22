@@ -57,12 +57,17 @@ const press = (dialogHoldsNote) => {
   };
   note._slip = { contains: () => false };
   let stopped = false;
-  note._handleKeydown({ key: "Escape", stopPropagation: () => { stopped = true; } });
-  return [note._element.open, stopped];
+  let cancelled = false;
+  note._handleKeydown({
+    key: "Escape",
+    preventDefault: () => { cancelled = true; },
+    stopPropagation: () => { stopped = true; },
+  });
+  return [note._element.open, stopped, cancelled];
 };
-assert.deepEqual(press(null), [false, true]);
-assert.deepEqual(press(true), [false, true]);
-assert.deepEqual(press(false), [true, false]);
+assert.deepEqual(press(null), [false, true, true]);
+assert.deepEqual(press(true), [false, true, true]);
+assert.deepEqual(press(false), [true, false, false]);
 """
         result = subprocess.run(
             ["node", "--input-type=module", "--eval", script],

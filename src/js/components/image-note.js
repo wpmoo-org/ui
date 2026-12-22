@@ -91,6 +91,8 @@ export default class ImageNote {
     if (hovered) {
       element.dataset.imageNoteDismissed = "";
     }
+    // A modal <dialog> closes on any Escape that is not cancelled.
+    event.preventDefault();
     event.stopPropagation();
   }
 

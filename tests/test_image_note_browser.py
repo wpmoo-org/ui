@@ -149,6 +149,24 @@ class ImageNoteBrowserTests(CatalogTestCase):
         page.keyboard.press("Escape")
         self.assertFalse(is_open())
 
+        # Inside a modal dialog, Escape closes the note first and the dialog next.
+        page.evaluate('''() => {
+          const dialog = document.createElement("dialog");
+          dialog.id = "modal";
+          document.querySelector("#edge").after(dialog);
+          dialog.append(document.querySelector("#edge"));
+          dialog.showModal();
+        }''')
+        modal_trigger = page.locator("#second summary")
+        modal_trigger.focus()
+        page.keyboard.press("Enter")
+        self.assertTrue(is_open("#second"))
+        page.keyboard.press("Escape")
+        self.assertFalse(is_open("#second"))
+        self.assertTrue(is_open("#modal"))
+        page.keyboard.press("Escape")
+        self.assertFalse(is_open("#modal"))
+
         # Dispose removes the script behavior and keeps the native toggle.
         page.evaluate("window.disposeNotes()")
         trigger.focus()
