@@ -540,3 +540,12 @@ $moo-gallery-strip-bleed: null !default;
 // per-instance size or opacity option.
 $moo-gallery-progress-height: null !default;
 $moo-gallery-progress-opacity: .08 !default;
+
+// Image Note sign: Bootstrap has no control that lies on a photo, so its two
+// colours are scoped to the note and stay the same in both themes. Sites set
+// --moo-image-note-sign-color and --moo-image-note-sign-bg instead of these.
+$moo-image-note-ink: var(--moo-image-note-sign-color, var(--bs-gray-900)) !default;
+$moo-image-note-paper: var(--moo-image-note-sign-bg, var(--bs-white)) !default;
+// Bootstrap's focus ring has one colour; this one pairs both sign colours, so
+// it shows on a photo of any colour.
+$moo-image-note-ring-shadow: 0 0 0 $moo-form-focus-ring-width var(--moo-image-note-paper), 0 0 0 calc(#{$moo-form-focus-ring-width} + 2px) var(--moo-image-note-ink) !default;

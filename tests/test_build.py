@@ -619,6 +619,7 @@ console.log(JSON.stringify({ sidebar: Sidebar.name, datatable: DataTable.name })
             "sheet.js",
             "floating-panel.js",
             "image-gallery.js",
+            "image-note.js",
             "password-requirements.js",
             "state.js",
             "moo-ui.js",
@@ -785,6 +786,7 @@ console.log(JSON.stringify({ sidebar: Sidebar.name, datatable: DataTable.name })
                     "    'Datepicker',"
                     "    'FloatingPanel',"
                     "    'ImageGallery',"
+                    "    'ImageNote',"
                     "    'ConsentManager',"
                     "    'Slider'"
                     "  ];"

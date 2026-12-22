@@ -27,26 +27,15 @@
           </div>
           {{ typography("Moo UI " ~ product.version, variant="section-title", id=release_id, extra_class="mb-0") }}
           <p class="text-body-secondary mb-0">
-            A website header, multi-select choice cards and cards that lead with their control.
+            A photo credit button that opens in place, by pointer, touch or keyboard.
           </p>
         </header>
 
         <section aria-labelledby="{{ release_id }}-added">
           {{ typography("Added", variant="subsection-title", id=release_id ~ "-added", extra_class="mb-3") }}
           <ul class="mb-0 ps-4">
-            <li><a href="{{ root_path }}blocks/site-header/">Site Header</a>: a Bootstrap navbar with a brand mark or logo, a utility row above the main navigation, dropdowns, drawer-only links, header actions, a dark variant and right-to-left support.</li>
-            <li><a href="{{ root_path }}components/checkbox/">Checkbox Group</a> with a choice card variant, so several cards can be selected; an item may submit its own field name.</li>
-            <li><a href="{{ root_path }}components/radio-group/">Choice cards</a> accept an image as square media beside a code or an icon.</li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="{{ release_id }}-changed">
-          {{ typography("Changed", variant="subsection-title", id=release_id ~ "-changed", extra_class="mb-3") }}
-          <ul class="mb-0 ps-4">
-            <li>Choice cards lead with the native control on the label's vertical centre; existing cards move their control from the top-trailing corner to the start.</li>
-            <li>An anchor Button that only navigates keeps the native link role.</li>
-            <li>Chart copies only JSON-shaped options, drops unsafe keys at every depth and keeps sparse array indices.</li>
-            <li>Consent withdrawal also clears <code>__Secure-</code> and <code>__Host-</code> cookies on HTTPS.</li>
+            <li><a href="{{ root_path }}components/image-note/">Image Note</a>: a photo credit or short note behind a small i in the image's corner, on a native details element that opens without script and never follows the link of the card around it. It sits in the start or the end corner.</li>
+            <li>The optional <code>@wpmoo/ui/image-note.js</code> module closes the note with Escape or a tap outside and keeps its slip inside the viewport.</li>
           </ul>
         </section>
 

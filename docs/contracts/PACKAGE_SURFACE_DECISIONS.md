@@ -17,6 +17,22 @@ the two for one component. This rule adds no export and needs no release;
 making the aggregate re-export the component modules, so both share one
 instance registry, would be a later Core change.
 
+## 2.5.0 Image Note
+
+Image Note adds the `.image-note` namespace, with `.image-note-end` for the
+other bottom corner, and the optional
+`@wpmoo/ui/image-note.js` entrypoint with the default `ImageNote` class and
+the named `initImageNotes` helper; the aggregate ESM also exports the class.
+Importing the module does not scan the document. The component is a native
+`details` element rather than a Popover option: Core's Popover hides its arrow,
+keeps its text in an attribute and needs script to open, while a credit must
+stay in the page and open without script. Hover shows the note where
+`::details-content` is supported, and focus alone never opens it. The runtime
+sets `data-image-note-dismissed` and `--moo-image-note-shift`; both are
+internal. `--moo-image-note-sign-color` and `--moo-image-note-sign-bg` are the
+public owner tokens. Existing exports and peer ranges are preserved. These
+additions require a minor release; certification remains preview.
+
 ## 2.4.0 Site Header, Checkbox Group and Choice Cards
 
 Site Header is a block composed from Bootstrap's navbar and offcanvas with

@@ -4,6 +4,13 @@ Moo UI Core is an open-source Bootstrap component system. This document defines
 the public support boundary for the Core package. It does not cover separate
 platform integrations or commercial products.
 
+Moo UI `2.5.0` adds the Image Note component: a small sign in an image's corner
+that opens its credit or another short note. It is a native `details` element
+and opens without script. The optional runtime adds Escape, outside dismissal
+and viewport placement, stores nothing and makes no request. Browsers without
+`::details-content` do not show the note on hover; click, tap and Enter work
+there. The preview certification status remains unchanged.
+
 Moo UI `2.4.0` adds the Site Header block and Checkbox Group. The header
 composes Bootstrap's navbar and offcanvas and limits link targets to relative,
 `#`, `?`, `http(s)`, `mailto` and `tel`. Choice cards now lead with their
@@ -230,9 +237,9 @@ conformance pass for that host. The runner needs Python 3 and Playwright
 only; no Moo UI build tooling is involved.
 
 The archive is reproducible byte-for-byte from the repository source at any
-time. The Moo UI 2.4.0 source carries kit contract
+time. The Moo UI 2.5.0 source carries kit contract
 version 1.0; its development archive hashes to SHA-256
-`0e8ce862582fa561927c5b53b2da131d71aa749a326e5cd7423139a2217a1d8a`.
+`30dbd1fc553c41462d1bb1b498bf0479735ba966e98b976e9ee5a66218d83e05`.
 The [released Moo UI 1.1.0 source](https://github.com/wpmoo-org/ui/releases/tag/v1.1.0)
 archive hashes to SHA-256
 `e4ab6c256ce4e2e1a3a82a42fdfbbf90f5c5871c14d4853fce928546a8cafbac`.

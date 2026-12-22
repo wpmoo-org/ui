@@ -1542,6 +1542,61 @@
       "dropdown-menu"
     ]
   },
+  "image-note": {
+    "metaTitle": "Image Note: photo credit button for Bootstrap 5 images",
+    "metaDescription": "A small i in an image's corner that opens its photo credit or caption. Native details element, keyboard and touch support, dark theme, and right-to-left text.",
+    "summary": "Photo credits have to be on the page but rarely deserve a line under every image. Image Note puts a small i on a light disc in the image's corner and opens the text in a slip above it. It is a native details element, so the text stays in the page and opens without JavaScript; a small optional module adds Escape, closing on an outside tap, and keeps the slip inside the viewport. The sign stays readable on any photo in the light and dark themes.",
+    "whenToUse": [
+      "Photo credits, license lines, and sources that must be reachable at the image.",
+      "Images inside cards or teasers whose whole surface is a link; the note opens without following it.",
+      "Grids of small images, where a caption under every image would take too much room."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "For a hint on a button or icon.",
+        "slug": "tooltip"
+      },
+      {
+        "text": "For contextual details with a title next to an action.",
+        "slug": "popover"
+      },
+      {
+        "text": "For text that people need in order to understand the image; write it as a visible caption."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the sign. Focus alone does not open the note."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "Opens or closes the note."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "Opens or closes the note."
+      },
+      {
+        "keys": [
+          "Escape"
+        ],
+        "action": "Closes the note and keeps focus on the sign, with the optional module."
+      }
+    ],
+    "related": [
+      "popover",
+      "tooltip",
+      "collapsible",
+      "card"
+    ]
+  },
   "dialog": {
     "metaTitle": "Dialog: Bootstrap 5 modal with shadcn-style design and sizes",
     "metaDescription": "A Bootstrap 5 modal dialog with a shadcn-style surface, sizes up to fullscreen, centered and scrollable layouts, a static backdrop option, and RTL support.",

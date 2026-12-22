@@ -1,7 +1,7 @@
 {
   "./": {
-    "updated": "2026-12-20",
-    "hash": "sha256:aa0491324decee97"
+    "updated": "2026-12-22",
+    "hash": "sha256:82143a8f48ba8e1b"
   },
   "blocks/": {
     "updated": "2026-12-14",
@@ -36,16 +36,16 @@
     "hash": "sha256:83afe166bb0cce1a"
   },
   "changelog/": {
-    "updated": "2026-12-20",
-    "hash": "sha256:7028365c4ed7ba5d"
+    "updated": "2026-12-22",
+    "hash": "sha256:eacc45c9eab5718e"
   },
   "charts/": {
     "updated": "2026-10-20",
     "hash": "sha256:bd43916060a2547f"
   },
   "components/": {
-    "updated": "2026-09-23",
-    "hash": "sha256:ff5b8b02a27eecef"
+    "updated": "2026-12-22",
+    "hash": "sha256:2373b8b3e54ec405"
   },
   "components/accordion/": {
     "updated": "2026-11-08",
@@ -134,6 +134,10 @@
   "components/form/": {
     "updated": "2026-11-08",
     "hash": "sha256:143cef792f0c4c11"
+  },
+  "components/image-note/": {
+    "updated": "2026-12-22",
+    "hash": "sha256:8cf807b33e7df764"
   },
   "components/input-group/": {
     "updated": "2026-11-08",
@@ -292,8 +296,8 @@
     "hash": "sha256:a02af8cbd99eea33"
   },
   "installation/": {
-    "updated": "2026-12-20",
-    "hash": "sha256:5cbc2f44c60b1f36"
+    "updated": "2026-12-22",
+    "hash": "sha256:e8f03b8cedb41efb"
   },
   "introduction/": {
     "updated": "2026-09-01",
@@ -308,12 +312,12 @@
     "hash": "sha256:3f0a12f6d6d68b34"
   },
   "skills/": {
-    "updated": "2026-12-20",
-    "hash": "sha256:0e0b7f6860d549f2"
+    "updated": "2026-12-22",
+    "hash": "sha256:82defe33470acbea"
   },
   "support/": {
-    "updated": "2026-12-20",
-    "hash": "sha256:d4dd8d8201d0af77"
+    "updated": "2026-12-22",
+    "hash": "sha256:530c7fd200a8c582"
   },
   "utils/": {
     "updated": "2026-10-04",

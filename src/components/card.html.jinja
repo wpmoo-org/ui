@@ -30,7 +30,7 @@
   {% if size == "sm" %}{% set classes = classes ~ " card--sm" %}{% endif %}
   {% if extra_class %}{% set classes = classes ~ " " ~ extra_class %}{% endif %}
   <div class="{{ classes }}"{% if dir %} dir="{{ dir }}"{% endif %}>
-    {% if image %}<div class="card-image"><img class="card-img-top" src="{{ image.src }}" alt="{{ image.alt }}"></div>{% endif %}
+    {% if image %}<div class="card-image"><img class="card-img-top" src="{{ image.src }}" alt="{{ image.alt }}">{% if image.note is defined %}{{ image.note }}{% endif %}</div>{% endif %}
     {% if title or subtitle or action %}
       <div class="card-header{% if header_class %} {{ header_class }}{% endif %}">
         {% if title or subtitle %}

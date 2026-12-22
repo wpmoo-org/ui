@@ -214,6 +214,17 @@ runs the slideshow and full-screen buttons, adds arrow keys and loads only the
 current photo and its neighbours. See the
 [Image Gallery block](https://ui.wpmoo.org/blocks/image-gallery/) for markup.
 
+For Image Note, the native `details` element opens without script. The module
+adds Escape, closing on an outside tap and keeping the slip in the viewport:
+
+```js
+import { initImageNotes } from "@wpmoo/ui/image-note.js";
+const release = initImageNotes(document);
+// release(); // remove the listeners again
+```
+
+See [Image Note](https://ui.wpmoo.org/components/image-note/) for markup.
+
 For the Consent block, bind the card once per document. Gated scripts,
 frames and images carry `data-consent-category` and `data-consent-src` and
 are activated only after their category is granted:
@@ -319,6 +330,12 @@ calm.
 
 ## Status And Support
 
+The `2.5.0` minor release adds the Image Note component: a photo credit or
+another short note behind a small "i" in the image's corner. It is a native
+`details` element that opens without script; the optional
+`@wpmoo/ui/image-note.js` module adds Escape, closing on an outside tap and
+keeping the slip inside the viewport.
+
 The `2.4.0` minor release adds the Site Header block and Checkbox Group with
 checkbox choice cards. Choice cards now lead with the native control on the
 label's vertical centre, so existing radio cards move their control from the
@@ -370,7 +387,7 @@ paths live in the [Installation guide](https://ui.wpmoo.org/installation/).
 Moo UI source code is MIT licensed. License details live in
 [LICENSE](LICENSE) and the [License page](https://ui.wpmoo.org/license/).
 Third-party distribution details and notices are kept separately in
-[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.4.0/THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.5.0/THIRD_PARTY_NOTICES.md).
 Catalog visual assets and their license are repository-only and are not
 included in the npm package. Asset terms live in the
-[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.4.0/ASSET_LICENSE.md).
+[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.5.0/ASSET_LICENSE.md).

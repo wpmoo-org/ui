@@ -1,5 +1,5 @@
 /*!
- * Moo UI v2.4.0 (https://wpmoo.org/)
+ * Moo UI v2.5.0 (https://wpmoo.org/)
  * Copyright 2026 WPMoo Authors
  * Licensed under MIT (https://github.com/wpmoo-org/ui/blob/main/LICENSE)
  *
@@ -76,6 +76,13 @@
   }
   50% {
     transform: scale(1);
+  }
+}
+
+@keyframes moo-image-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
   }
 }
 
@@ -4444,6 +4451,14 @@ label.btn {
     object-fit: cover;
     border-radius: 0;
   }
+  .card-image:has(> [data-image-note]) {
+    position: relative;
+    overflow: visible;
+  }
+  .card-image:has(> [data-image-note]) > .card-img-top {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
   .card-title {
     margin-bottom: 0;
     font-size: 1rem;
@@ -6558,6 +6573,109 @@ label.btn {
   }
   .popover .popover-arrow {
     display: none;
+  }
+
+  /* Image Note */
+  .image-note {
+    --moo-image-note-ink: var(--moo-image-note-sign-color, var(--bs-gray-900));
+    --moo-image-note-paper: var(--moo-image-note-sign-bg, var(--bs-white));
+    position: absolute;
+    inset-block-end: 0.125rem;
+    inset-inline-start: 0.125rem;
+    z-index: 2;
+  }
+  .image-note-trigger {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--bs-border-radius-pill);
+    color: var(--moo-image-note-ink);
+    list-style: none;
+    cursor: pointer;
+    forced-color-adjust: none;
+  }
+  .image-note-trigger::-webkit-details-marker {
+    display: none;
+  }
+  .image-note-sign {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .image-note-disc {
+    fill: var(--moo-image-note-paper);
+  }
+  .image-note > .image-note-trigger:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--moo-image-note-paper), 0 0 0 calc(3px + 2px) var(--moo-image-note-ink);
+  }
+  .image-note-slip {
+    position: absolute;
+    inset-block-end: calc(100% + 0.375rem);
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: min(17rem, 70vw);
+    padding: 0.625rem 0.875rem;
+    border: var(--bs-border-width) solid var(--moo-border);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-body-bg);
+    box-shadow: var(--bs-box-shadow);
+    color: var(--bs-body-color);
+    font-size: 0.76562rem;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    translate: var(--moo-image-note-shift, 0) 0;
+  }
+  .image-note-slip::before {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    height: 0.375rem;
+    content: "";
+  }
+  .image-note-slip::after {
+    position: absolute;
+    inset-block-end: calc(-0.25rem - var(--bs-border-width));
+    inset-inline-start: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: var(--bs-border-width) solid var(--moo-border);
+    border-top: 0;
+    border-left: 0;
+    background-color: inherit;
+    content: "";
+    translate: calc(var(--moo-image-note-shift, 0px) * -1) 0;
+    rotate: 45deg;
+  }
+  .image-note-end {
+    inset-inline: auto 0.125rem;
+  }
+  .image-note-end > .image-note-slip {
+    inset-inline: auto 0;
+  }
+  .image-note-end > .image-note-slip::after {
+    inset-inline: auto 0.5rem;
+  }
+  .image-note[open] {
+    --moo-image-note-ink: var(--moo-image-note-sign-bg, var(--bs-white));
+    --moo-image-note-paper: var(--moo-image-note-sign-color, var(--bs-gray-900));
+  }
+  @media (hover: hover) {
+    .image-note:hover:not([data-image-note-dismissed])::details-content {
+      content-visibility: visible;
+    }
+    .image-note:hover:not([data-image-note-dismissed]) {
+      --moo-image-note-ink: var(--moo-image-note-sign-bg, var(--bs-white));
+      --moo-image-note-paper: var(--moo-image-note-sign-color, var(--bs-gray-900));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .image-note[open] > .image-note-slip,
+.image-note:hover:not([data-image-note-dismissed]) .image-note-slip {
+      animation: moo-image-note-in 180ms ease-out;
+    }
   }
 
   /* Dialog */
