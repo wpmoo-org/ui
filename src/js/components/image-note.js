@@ -1,5 +1,6 @@
 const instances = new WeakMap();
 const VIEWPORT_MARGIN = 8;
+const DIALOG = "dialog, [role='dialog'], [role='alertdialog']";
 
 export default class ImageNote {
   static getInstance(element) {
@@ -80,20 +81,25 @@ export default class ImageNote {
     // Escape belongs to the dialog that holds the focus, unless the note lies
     // inside it.
     const active = element.ownerDocument.activeElement;
-    const dialog = active?.closest("dialog, [role='dialog'], [role='alertdialog']");
+    const dialog = active?.closest(DIALOG);
     if (dialog && !dialog.contains(element)) {
       return;
     }
     if (this._slip.contains(active)) {
       this._trigger.focus({ preventScroll: true });
     }
+    const wasOpen = element.open;
     element.open = false;
     if (hovered) {
       element.dataset.imageNoteDismissed = "";
     }
-    // A modal <dialog> closes on any Escape that is not cancelled.
-    event.preventDefault();
-    event.stopPropagation();
+    // A slip that only shows on hover does not use up the key: the page may
+    // need it too. A dialog around the note must still stay open, and a modal
+    // <dialog> closes on any Escape that is not cancelled.
+    if (wasOpen || element.closest(DIALOG)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
   }
 
   // Moves the slip sideways, just far enough to stay inside the viewport.

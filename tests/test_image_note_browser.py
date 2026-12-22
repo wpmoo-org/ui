@@ -149,6 +149,22 @@ class ImageNoteBrowserTests(CatalogTestCase):
         page.keyboard.press("Escape")
         self.assertFalse(is_open())
 
+        # A slip shown by hover alone hides on Escape and leaves the key to the page.
+        if not touch:
+            page.evaluate('''() => {
+              window.pageEscapes = 0;
+              window.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") window.pageEscapes += 1;
+              });
+            }''')
+            page.mouse.move(0, 0)
+            trigger.hover()
+            expect(slip).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(slip).to_be_hidden()
+            self.assertEqual(page.evaluate("window.pageEscapes"), 1)
+            page.mouse.move(0, 0)
+
         # Inside a modal dialog, Escape closes the note first and the dialog next.
         page.evaluate('''() => {
           const dialog = document.createElement("dialog");

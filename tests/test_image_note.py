@@ -48,11 +48,12 @@ class ImageNoteTests(unittest.TestCase):
         script = """
 import assert from "node:assert/strict";
 import ImageNote from "./src/js/components/image-note.js";
-const press = (dialogHoldsNote) => {
+const press = (dialogHoldsNote, { open = true, hovered = false } = {}) => {
   const dialog = dialogHoldsNote === null ? null : { contains: () => dialogHoldsNote };
   const note = Object.create(ImageNote.prototype);
   note._element = {
-    open: true, dataset: {}, matches: () => false,
+    open, dataset: {}, matches: () => hovered,
+    closest: () => (dialogHoldsNote ? dialog : null),
     ownerDocument: { activeElement: { closest: () => dialog } },
   };
   note._slip = { contains: () => false };
@@ -68,6 +69,10 @@ const press = (dialogHoldsNote) => {
 assert.deepEqual(press(null), [false, true, true]);
 assert.deepEqual(press(true), [false, true, true]);
 assert.deepEqual(press(false), [true, false, false]);
+// Shown by hover alone: the page keeps the key, a dialog around the note does not.
+const hover = { open: false, hovered: true };
+assert.deepEqual(press(null, hover), [false, false, false]);
+assert.deepEqual(press(true, hover), [false, true, true]);
 """
         result = subprocess.run(
             ["node", "--input-type=module", "--eval", script],
