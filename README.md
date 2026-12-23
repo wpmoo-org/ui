@@ -225,6 +225,18 @@ const release = initImageNotes(document);
 
 See [Image Note](https://ui.wpmoo.org/components/image-note/) for markup.
 
+For Card Strip, the row scrolls natively without script. The module puts a
+position line and two buttons in place of the scrollbar while cards lie
+outside the row:
+
+```js
+import { initCardStrips } from "@wpmoo/ui/card-strip.js";
+const release = initCardStrips(document);
+// release(); // remove the listeners again
+```
+
+See [Card Strip](https://ui.wpmoo.org/components/card-strip/) for markup.
+
 For the Consent block, bind the card once per document. Gated scripts,
 frames and images carry `data-consent-category` and `data-consent-src` and
 are activated only after their category is granted:

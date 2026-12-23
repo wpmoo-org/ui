@@ -1,0 +1,109 @@
+// Bootstrap's Carousel shows one slide at a time, hides the others from
+// assistive technology and needs script, and Bootstrap has no scroll-snap
+// utility. This namespace lays cards out on a native scroll container.
+
+/* Card Strip */
+.card-strip {
+  --moo-card-strip-columns: #{$moo-card-strip-columns};
+  --moo-card-strip-gap: #{$moo-card-strip-gap};
+  --moo-card-strip-room: #{$moo-card-strip-room};
+  // The track below reports no width of its own, so a flex parent would let
+  // the strip shrink to its buttons.
+  width: 100%;
+  min-width: 0;
+
+  @include media-breakpoint-up(sm) {
+    --moo-card-strip-columns: #{$moo-card-strip-columns-sm};
+  }
+
+  @include media-breakpoint-up(lg) {
+    --moo-card-strip-columns: #{$moo-card-strip-columns-lg};
+  }
+}
+
+// A scroll container clips what its cards paint outside themselves. The room
+// keeps focus rings and shadows whole; the margin takes the room back.
+.card-strip-track {
+  display: flex;
+  gap: var(--moo-card-strip-gap);
+  margin: calc(var(--moo-card-strip-room) * -1);
+  padding: var(--moo-card-strip-room);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  scroll-padding-inline: var(--moo-card-strip-room);
+  scroll-snap-type: x mandatory;
+  // The track takes its width from its container, never from the row of
+  // cards, so a grid or flex parent cannot grow to the row's length.
+  contain: inline-size;
+}
+
+.card-strip-track > li {
+  display: flex;
+  flex: none;
+  width: calc((100% - var(--moo-card-strip-gap) * (var(--moo-card-strip-columns) - 1)) / var(--moo-card-strip-columns));
+  scroll-snap-align: start;
+}
+
+.card-strip-track > li > * {
+  flex: 1;
+  min-width: 0;
+}
+
+// card-strip.js marks the root while its line and buttons stand in for the
+// scrollbar.
+.card-strip[data-card-strip-ready] > .card-strip-track {
+  scrollbar-width: none;
+}
+
+.card-strip-controls {
+  display: flex;
+  align-items: center;
+  gap: $spacer * .5;
+  margin-top: $spacer * 1.25;
+}
+
+.card-strip-controls[hidden] {
+  display: none;
+}
+
+// The line stands for the whole row and the thumb for the part in view;
+// card-strip.js sets where it starts and how long it is.
+.card-strip-line {
+  flex: 1;
+  height: calc(var(--bs-border-width) * 2);
+  margin-inline-end: $spacer * .5;
+  border-radius: var(--bs-border-radius-pill);
+  background-color: var(--moo-border);
+}
+
+.card-strip-thumb {
+  display: block;
+  width: calc(var(--moo-card-strip-share, 1) * 100%);
+  height: 100%;
+  margin-inline-start: calc(var(--moo-card-strip-from, 0) * 100%);
+  border-radius: inherit;
+  background-color: var(--moo-foreground);
+}
+
+// At an end of the row the button keeps its place and its focus.
+.card-strip-controls > .btn[aria-disabled="true"] {
+  opacity: var(--moo-disabled-control-opacity);
+  cursor: default;
+}
+
+.card-strip-controls:dir(rtl) > .btn > svg {
+  transform: scaleX(-1);
+}
+
+// System colours replace both grounds, so the thumb needs one of its own.
+@media (forced-colors: active) {
+  .card-strip-line {
+    border: var(--bs-border-width) solid currentColor;
+  }
+
+  .card-strip-thumb {
+    forced-color-adjust: none;
+    background-color: currentColor;
+  }
+}

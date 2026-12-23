@@ -78,9 +78,26 @@ The catalog serves its native ESM file and unchanged license separately under
 - **License:** MIT
 - **Source and license:** <https://github.com/kurkle/color/blob/v0.3.4/LICENSE.md>
 
+## Technology logos in the catalog
+
+The Logo Cloud page of the catalog shows these logos unchanged, to name the
+technologies Moo UI builds on or works with. The files are in
+`site/static/images/logos/` and are not included in the npm package. They
+belong to their owners, who do not endorse Moo UI.
+
+- **Bootstrap:** the logo mark of the Bootstrap project, see
+  <https://getbootstrap.com/docs/5.3/about/brand/>.
+- **Astro:** the logo of the Astro project, see <https://astro.build/press/>.
+- **PHP:** the PHP logo by Colin Viebrock, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+  see <https://www.php.net/download-logos.php>.
+- **Python:** "Python" and the Python logos are trademarks or registered
+  trademarks of the Python Software Foundation, see
+  <https://www.python.org/psf/trademarks/>.
+
 ## WPMoo visual assets
 
-WPMoo-generated visual assets, including image assets under `site/static/images/`,
+WPMoo-generated visual assets, including image assets under `site/static/images/`
+other than the technology logos above,
 are original WPMoo work and are not licensed under MIT unless explicitly
 stated. See the
 [repository visual asset license](https://github.com/wpmoo-org/ui/blob/v2.5.0/ASSET_LICENSE.md).

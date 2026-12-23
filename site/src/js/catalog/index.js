@@ -24,6 +24,7 @@ const FEATURE_SELECTORS = {
   floatingPanel: "[data-floating-panel]",
   imageGallery: "[data-image-gallery]",
   imageNote: "[data-image-note]",
+  cardStrip: "[data-card-strip]",
   consent: "[data-consent]",
   slider: "[data-slider]",
   tableOfContents: "[data-toc]",
@@ -198,6 +199,13 @@ export function initCatalog(root = document) {
     FEATURE_SELECTORS.imageNote,
     () => import("../../../../src/js/components/image-note.js"),
     ({ initImageNotes }) => initImageNotes(root),
+  );
+  pushLazyFeature(
+    disposers,
+    root,
+    FEATURE_SELECTORS.cardStrip,
+    () => import("../../../../src/js/components/card-strip.js"),
+    ({ initCardStrips }) => initCardStrips(root),
   );
   pushLazyFeature(
     disposers,

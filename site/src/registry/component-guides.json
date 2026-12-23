@@ -1597,6 +1597,90 @@
       "card"
     ]
   },
+  "logo-cloud": {
+    "metaTitle": "Logo Cloud: partner logos for Bootstrap 5 in dark mode",
+    "metaDescription": "A strip or grid of partner, member or award logos for Bootstrap 5: one visual weight, a light ground or a second file in dark mode, names for screen readers.",
+    "summary": "Logos come in every shape and are mostly drawn for white paper. Logo Cloud fits each one into a box of the same size, so a crest and a long word mark carry about the same weight, and lays the boxes out as a strip or as a grid. In dark mode each logo stays unchanged on a light ground, unless you give it a second file or allow it to be inverted. It needs no script.",
+    "whenToUse": [
+      "Memberships, partners, sponsors and clients.",
+      "Awards, certificates and programmes, each linking to its own page.",
+      "Pages with a dark theme, where a logo drawn for white paper would disappear."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "For photos of any shape in rows; use the Image Gallery block."
+      },
+      {
+        "text": "For one organisation with a text and an action.",
+        "slug": "card"
+      },
+      {
+        "text": "For people; use their portrait or initials.",
+        "slug": "avatar"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the next logo that is a link."
+      }
+    ],
+    "related": [
+      "card",
+      "item",
+      "avatar"
+    ]
+  },
+  "card-strip": {
+    "metaTitle": "Card Strip: a scrolling row of Bootstrap 5 cards",
+    "metaDescription": "A row of Bootstrap 5 cards that slides sideways by swipe, wheel, keyboard or buttons. Native scroll snapping, no autoplay, right-to-left text, works without script.",
+    "summary": "Card Strip shows several linked cards at once and lets the reader slide to the rest. It is a native scroll container with snap points, so swipe, wheel, keyboard and scrollbar work before any script runs and every card stays in the page. A small optional module puts a position line and two buttons under the row while cards lie outside it. It never moves on its own.",
+    "whenToUse": [
+      "Latest news, posts or events on an overview page.",
+      "A row of related products, courses or places that links to their pages.",
+      "Phones, where a grid of many cards would become a very long page."
+    ],
+    "whenNotToUse": [
+      {
+        "text": "For content every reader has to see; put it in a grid.",
+        "slug": "card"
+      },
+      {
+        "text": "For photos to look at; use the Image Gallery block."
+      },
+      {
+        "text": "For records to compare, sort or filter.",
+        "slug": "datatable"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus to the next link in the cards; the row slides along with it."
+      },
+      {
+        "keys": [
+          "Enter"
+        ],
+        "action": "On a button, moves the row by the cards in view."
+      },
+      {
+        "keys": [
+          "Space"
+        ],
+        "action": "On a button, moves the row by the cards in view."
+      }
+    ],
+    "related": [
+      "card",
+      "item",
+      "logo-cloud"
+    ]
+  },
   "dialog": {
     "metaTitle": "Dialog: Bootstrap 5 modal with shadcn-style design and sizes",
     "metaDescription": "A Bootstrap 5 modal dialog with a shadcn-style surface, sizes up to fullscreen, centered and scrollable layouts, a static backdrop option, and RTL support.",

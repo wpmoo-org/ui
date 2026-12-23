@@ -216,6 +216,18 @@
     "description": "Keep a photo credit or another short image note behind a small i in the image's corner."
   },
   {
+    "slug": "logo-cloud",
+    "label": "Logo Cloud",
+    "status": "ready",
+    "description": "Show the logos of members, partners or awards at one weight, as a strip or a grid, in light and dark mode."
+  },
+  {
+    "slug": "card-strip",
+    "label": "Card Strip",
+    "status": "ready",
+    "description": "Lay cards out in one row that slides sideways by swipe, wheel, keyboard or two buttons."
+  },
+  {
     "slug": "dialog",
     "label": "Dialog",
     "status": "ready",

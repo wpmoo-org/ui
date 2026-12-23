@@ -38,6 +38,8 @@ EXPECTED_SCSS_SOURCE_FILES = {
     "scss/components/_empty.scss",
     "scss/components/_item.scss",
     "scss/components/_image_note.scss",
+    "scss/components/_logo_cloud.scss",
+    "scss/components/_card_strip.scss",
     "scss/components/_field.scss",
     "scss/components/_gallery.scss",
     "scss/components/_input.scss",
@@ -120,6 +122,7 @@ EXPECTED_PACKAGE_FILES = {
     "dist/js/floating-panel.js",
     "dist/js/image-gallery.js",
     "dist/js/image-note.js",
+    "dist/js/card-strip.js",
     "dist/js/consent.js",
     "dist/js/password-requirements.js",
     "dist/js/toc.js",
@@ -154,6 +157,7 @@ EXPECTED_PACKAGE_EXPORTS = {
     "./floating-panel.js": "./dist/js/floating-panel.js",
     "./image-gallery.js": "./dist/js/image-gallery.js",
     "./image-note.js": "./dist/js/image-note.js",
+    "./card-strip.js": "./dist/js/card-strip.js",
     "./consent.js": "./dist/js/consent.js",
     "./password-requirements.js": "./dist/js/password-requirements.js",
     "./toc.js": "./dist/js/toc.js",
@@ -518,6 +522,7 @@ class PackageMetadataTests(unittest.TestCase):
                 "floating-panel.js",
                 "image-gallery.js",
                 "image-note.js",
+                "card-strip.js",
                 "consent.js",
                 "password-requirements.js",
                 "toc.js",
@@ -746,6 +751,7 @@ import { initSheets } from "@wpmoo/ui/sheet.js";
 import FloatingPanel from "@wpmoo/ui/floating-panel.js";
 import ImageGallery, { initImageGalleries } from "@wpmoo/ui/image-gallery.js";
 import ImageNote, { initImageNotes } from "@wpmoo/ui/image-note.js";
+import CardStrip, { initCardStrips } from "@wpmoo/ui/card-strip.js";
 import ConsentManager, { initConsent, consentRevision } from "@wpmoo/ui/consent.js";
 import PasswordRequirements from "@wpmoo/ui/password-requirements.js";
 import MooUI, {
@@ -763,6 +769,7 @@ import MooUI, {
   FloatingPanel as AggregateFloatingPanel,
   ImageGallery as AggregateImageGallery,
   ImageNote as AggregateImageNote,
+  CardStrip as AggregateCardStrip,
   ConsentManager as AggregateConsentManager,
   PasswordRequirements as AggregatePasswordRequirements,
 } from "@wpmoo/ui/moo-ui.js";
@@ -823,6 +830,10 @@ if (
   typeof initImageNotes !== "function" ||
   MooUI.ImageNote !== AggregateImageNote ||
   typeof AggregateImageNote.getOrCreateInstance !== "function" ||
+  typeof CardStrip.getOrCreateInstance !== "function" ||
+  typeof initCardStrips !== "function" ||
+  MooUI.CardStrip !== AggregateCardStrip ||
+  typeof AggregateCardStrip.getOrCreateInstance !== "function" ||
   typeof ConsentManager.getOrCreateInstance !== "function" ||
   typeof initConsent !== "function" ||
   typeof consentRevision !== "function" ||
@@ -1058,6 +1069,7 @@ for (const specifier of [
             "floating-panel.js",
             "image-gallery.js",
             "image-note.js",
+            "card-strip.js",
             "consent.js",
             "password-requirements.js",
             "slider.js",
