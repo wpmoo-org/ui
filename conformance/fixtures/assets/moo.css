@@ -1,5 +1,5 @@
 /*!
- * Moo UI v2.5.0 (https://wpmoo.org/)
+ * Moo UI v2.6.0 (https://wpmoo.org/)
  * Copyright 2026 WPMoo Authors
  * Licensed under MIT (https://github.com/wpmoo-org/ui/blob/main/LICENSE)
  *
@@ -8477,6 +8477,193 @@ label.btn {
     opacity: var(--moo-gallery-progress-opacity, 0.08);
   }
 
+  /* Logo Cloud */
+  .logo-cloud {
+    --moo-logo-cloud-width: 11.25rem;
+    --moo-logo-cloud-height: 4.5rem;
+    --moo-logo-cloud-columns: 2;
+    --moo-logo-cloud-sheet-bg: var(--bs-white);
+    display: grid;
+    grid-template-columns: repeat(var(--moo-logo-cloud-columns), minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 576px) {
+    .logo-cloud:not(.logo-cloud-grid) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+  .logo-cloud > li {
+    max-width: 100%;
+  }
+  .logo-cloud-item {
+    display: flex;
+    align-items: center;
+    height: var(--moo-logo-cloud-height);
+    padding-block: 0.5rem;
+    padding-inline: 0 1.5rem;
+    border-radius: var(--bs-border-radius);
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (min-width: 576px) {
+    .logo-cloud-item {
+      width: var(--moo-logo-cloud-width);
+      max-width: 100%;
+    }
+  }
+  .logo-cloud-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .logo-cloud-name {
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .logo-cloud-grid {
+    --moo-logo-cloud-width: 100%;
+    width: 100%;
+  }
+  @media (min-width: 992px) {
+    .logo-cloud-grid {
+      --moo-logo-cloud-columns: 4;
+    }
+  }
+  .logo-cloud-grid .logo-cloud-item {
+    justify-content: center;
+    padding-inline: 0.75rem;
+    text-align: center;
+  }
+  .logo-cloud-image-dark {
+    display: none;
+  }
+  @media (forced-colors: none) {
+    :scope[data-bs-theme="dark"] .logo-cloud-image {
+      filter: invert(1) hue-rotate(180deg);
+      mix-blend-mode: screen;
+    }
+    :scope[data-bs-theme="dark"] .logo-cloud-image-mono {
+      filter: grayscale(1) invert(1) contrast(1.15);
+      opacity: .85;
+    }
+    :scope[data-bs-theme="dark"] .logo-cloud-image-dark,
+:scope[data-bs-theme="dark"] .logo-cloud-image-keep,
+:scope[data-bs-theme="dark"] .logo-cloud-image-sheet {
+      filter: none;
+      mix-blend-mode: normal;
+    }
+    :scope[data-bs-theme="dark"] .logo-cloud-image-light {
+      display: none;
+    }
+    :scope[data-bs-theme="dark"] .logo-cloud-image-dark {
+      display: block;
+    }
+    :scope[data-bs-theme="dark"] .logo-cloud-item:has(> .logo-cloud-image-sheet) {
+      justify-content: center;
+      padding-inline: 0.75rem;
+      background-color: var(--moo-logo-cloud-sheet-bg);
+    }
+  }
+  @media (forced-colors: active) {
+    .logo-cloud-item:has(> .logo-cloud-image) {
+      justify-content: center;
+      padding-inline: 0.75rem;
+      background-color: var(--moo-logo-cloud-sheet-bg);
+      forced-color-adjust: none;
+    }
+  }
+
+  /* Card Carousel */
+  .card-carousel {
+    --moo-card-carousel-columns: 1.15;
+    --moo-card-carousel-gap: 1rem;
+    --moo-card-carousel-room: 0.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+  @media (min-width: 576px) {
+    .card-carousel {
+      --moo-card-carousel-columns: 2;
+    }
+  }
+  @media (min-width: 992px) {
+    .card-carousel {
+      --moo-card-carousel-columns: 3;
+    }
+  }
+  .card-carousel-track {
+    display: flex;
+    gap: var(--moo-card-carousel-gap);
+    margin: calc(var(--moo-card-carousel-room) * -1);
+    padding: var(--moo-card-carousel-room);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    list-style: none;
+    scroll-padding-inline: var(--moo-card-carousel-room);
+    scroll-snap-type: x mandatory;
+    contain: inline-size;
+  }
+  .card-carousel-track > li {
+    display: flex;
+    flex: none;
+    width: calc((100% - var(--moo-card-carousel-gap) * (var(--moo-card-carousel-columns) - 1)) / var(--moo-card-carousel-columns));
+    scroll-snap-align: start;
+  }
+  .card-carousel-track > li > * {
+    flex: 1;
+    min-width: 0;
+  }
+  .card-carousel[data-card-carousel-ready] > .card-carousel-track {
+    scrollbar-width: none;
+  }
+  .card-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .card-carousel-controls[hidden] {
+    display: none;
+  }
+  .card-carousel-line {
+    flex: 1;
+    height: calc(var(--bs-border-width) * 2);
+    margin-inline-end: 0.5rem;
+    border-radius: var(--bs-border-radius-pill);
+    background-color: var(--moo-border);
+  }
+  .card-carousel-thumb {
+    display: block;
+    width: calc(var(--moo-card-carousel-share, 1) * 100%);
+    height: 100%;
+    margin-inline-start: calc(var(--moo-card-carousel-from, 0) * 100%);
+    border-radius: var(--bs-border-radius-pill);
+    background-color: var(--moo-foreground);
+  }
+  .card-carousel-controls > [aria-disabled="true"] {
+    opacity: var(--moo-disabled-control-opacity);
+    cursor: default;
+  }
+  .card-carousel-controls:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+  @media (forced-colors: active) {
+    .card-carousel-line {
+      border: var(--bs-border-width) solid currentColor;
+    }
+    .card-carousel-thumb {
+      forced-color-adjust: none;
+      background-color: currentColor;
+    }
+  }
+
   /* Focus and keyboard navigation */
   .form-label,
 .form-check-label {
@@ -8938,6 +9125,26 @@ label.btn {
   @media (prefers-reduced-motion: no-preference) {
     .animate-breathe {
       animation: moo-breathe 2s ease-in-out infinite;
+    }
+  }
+  .external-link::after {
+    display: inline-block;
+    width: .75em;
+    height: .75em;
+    margin-inline-start: .25em;
+    vertical-align: -.05em;
+    content: "";
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M7 17 17 7M8 7h9v9'/%3e%3c/svg%3e") center/contain no-repeat;
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M7 17 17 7M8 7h9v9'/%3e%3c/svg%3e") center/contain no-repeat;
+  }
+  .external-link:dir(rtl)::after {
+    transform: scaleX(-1);
+  }
+  @media (forced-colors: active) {
+    .external-link::after {
+      forced-color-adjust: none;
+      background-color: LinkText;
     }
   }
 

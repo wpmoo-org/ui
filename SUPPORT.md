@@ -246,7 +246,7 @@ only; no Moo UI build tooling is involved.
 The archive is reproducible byte-for-byte from the repository source at any
 time. The Moo UI 2.6.0 source carries kit contract
 version 1.0; its development archive hashes to SHA-256
-`30dbd1fc553c41462d1bb1b498bf0479735ba966e98b976e9ee5a66218d83e05`.
+`05a727dc9dcca4e4528e152ae8baa3a981592fa5d9bb9f06cd31cad35a269cbc`.
 The [released Moo UI 1.1.0 source](https://github.com/wpmoo-org/ui/releases/tag/v1.1.0)
 archive hashes to SHA-256
 `e4ab6c256ce4e2e1a3a82a42fdfbbf90f5c5871c14d4853fce928546a8cafbac`.
