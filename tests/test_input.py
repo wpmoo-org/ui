@@ -51,6 +51,35 @@ class InputTests(CatalogTestCase):
         self.assertIn('aria-label="Search catalog"', output)
         self.assertNotIn(" id=", output)
 
+    def test_name_and_extra_attributes_reach_the_native_input(self) -> None:
+        output = self.render_input(
+            'input(label="Seats", id="seats", type="number", value=0, '
+            'name="seats[\\"a\\"]", input_attrs=\'min="0" step="1"\')'
+        )
+
+        self.assertIn(
+            '<input class="form-control" id="seats" type="number" '
+            'name="seats[&#34;a&#34;]" value="0" min="0" step="1">',
+            output,
+        )
+
+    def test_native_types_are_supported_and_unknown_types_fail(self) -> None:
+        for kind in (
+            "text", "search", "file", "email", "password", "url", "number",
+            "tel", "date", "datetime-local", "time", "month", "week",
+        ):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    self.render_input(f'input(aria_label="Field", type="{kind}")'),
+                    f'<input class="form-control" type="{kind}" aria-label="Field">',
+                )
+        self.assertIn(
+            'class="form-control form-control-color"',
+            self.render_input('input(aria_label="Accent", type="color")'),
+        )
+        with self.assertRaisesRegex(ValueError, "Unknown input type: range"):
+            self.render_input('input(aria_label="Field", type="range")')
+
     def test_input_requires_exactly_one_accessible_name_source(self) -> None:
         for call in (
             "input()",
@@ -71,20 +100,6 @@ class InputTests(CatalogTestCase):
             "Visible input labels require id",
         ):
             self.render_input('input(label="Search")')
-
-    def test_input_supports_only_approved_native_types(self) -> None:
-        for input_type in ("text", "search", "file", "email", "password"):
-            with self.subTest(input_type=input_type):
-                output = self.render_input(
-                    f'input(aria_label="Query", type="{input_type}")'
-                )
-                self.assertIn(f'type="{input_type}"', output)
-
-        with self.assertRaisesRegex(
-            ValueError,
-            "Unknown input type: tel",
-        ):
-            self.render_input('input(aria_label="Phone", type="tel")')
 
     def test_password_input_rejects_a_rendered_value(self) -> None:
         with self.assertRaisesRegex(

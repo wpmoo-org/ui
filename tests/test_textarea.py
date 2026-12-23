@@ -33,6 +33,16 @@ class TextareaTests(CatalogTestCase):
             'placeholder="&lt;draft&gt;">&lt;hello&gt;</textarea>',
         )
 
+    def test_name_and_extra_attributes_reach_the_native_textarea(self) -> None:
+        output = self.render_textarea(
+            'textarea(aria_label="Message", name="message", input_attrs=\'maxlength="500" required\')'
+        )
+
+        self.assertIn(
+            '<textarea class="form-control" name="message" rows="3" aria-label="Message" maxlength="500" required>',
+            output,
+        )
+
     def test_textarea_requires_exactly_one_accessible_name_source(self) -> None:
         for call in (
             "textarea()",

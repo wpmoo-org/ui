@@ -37,6 +37,14 @@ class SelectTests(CatalogTestCase):
         )
         self.assertIn('<option value="ui" selected>UI</option>', output)
 
+    def test_name_and_extra_attributes_reach_the_native_select(self) -> None:
+        output = self.render_select(
+            'select(aria_label="Class", name="class", '
+            'options=[{"value": "1", "label": "1a"}], input_attrs=\'autocomplete="off"\')'
+        )
+
+        self.assertIn('<select class="form-select" name="class" aria-label="Class" autocomplete="off">', output)
+
     def test_select_requires_accessible_name_and_options(self) -> None:
         invalid_calls = (
             ("select()", "Select requires exactly one of label or aria_label"),
