@@ -1633,10 +1633,10 @@
       "avatar"
     ]
   },
-  "card-strip": {
-    "metaTitle": "Card Strip: a scrolling row of Bootstrap 5 cards",
+  "card-carousel": {
+    "metaTitle": "Card Carousel: a scrolling row of Bootstrap 5 cards",
     "metaDescription": "A row of Bootstrap 5 cards that slides sideways by swipe, wheel, keyboard or buttons. Native scroll snapping, no autoplay, right-to-left text, works without script.",
-    "summary": "Card Strip shows several linked cards at once and lets the reader slide to the rest. It is a native scroll container with snap points, so swipe, wheel, keyboard and scrollbar work before any script runs and every card stays in the page. A small optional module puts a position line and two buttons under the row while cards lie outside it. It never moves on its own.",
+    "summary": "Card Carousel shows several linked cards at once and lets the reader slide to the rest. It is a native scroll container with snap points, so swipe, wheel, keyboard and scrollbar work before any script runs and every card stays in the page. A small optional module puts a position line and two buttons under the row while cards lie outside it. It never moves on its own.",
     "whenToUse": [
       "Latest news, posts or events on an overview page.",
       "A row of related products, courses or places that links to their pages.",

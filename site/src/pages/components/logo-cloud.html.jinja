@@ -10,8 +10,10 @@
     {% set logos = root_path ~ "assets/images/logos/" %}
     {% set bootstrap = {"name": "Bootstrap", "href": "https://getbootstrap.com/", "src": logos ~ "bootstrap.svg", "dark_src": logos ~ "bootstrap-white.svg", "width": 512, "height": 408} %}
     {% set astro = {"name": "Astro", "href": "https://astro.build/", "src": logos ~ "astro.svg", "dark_src": logos ~ "astro-light.svg", "width": 460, "height": 160} %}
-    {% set php = {"name": "PHP", "href": "https://www.php.net/", "src": logos ~ "php.svg", "width": 711, "height": 384} %}
+    {% set php = {"name": "PHP", "href": "https://www.php.net/", "src": logos ~ "php.svg", "width": 100, "height": 50, "dark_src": logos ~ "php-white.svg"} %}
     {% set python = {"name": "Python", "href": "https://www.python.org/", "src": logos ~ "python.svg", "width": 518, "height": 153} %}
+    {% set typescript = {"name": "TypeScript", "href": "https://www.typescriptlang.org/", "src": logos ~ "typescript.svg", "dark_src": logos ~ "typescript.svg", "width": 256, "height": 256} %}
+    {% set javascript = {"name": "JavaScript", "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "src": logos ~ "javascript.svg", "dark_src": logos ~ "javascript.svg", "width": 630, "height": 630} %}
 
     {% set strip %}
       {{ logo_cloud([bootstrap, astro, php], label="Technologies behind Moo UI") }}
@@ -24,9 +26,8 @@
 
     {% set grid %}
       {{ logo_cloud([
-        bootstrap, astro, php, python,
-        {"name": "Odoo", "href": "https://www.odoo.com/"}, {"name": "Sass", "href": "https://sass-lang.com/"},
-        {"name": "Jinja", "href": "https://jinja.palletsprojects.com/"}, {"name": "npm", "href": "https://www.npmjs.com/"}
+        bootstrap, astro, php, python, typescript, javascript,
+        {"name": "Odoo", "href": "https://www.odoo.com/"}, {"name": "Sass", "href": "https://sass-lang.com/"}
       ], label="Works with", layout="grid") }}
     {% endset %}
     {{ render_component_example("logo-cloud", "Logo Cloud", "grid", "Grid", "Add <code>.logo-cloud-grid</code> for equal columns across the whole width, two on phones and four from the large breakpoint. An organisation without a logo file shows its name.", grid, preview_class="moo-example__preview--wide") }}
@@ -39,7 +40,7 @@
         ], label="Logos in dark mode") }}
       </div>
     {% endset %}
-    {{ render_component_example("logo-cloud", "Logo Cloud", "dark-mode", "Dark mode", "A logo keeps its colours, and its box becomes a light ground. When the organisation offers a file for dark grounds, show it with <code>.logo-cloud-image-dark</code> beside <code>.logo-cloud-image-light</code>, as for Bootstrap here. <code>.logo-cloud-image-invert</code> turns light and dark round without a second file. That changes the brand's colours, so use it only for your own logo or with permission.", dark_mode, preview_class="moo-example__preview--wide") }}
+    {{ render_component_example("logo-cloud", "Logo Cloud", "dark-mode", "Dark mode", "A logo keeps its colours, and its box becomes a light ground. When the organisation offers a file for dark grounds, show it with <code>.logo-cloud-image-dark</code> beside <code>.logo-cloud-image-light</code>, as for Bootstrap here. A logo with a ground of its own can name the same file for both. <code>.logo-cloud-image-invert</code> turns light and dark round without a second file. That changes the brand's colours, so use it only for your own logo or with permission.", dark_mode, preview_class="moo-example__preview--wide") }}
 
     {% set arabic %}
       <div class="w-100" dir="rtl">{{ logo_cloud([bootstrap, astro, php], label="التقنيات وراء Moo UI") }}</div>

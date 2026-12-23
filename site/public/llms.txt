@@ -23,8 +23,8 @@ implementation.
 - Support policy: https://github.com/wpmoo-org/ui/blob/main/SUPPORT.md
 
 The 2.6.0 release adds Logo Cloud (partner and member logos in equal boxes,
-with three dark-mode treatments), Card Strip (a row of cards on a native scroll
-container, with the optional card-strip.js runtime) and the `external-link`
+with three dark-mode treatments), Card Carousel (a row of cards on a native scroll
+container, with the optional card-carousel.js runtime) and the `external-link`
 utility class. Input, Select and Textarea macros accept `name` and trusted
 `input_attrs`, Input accepts 14 native types, and Data Table accepts `labels`
 for every fixed text.
@@ -79,7 +79,7 @@ not independent or accredited certification.
 - `@wpmoo/ui/floating-panel.js`: explicit FloatingPanel lifecycle for non-modal floating cards, local dismissal persistence and reopening; no import-time scan
 - `@wpmoo/ui/image-gallery.js`: explicit ImageGallery lifecycle and `initImageGalleries(root)` for the Image Gallery block lightbox (Bootstrap Modal and Carousel); loads large photos only on open, no import-time scan
 - `@wpmoo/ui/image-note.js`: explicit ImageNote lifecycle and `initImageNotes(root)` for the note on an image: Escape, outside dismissal and viewport placement over a native `details` element; no import-time scan
-- `@wpmoo/ui/card-strip.js`: explicit CardStrip lifecycle and `initCardStrips(root)` for a row of cards on a native scroll container: position line and previous/next buttons while cards lie outside the row; no autoplay, no import-time scan
+- `@wpmoo/ui/card-carousel.js`: explicit CardCarousel lifecycle and `initCardCarousels(root)` for a row of cards on a native scroll container: position line and previous/next buttons while cards lie outside the row; no autoplay, no import-time scan
 - `@wpmoo/ui/consent.js`: explicit ConsentManager lifecycle and `initConsent(root)` for the Consent block: first-party consent record, `granted`, `whenGranted`, `moo:consent:*` events and `data-consent-category` gates; no import-time scan, no third-party request
 - `@wpmoo/ui/password-requirements.js`: dependency-free PasswordRequirements lifecycle, confirmation and submit feedback; optional host analysis, no built-in strength rating or import-time scan
 - `@wpmoo/ui/state.js`: classic placement-dependent browser state bootstrap (not ESM)
@@ -128,7 +128,7 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js"; // only when plugins are use
 Optional Moo UI ESM is imported only for documented gaps and must be initialized
 explicitly. Importing `combobox.js`, `context-menu.js`, `datatable.js`,
 `sidebar.js`, `chart.js`, `datepicker.js`, `slider.js`, `sheet.js`,
-`overlay-scrollbar.js`, `floating-panel.js`, `image-gallery.js`, `image-note.js`, `card-strip.js`,
+`overlay-scrollbar.js`, `floating-panel.js`, `image-gallery.js`, `image-note.js`, `card-carousel.js`,
 `consent.js`, `password-requirements.js`, or the aggregate
 `moo-ui.js` does not scan the document.
 
@@ -181,7 +181,7 @@ explicitly. Importing `combobox.js`, `context-menu.js`, `datatable.js`,
 - [Button](https://ui.wpmoo.org/components/button/)
 - [Button Group](https://ui.wpmoo.org/components/button-group/)
 - [Card](https://ui.wpmoo.org/components/card/)
-- [Card Strip](https://ui.wpmoo.org/components/card-strip/)
+- [Card Carousel](https://ui.wpmoo.org/components/card-carousel/)
 - [Chart](https://ui.wpmoo.org/components/chart/)
 - [Checkbox](https://ui.wpmoo.org/components/checkbox/)
 - [Close Button](https://ui.wpmoo.org/components/close-button/)
@@ -237,7 +237,7 @@ explicitly. Importing `combobox.js`, `context-menu.js`, `datatable.js`,
 - Preserve Bootstrap behavior before adding custom behavior.
 - Use Moo UI ESM only for Combobox, Context Menu, DataTable, Sidebar, Chart,
   Datepicker, Slider, Sheet initialization, Table of Contents, Overlay Scrollbar,
-  FloatingPanel, PasswordRequirements, Image Gallery, Image Note, Card Strip,
+  FloatingPanel, PasswordRequirements, Image Gallery, Image Note, Card Carousel,
   Consent, or the documented aggregate `moo-ui.js` entrypoint.
 - Do not invent public Sass APIs, undocumented JavaScript entrypoints, or
   certification claims.

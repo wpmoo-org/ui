@@ -52,7 +52,7 @@ LAZY_COMPONENT_MODULES = (
     "floating-panel.js",
     "image-gallery.js",
     "image-note.js",
-    "card-strip.js",
+    "card-carousel.js",
     "consent.js",
     "slider.js",
 )

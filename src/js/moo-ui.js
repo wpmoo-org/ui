@@ -13,7 +13,7 @@ import { initSheets } from "./components/sheet.js";
 import FloatingPanel from "./components/floating-panel.js";
 import ImageGallery from "./components/image-gallery.js";
 import ImageNote from "./components/image-note.js";
-import CardStrip from "./components/card-strip.js";
+import CardCarousel from "./components/card-carousel.js";
 import ConsentManager from "./components/consent.js";
 import PasswordRequirements from "./password-requirements.js";
 
@@ -27,7 +27,7 @@ const MooUI = {
   FloatingPanel,
   ImageGallery,
   ImageNote,
-  CardStrip,
+  CardCarousel,
   ConsentManager,
   loadChart,
   Combobox,
@@ -48,7 +48,7 @@ export {
   FloatingPanel,
   ImageGallery,
   ImageNote,
-  CardStrip,
+  CardCarousel,
   ConsentManager,
   loadChart,
   Combobox,

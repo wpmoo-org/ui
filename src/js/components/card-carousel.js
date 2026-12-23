@@ -5,18 +5,18 @@
 // outside the row. It never moves the row on its own.
 const instances = new WeakMap();
 
-export default class CardStrip {
+export default class CardCarousel {
   static getInstance(element) {
     return element?.nodeType === 1 ? instances.get(element) || null : null;
   }
 
   static getOrCreateInstance(element) {
-    return CardStrip.getInstance(element) || new CardStrip(element);
+    return CardCarousel.getInstance(element) || new CardCarousel(element);
   }
 
   constructor(element) {
-    if (element?.nodeType !== 1 || !element.matches("[data-card-strip]")) {
-      throw new TypeError("CardStrip requires a [data-card-strip] root element.");
+    if (element?.nodeType !== 1 || !element.matches("[data-card-carousel]")) {
+      throw new TypeError("CardCarousel requires a [data-card-carousel] root element.");
     }
     const existing = instances.get(element);
     if (existing) {
@@ -25,12 +25,12 @@ export default class CardStrip {
 
     this._element = element;
     this._window = element.ownerDocument.defaultView;
-    this._track = element.querySelector("[data-card-strip-track]");
-    this._controls = element.querySelector("[data-card-strip-controls]");
-    this._previous = this._controls?.querySelector(".card-strip-previous");
-    this._next = this._controls?.querySelector(".card-strip-next");
+    this._track = element.querySelector("[data-card-carousel-track]");
+    this._controls = element.querySelector("[data-card-carousel-controls]");
+    this._previous = this._controls?.querySelector(".card-carousel-previous");
+    this._next = this._controls?.querySelector(".card-carousel-next");
     if (!this._track || !this._previous || !this._next) {
-      throw new TypeError("CardStrip requires a track and its previous and next buttons.");
+      throw new TypeError("CardCarousel requires a track and its previous and next buttons.");
     }
     this._listeners = [];
     this._frame = 0;
@@ -58,10 +58,10 @@ export default class CardStrip {
     this._listeners.forEach((release) => release());
     this._listeners = [];
     this._controls.hidden = true;
-    this._controls.style.removeProperty("--moo-card-strip-from");
-    this._controls.style.removeProperty("--moo-card-strip-share");
+    this._controls.style.removeProperty("--moo-card-carousel-from");
+    this._controls.style.removeProperty("--moo-card-carousel-share");
     [this._previous, this._next].forEach((button) => button.removeAttribute("aria-disabled"));
-    delete this._element.dataset.cardStripReady;
+    delete this._element.dataset.cardCarouselReady;
     instances.delete(this._element);
   }
 
@@ -80,9 +80,9 @@ export default class CardStrip {
     // Right-to-left rows count from zero down to a negative number.
     const position = Math.abs(this._track.scrollLeft);
     this._controls.hidden = room <= 1;
-    this._element.toggleAttribute("data-card-strip-ready", room > 1);
-    this._controls.style.setProperty("--moo-card-strip-from", String(position / scrollWidth || 0));
-    this._controls.style.setProperty("--moo-card-strip-share", String(clientWidth / scrollWidth || 1));
+    this._element.toggleAttribute("data-card-carousel-ready", room > 1);
+    this._controls.style.setProperty("--moo-card-carousel-from", String(position / scrollWidth || 0));
+    this._controls.style.setProperty("--moo-card-carousel-share", String(clientWidth / scrollWidth || 1));
     this._previous.setAttribute("aria-disabled", String(position <= 1));
     this._next.setAttribute("aria-disabled", String(position >= room - 1));
   }
@@ -109,8 +109,8 @@ export default class CardStrip {
   }
 }
 
-export function initCardStrips(root = document) {
-  const strips = Array.from(root.querySelectorAll("[data-card-strip]"))
-    .map((element) => CardStrip.getOrCreateInstance(element));
-  return () => strips.forEach((strip) => strip.dispose());
+export function initCardCarousels(root = document) {
+  const carousels = Array.from(root.querySelectorAll("[data-card-carousel]"))
+    .map((element) => CardCarousel.getOrCreateInstance(element));
+  return () => carousels.forEach((carousel) => carousel.dispose());
 }

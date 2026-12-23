@@ -29,10 +29,10 @@ class ApiFreezeTests(unittest.TestCase):
         listed = [entry["export"] for entry in inventory["esmModules"]]
         self.assertEqual(listed, [entry for entry in public["esm"] if not entry.endswith(".min.js")])
         modules = {entry["module"]: entry for entry in inventory["esmModules"]}
-        self.assertEqual(modules["card-strip.js"]["defaultExport"], "CardStrip")
-        self.assertEqual(modules["card-strip.js"]["namedExports"], ["initCardStrips"])
+        self.assertEqual(modules["card-carousel.js"]["defaultExport"], "CardCarousel")
+        self.assertEqual(modules["card-carousel.js"]["namedExports"], ["initCardCarousels"])
         self.assertEqual(
-            modules["card-strip.js"]["lifecycle"],
+            modules["card-carousel.js"]["lifecycle"],
             ["constructor", "getInstance", "getOrCreateInstance", "refresh", "dispose"],
         )
         self.assertEqual(modules["sheet.js"]["namedExports"], ["initSheets"])

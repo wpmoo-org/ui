@@ -2,10 +2,10 @@
   "schemaVersion": "0.1",
   "status": "preview",
   "releaseClaim": "none",
-  "description": "Card Strip source/render contract evidence. This does not certify a whole Core profile or any host adapter.",
+  "description": "Card Carousel source/render contract evidence. This does not certify a whole Core profile or any host adapter.",
   "components": [
     {
-      "slug": "card-strip",
+      "slug": "card-carousel",
       "tier": 3,
       "profile": "t3-runtime-composite",
       "status": "source-checked",
@@ -31,22 +31,22 @@
         ]
       },
       "automatedEvidence": [
-        "tests/test_card_strip.py",
-        "src/components/card_strip.html.jinja",
-        "src/js/components/card-strip.js",
-        "scss/components/_card_strip.scss"
+        "tests/test_card_carousel.py",
+        "src/components/card_carousel.html.jinja",
+        "src/js/components/card-carousel.js",
+        "scss/components/_card_carousel.scss"
       ],
       "bootstrapEvidence": [
         "https://github.com/twbs/bootstrap/blob/v5.3.3/site/content/docs/5.3/components/carousel.md"
       ],
       "checks": {
-        "command": ".venv/bin/python3 -m unittest tests.test_card_strip",
+        "command": ".venv/bin/python3 -m unittest tests.test_card_carousel",
         "testsPassed": 7,
         "testsFailed": 0,
         "scope": "Group and list semantics, escaped text and trusted cards, controls hidden without script, reading direction and distance of a move, and the shared smooth-scroll utility, which respects a reduced-motion preference"
       },
       "limitations": [
-        "The public .card-strip namespace owns the row, line and button layout. The optional runtime shows the controls and hides the scrollbar only while cards lie outside the row."
+        "The public .card-carousel namespace owns the row, line and button layout. The optional runtime shows the controls and hides the scrollbar only while cards lie outside the row."
       ]
     }
   ]

@@ -128,7 +128,7 @@
     {"slug": "popover", "profile": "t2-overlay", "evidence": ["tests/test_popover.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
     {"slug": "image-note", "profile": "t3-runtime-composite", "certificationCandidate": true, "evidence": ["tests/test_image_note.py", "tests/test_image_note_browser.py", "src/components/image_note.html.jinja", "src/js/components/image-note.js", "scss/components/_image_note.scss"]},
     {"slug": "logo-cloud", "profile": "t0-static", "certificationCandidate": true, "evidence": ["tests/test_logo_cloud.py", "src/components/logo_cloud.html.jinja", "scss/components/_logo_cloud.scss"]},
-    {"slug": "card-strip", "profile": "t3-runtime-composite", "certificationCandidate": true, "evidence": ["tests/test_card_strip.py", "tests/test_card_strip_browser.py", "src/components/card_strip.html.jinja", "src/js/components/card-strip.js", "scss/components/_card_strip.scss"]},
+    {"slug": "card-carousel", "profile": "t3-runtime-composite", "certificationCandidate": true, "evidence": ["tests/test_card_carousel.py", "tests/test_card_carousel_browser.py", "src/components/card_carousel.html.jinja", "src/js/components/card-carousel.js", "scss/components/_card_carousel.scss"]},
     {"slug": "dialog", "profile": "t2-overlay", "evidence": ["tests/test_dialog.py", "conformance/reports/2026-08-05-reference-host-shell.json"]},
     {"slug": "toast", "profile": "t2-overlay", "evidence": ["tests/test_toast.py"]},
     {"slug": "sheet", "profile": "t2-overlay", "evidence": ["tests/test_sheet.py"]},

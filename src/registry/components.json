@@ -222,8 +222,8 @@
     "description": "Show the logos of members, partners or awards at one weight, as a strip or a grid, in light and dark mode."
   },
   {
-    "slug": "card-strip",
-    "label": "Card Strip",
+    "slug": "card-carousel",
+    "label": "Card Carousel",
     "status": "ready",
     "description": "Lay cards out in one row that slides sideways by swipe, wheel, keyboard or two buttons."
   },

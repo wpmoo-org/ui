@@ -4408,7 +4408,7 @@ class CatalogContractTests(CatalogTestCase):
         hrefs = {link.get("href") for link in release_links.links}
         for feature_path in (
             "../components/logo-cloud/",
-            "../components/card-strip/",
+            "../components/card-carousel/",
             "../components/input/",
             "../components/datatable/",
         ):

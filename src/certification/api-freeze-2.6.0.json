@@ -22,7 +22,7 @@
     "./floating-panel.js",
     "./image-gallery.js",
     "./image-note.js",
-    "./card-strip.js",
+    "./card-carousel.js",
     "./consent.js",
     "./chart.js",
     "./chart.min.js",
@@ -58,7 +58,7 @@
     "dist/js/floating-panel.js",
     "dist/js/image-gallery.js",
     "dist/js/image-note.js",
-    "dist/js/card-strip.js",
+    "dist/js/card-carousel.js",
     "dist/js/consent.js",
     "dist/js/chart.js",
     "dist/js/chart.min.js",
@@ -151,7 +151,7 @@
         "loadChart": "./chart.js"
       },
       "namedExports": [
-        "CardStrip",
+        "CardCarousel",
         "Combobox",
         "ConsentManager",
         "ContextMenu",
@@ -340,10 +340,10 @@
       ]
     },
     {
-      "module": "card-strip.js",
-      "export": "./card-strip.js",
-      "source": "src/js/components/card-strip.js",
-      "defaultExport": "CardStrip",
+      "module": "card-carousel.js",
+      "export": "./card-carousel.js",
+      "source": "src/js/components/card-carousel.js",
+      "defaultExport": "CardCarousel",
       "lifecycle": [
         "constructor",
         "getInstance",
@@ -352,13 +352,13 @@
         "dispose"
       ],
       "namedExports": [
-        "initCardStrips"
+        "initCardCarousels"
       ],
       "markup": {
-        "rootClass": "card-strip",
-        "rootAttribute": "data-card-strip",
-        "trackAttribute": "data-card-strip-track",
-        "controlsAttribute": "data-card-strip-controls"
+        "rootClass": "card-carousel",
+        "rootAttribute": "data-card-carousel",
+        "trackAttribute": "data-card-carousel-track",
+        "controlsAttribute": "data-card-carousel-controls"
       }
     },
     {

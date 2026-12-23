@@ -9,35 +9,35 @@ from tests.helpers import ROOT, CatalogTestCase
 from tests.helpers.browser_harness import launch_certification_browser
 
 PAGE = '''
-{% from "components/card_strip.html.jinja" import card_strip %}
+{% from "components/card_carousel.html.jinja" import card_carousel %}
 {% macro card(name) %}<article class="card"><div class="card-body"><a href="#{{ name }}">{{ name }}</a></div></article>{% endmacro %}
 <!doctype html><html dir="{{ direction }}"><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/moo-ui.css"></head><body>
 <div class="moo-ui" data-bs-theme="light" dir="{{ direction }}">
   <main class="p-3">
-    {{ card_strip([card("one"), card("two"), card("three"), card("four"), card("five"), card("six"), card("seven")], id="many", label="Many") }}
-    {{ card_strip([card("only")], id="few", label="Few") }}
+    {{ card_carousel([card("one"), card("two"), card("three"), card("four"), card("five"), card("six"), card("seven")], id="many", label="Many") }}
+    {{ card_carousel([card("only")], id="few", label="Few") }}
     <div class="d-flex justify-content-center" id="flex-parent">
-      {{ card_strip([card("a"), card("b"), card("c"), card("d"), card("e")], id="centred", label="Centred") }}
+      {{ card_carousel([card("a"), card("b"), card("c"), card("d"), card("e")], id="centred", label="Centred") }}
     </div>
   </main>
 </div>
 <script type="module">
-  import { initCardStrips } from "/card-strip.js";
-  window.disposeStrips = initCardStrips(document);
+  import { initCardCarousels } from "/card-carousel.js";
+  window.disposeCarousels = initCardCarousels(document);
   document.body.dataset.ready = "true";
 </script>
 </body></html>'''
 
 
-class CardStripBrowserTests(CatalogTestCase):
-    def test_card_strip_interaction(self) -> None:
+class CardCarouselBrowserTests(CatalogTestCase):
+    def test_card_carousel_interaction(self) -> None:
         build = self.run_build()
         self.assertEqual(build.returncode, 0, build.stderr)
         template = create_environment().from_string(PAGE)
         assets = {
             "/moo-ui.css": ((ROOT / "dist/assets/css/moo-ui.css").read_bytes(), "text/css"),
-            "/card-strip.js": ((ROOT / "src/js/components/card-strip.js").read_bytes(), "text/javascript"),
+            "/card-carousel.js": ((ROOT / "src/js/components/card-carousel.js").read_bytes(), "text/javascript"),
         }
 
         with sync_playwright() as playwright:
@@ -68,24 +68,24 @@ class CardStripBrowserTests(CatalogTestCase):
             else:
                 route.fulfill(status=404, body="Unknown fixture asset")
 
-        page.route("http://strip.invalid/**", serve)
-        page.goto("http://strip.invalid/probe")
+        page.route("http://carousel.invalid/**", serve)
+        page.goto("http://carousel.invalid/probe")
         page.wait_for_function("document.body.dataset.ready === 'true'")
 
         track = page.locator("#many-track")
-        previous = page.locator("#many .card-strip-previous")
-        following = page.locator("#many .card-strip-next")
+        previous = page.locator("#many .card-carousel-previous")
+        following = page.locator("#many .card-carousel-next")
 
         def position() -> float:
             return track.evaluate("element => element.scrollLeft")
 
         # Controls stand in for the scrollbar only where cards lie outside.
         expect(following).to_be_visible()
-        expect(page.locator("#few [data-card-strip-controls]")).to_be_hidden()
+        expect(page.locator("#few [data-card-carousel-controls]")).to_be_hidden()
         self.assertEqual(track.evaluate("element => getComputedStyle(element).scrollbarWidth"), "none")
         self.assertFalse(page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"))
 
-        # A flex parent that centres its children does not shrink the strip.
+        # A flex parent that centres its children does not shrink the carousel.
         self.assertTrue(page.evaluate('''() => {
           const width = (id) => document.getElementById(id).getBoundingClientRect().width;
           return Math.abs(width("centred") - width("flex-parent")) < 1;
@@ -123,6 +123,6 @@ class CardStripBrowserTests(CatalogTestCase):
         expect(previous).to_have_attribute("aria-disabled", "true")
 
         # Without the module the native scrollbar returns.
-        page.evaluate("window.disposeStrips()")
-        expect(page.locator("#many [data-card-strip-controls]")).to_be_hidden()
+        page.evaluate("window.disposeCarousels()")
+        expect(page.locator("#many [data-card-carousel-controls]")).to_be_hidden()
         self.assertNotEqual(track.evaluate("element => getComputedStyle(element).scrollbarWidth"), "none")

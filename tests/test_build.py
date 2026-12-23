@@ -620,7 +620,7 @@ console.log(JSON.stringify({ sidebar: Sidebar.name, datatable: DataTable.name })
             "floating-panel.js",
             "image-gallery.js",
             "image-note.js",
-            "card-strip.js",
+            "card-carousel.js",
             "password-requirements.js",
             "state.js",
             "moo-ui.js",
@@ -788,7 +788,7 @@ console.log(JSON.stringify({ sidebar: Sidebar.name, datatable: DataTable.name })
                     "    'FloatingPanel',"
                     "    'ImageGallery',"
                     "    'ImageNote',"
-                    "    'CardStrip',"
+                    "    'CardCarousel',"
                     "    'ConsentManager',"
                     "    'Slider'"
                     "  ];"

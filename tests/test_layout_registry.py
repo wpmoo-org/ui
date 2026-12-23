@@ -83,7 +83,7 @@ COMPONENT_MACROS_BY_FILE = {
     "item.html.jinja": {"item", "item_group"},
     "image_note.html.jinja": {"image_note"},
     "logo_cloud.html.jinja": {"logo_cloud"},
-    "card_strip.html.jinja": {"card_strip"},
+    "card_carousel.html.jinja": {"card_carousel"},
     "field.html.jinja": {
         "form",
         "field",

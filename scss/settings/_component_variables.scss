@@ -563,14 +563,14 @@ $moo-logo-cloud-padding-y: .5rem !default;
 $moo-logo-cloud-gap-x: 1.5rem !default;
 $moo-logo-cloud-gap-y: 1rem !default;
 
-// Card Strip: Bootstrap has no row of cards that scrolls sideways, so the
+// Card Carousel: Bootstrap has no row of cards that scrolls sideways, so the
 // number of cards in view (a fraction lets the next one peek in as the cue to
-// swipe), their gap and the room for focus rings are scoped to the strip.
-$moo-card-strip-columns: 1.15 !default;
-$moo-card-strip-columns-sm: 2 !default;
-$moo-card-strip-columns-lg: 3 !default;
-$moo-card-strip-gap: 1rem !default;
-$moo-card-strip-room: .5rem !default;
+// swipe), their gap and the room for focus rings are scoped to the root.
+$moo-card-carousel-columns: 1.15 !default;
+$moo-card-carousel-columns-sm: 2 !default;
+$moo-card-carousel-columns-lg: 3 !default;
+$moo-card-carousel-gap: 1rem !default;
+$moo-card-carousel-room: .5rem !default;
 
 // External link arrow: Bootstrap has no icon that needs no markup. $black only
 // fills the mask; the arrow takes the link's colour.

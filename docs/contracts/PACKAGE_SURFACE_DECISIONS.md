@@ -17,22 +17,22 @@ the two for one component. This rule adds no export and needs no release;
 making the aggregate re-export the component modules, so both share one
 instance registry, would be a later Core change.
 
-## 2.6.0 Logo Cloud, Card Strip, External Link and API Inventory
+## 2.6.0 Logo Cloud, Card Carousel, External Link and API Inventory
 
 Logo Cloud adds the `.logo-cloud` namespace without a runtime. Its public
 owner tokens are `--moo-logo-cloud-width`, `--moo-logo-cloud-height`,
 `--moo-logo-cloud-columns` and `--moo-logo-cloud-sheet-bg`. Lines, headings and
 brand colours around the logos stay with the site.
 
-Card Strip adds the `.card-strip` namespace and the optional
-`@wpmoo/ui/card-strip.js` entrypoint with the default `CardStrip` class and the
-named `initCardStrips` helper; the aggregate ESM also exports the class.
+Card Carousel adds the `.card-carousel` namespace and the optional
+`@wpmoo/ui/card-carousel.js` entrypoint with the default `CardCarousel` class and the
+named `initCardCarousels` helper; the aggregate ESM also exports the class.
 Importing the module does not scan the document. It is not an option of
 Bootstrap's Carousel, which shows one slide, hides the others from assistive
 technology and needs script. The public owner tokens are
-`--moo-card-strip-columns`, `--moo-card-strip-gap` and
-`--moo-card-strip-room`; `data-card-strip-ready`, `--moo-card-strip-from` and
-`--moo-card-strip-share` are internal.
+`--moo-card-carousel-columns`, `--moo-card-carousel-gap` and
+`--moo-card-carousel-room`; `data-card-carousel-ready`, `--moo-card-carousel-from` and
+`--moo-card-carousel-share` are internal.
 
 The `external-link` utility draws an arrow after a link's text. Bootstrap's
 `.icon-link` needs an SVG in the markup of every link, which links from

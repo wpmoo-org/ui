@@ -1,25 +1,22 @@
 {% extends "layouts/catalog.html.jinja" %}
-{% from "components/card_strip.html.jinja" import card_strip %}
-{% from "includes/example-previews.html.jinja" import example_preview %}
+{% from "components/card.html.jinja" import card %}
+{% from "components/card_carousel.html.jinja" import card_carousel %}
 {% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
 {% from "includes/page-header.html.jinja" import render_page_header with context %}
 {% from "includes/documentation-reference.html.jinja" import render_reference with context %}
 
 {% macro screen(slug, category, label) %}
-  <article class="card position-relative">
-    <div class="card-image ratio ratio-16x9">{{ example_preview(slug, root_path) }}</div>
-    <div class="card-body">
-      <p class="small text-body-secondary mb-1">{{ category }}</p>
-      <h3 class="card-title h6 mb-0"><a class="stretched-link text-reset text-decoration-none" href="{{ site_href("examples/" ~ slug ~ ".html", root_path) }}">{{ label }}</a></h3>
-    </div>
-  </article>
+  {% call card(image={"src": example_preview_src(slug, root_path), "alt": ""}) %}
+    <p class="small text-body-secondary mb-1">{{ category }}</p>
+    <h3 class="h6 mb-0"><a class="stretched-link text-reset text-decoration-none" href="{{ site_href("examples/" ~ slug ~ ".html", root_path) }}">{{ label }}</a></h3>
+  {% endcall %}
 {% endmacro %}
 
 {% block content %}
-  {{ render_page_header("Card Strip", "Lay cards out in one row that slides sideways by swipe, wheel, keyboard or two buttons.") }}
+  {{ render_page_header("Card Carousel", "Lay cards out in one row that slides sideways by swipe, wheel, keyboard or two buttons.") }}
   <div class="moo-component-examples">
     {% set basic %}
-      {{ card_strip([
+      {{ card_carousel([
         screen("dashboard/overview", "Dashboard", "Overview"),
         screen("dashboard/tasks", "Dashboard", "Tasks"),
         screen("marketing/pricing", "Marketing", "Pricing"),
@@ -29,23 +26,23 @@
       ], id="example-pages", label="Example pages", previous_label="Previous pages", next_label="Next pages") }}
     {% endset %}
     {% set usage %}
-      <p>Put the cards in the items of <code>ul.card-strip-track</code> inside <code>.card-strip[data-card-strip]</code>, and name the group with <code>aria-label</code> or <code>aria-labelledby</code>. The row is a native scroll container with snap points. Swipe, wheel, Tab and the scrollbar work without script, and all cards stay in the page for search and assistive technology.</p>
-      <p>Initialize the optional <code>@wpmoo/ui/card-strip.js</code> module with <code>initCardStrips(root)</code>. While cards lie outside the row, it replaces the scrollbar with a line for the part in view and two buttons that move by the cards in view. It hides both again when every card fits. The strip never moves on its own.</p>
-      <p>One card and the edge of the next show on phones, two cards from the small and three from the large breakpoint. Set <code>--moo-card-strip-columns</code>, <code>--moo-card-strip-gap</code> and <code>--moo-card-strip-room</code> on the root to change that; the room keeps focus rings and shadows inside the row.</p>
+      <p>Put the cards in the items of <code>ul.card-carousel-track</code> inside <code>.card-carousel[data-card-carousel]</code>, and name the group with <code>aria-label</code> or <code>aria-labelledby</code>. The row is a native scroll container with snap points. Swipe, wheel, Tab and the scrollbar work without script, and all cards stay in the page for search and assistive technology.</p>
+      <p>Initialize the optional <code>@wpmoo/ui/card-carousel.js</code> module with <code>initCardCarousels(root)</code>. While cards lie outside the row, it replaces the scrollbar with a line for the part in view and two buttons that move by the cards in view. It hides both again when every card fits. The carousel never moves on its own.</p>
+      <p>One card and the edge of the next show on phones, two cards from the small and three from the large breakpoint. Set <code>--moo-card-carousel-columns</code>, <code>--moo-card-carousel-gap</code> and <code>--moo-card-carousel-room</code> on the root to change that; the room keeps focus rings and shadows inside the row.</p>
     {% endset %}
     {{ render_component_intro(basic, usage, preview_class="moo-example__preview--wide") }}
 
     {% set few %}
-      {{ card_strip([
+      {{ card_carousel([
         screen("dashboard/users", "Dashboard", "Users"),
         screen("settings/appearance", "Settings", "Appearance")
       ], id="two-pages", label="Two example pages") }}
     {% endset %}
-    {{ render_component_example("card-strip", "Card Strip", "few-cards", "Few cards", "When every card fits, there is nothing to slide: no line, no buttons and no scrollbar.", few, preview_class="moo-example__preview--wide") }}
+    {{ render_component_example("card-carousel", "Card Carousel", "few-cards", "Few cards", "When every card fits, there is nothing to slide: no line, no buttons and no scrollbar.", few, preview_class="moo-example__preview--wide") }}
 
     {% set arabic %}
       <div class="w-100" dir="rtl">
-        {{ card_strip([
+        {{ card_carousel([
           screen("dashboard/overview", "لوحة التحكم", "نظرة عامة"),
           screen("dashboard/tasks", "لوحة التحكم", "المهام"),
           screen("marketing/pricing", "التسويق", "الأسعار"),
@@ -55,7 +52,7 @@
     {% endset %}
     {% set hebrew %}
       <div class="w-100" dir="rtl">
-        {{ card_strip([
+        {{ card_carousel([
           screen("dashboard/overview", "לוח בקרה", "סקירה"),
           screen("dashboard/tasks", "לוח בקרה", "משימות"),
           screen("marketing/pricing", "שיווק", "מחירים"),
@@ -64,17 +61,17 @@
       </div>
     {% endset %}
     {% set english %}
-      {{ card_strip([
+      {{ card_carousel([
         screen("dashboard/overview", "Dashboard", "Overview"),
         screen("dashboard/tasks", "Dashboard", "Tasks"),
         screen("marketing/pricing", "Marketing", "Pricing"),
         screen("settings/profile", "Settings", "Profile")
       ], id="pages-en", label="Example pages", previous_label="Previous pages", next_label="Next pages") }}
     {% endset %}
-    {{ render_rtl_example("card-strip", "The row starts at the right edge, and the buttons and the line follow the reading direction.", arabic, hebrew, english, preview_class="moo-example__preview--wide") }}
+    {{ render_rtl_example("card-carousel", "The row starts at the right edge, and the buttons and the line follow the reading direction.", arabic, hebrew, english, preview_class="moo-example__preview--wide") }}
 
     {{ render_reference(
-      "Card Strip is a Moo-owned component on CSS scroll snapping. For one slide at a time use Bootstrap's own component, see",
+      "Card Carousel is a Moo-owned component on CSS scroll snapping. For one slide at a time use Bootstrap's own Carousel, see",
       "https://getbootstrap.com/docs/5.3/components/carousel/",
       "the Bootstrap Carousel documentation",
       extra_references=[{

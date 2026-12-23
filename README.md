@@ -225,17 +225,17 @@ const release = initImageNotes(document);
 
 See [Image Note](https://ui.wpmoo.org/components/image-note/) for markup.
 
-For Card Strip, the row scrolls natively without script. The module puts a
+For Card Carousel, the row scrolls natively without script. The module puts a
 position line and two buttons in place of the scrollbar while cards lie
 outside the row:
 
 ```js
-import { initCardStrips } from "@wpmoo/ui/card-strip.js";
-const release = initCardStrips(document);
+import { initCardCarousels } from "@wpmoo/ui/card-carousel.js";
+const release = initCardCarousels(document);
 // release(); // remove the listeners again
 ```
 
-See [Card Strip](https://ui.wpmoo.org/components/card-strip/) for markup.
+See [Card Carousel](https://ui.wpmoo.org/components/card-carousel/) for markup.
 
 For the Consent block, bind the card once per document. Gated scripts,
 frames and images carry `data-consent-category` and `data-consent-src` and
@@ -343,7 +343,7 @@ calm.
 ## Status And Support
 
 The `2.6.0` minor release adds Logo Cloud, for the logos of partners and
-members in light and dark mode, and Card Strip, a row of cards that slides
+members in light and dark mode, and Card Carousel, a row of cards that slides
 sideways and works without script. The `external-link` utility marks links that
 leave the site. Input, Select and Textarea accept a field name and attributes,
 Input covers all text-like native types, and every text of Data Table can be

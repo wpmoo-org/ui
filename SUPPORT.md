@@ -4,8 +4,8 @@ Moo UI Core is an open-source Bootstrap component system. This document defines
 the public support boundary for the Core package. It does not cover separate
 platform integrations or commercial products.
 
-Moo UI `2.6.0` adds Logo Cloud, Card Strip and the `external-link` utility.
-Card Strip scrolls natively without script; its optional runtime stores
+Moo UI `2.6.0` adds Logo Cloud, Card Carousel and the `external-link` utility.
+Card Carousel scrolls natively without script; its optional runtime stores
 nothing, makes no request and never moves the cards on its own. Form control
 macros accept a field name and trusted attributes, and every fixed text of
 Data Table can be replaced. The preview certification status remains

@@ -83,16 +83,23 @@ The catalog serves its native ESM file and unchanged license separately under
 The Logo Cloud page of the catalog shows these logos unchanged, to name the
 technologies Moo UI builds on or works with. The files are in
 `site/static/images/logos/` and are not included in the npm package. They
-belong to their owners, who do not endorse Moo UI.
+belong to their owners, who do not endorse Moo UI. Only line endings and
+indentation inside the files were normalised.
 
 - **Bootstrap:** the logo mark of the Bootstrap project, see
   <https://getbootstrap.com/docs/5.3/about/brand/>.
 - **Astro:** the logo of the Astro project, see <https://astro.build/press/>.
-- **PHP:** the PHP logo by Colin Viebrock, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+- **PHP:** the alternative PHP logo Levi Morrison created for PHP.net after the
+  logo by Colin Viebrock, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
   see <https://www.php.net/download-logos.php>.
 - **Python:** "Python" and the Python logos are trademarks or registered
   trademarks of the Python Software Foundation, see
   <https://www.python.org/psf/trademarks/>.
+- **TypeScript:** the TypeScript logo of Microsoft, see
+  <https://www.typescriptlang.org/branding/>.
+- **JavaScript:** the community logo by Christopher Williams and Manuel Strehl,
+  MIT licensed, see <https://github.com/voodootikigod/logo.js>. The file
+  carries its license text.
 
 ## WPMoo visual assets
 
