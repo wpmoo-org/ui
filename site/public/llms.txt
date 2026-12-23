@@ -2,7 +2,7 @@
 
 > Bootstrap markup. shadcn feel.
 
-Moo UI 2.5.0 is the minor release for a Bootstrap 5.3-native component system with a restrained,
+Moo UI 2.6.0 is the minor release for a Bootstrap 5.3-native component system with a restrained,
 shadcn-inspired visual language for server-rendered and Bootstrap-native apps.
 It is CSS-first, not JavaScript-free: Bootstrap owns native plugin behavior,
 while Moo UI adds optional, explicit ESM only for documented gaps.
@@ -14,13 +14,20 @@ implementation.
 
 ## Version And Support
 
-- package release target: `@wpmoo/ui@2.5.0`
+- package release target: `@wpmoo/ui@2.6.0`
 - Bootstrap peer range: `>=5.3.0 <5.4`
 - Tested Bootstrap versions in the manifest: `5.3.0`, `5.3.3`, `5.3.8`
 - License: MIT for source code
 - Certification manifest status: `preview`
 - Certified components in the current manifest: none
 - Support policy: https://github.com/wpmoo-org/ui/blob/main/SUPPORT.md
+
+The 2.6.0 release adds Logo Cloud (partner and member logos in equal boxes,
+with three dark-mode treatments), Card Strip (a row of cards on a native scroll
+container, with the optional card-strip.js runtime) and the `external-link`
+utility class. Input, Select and Textarea macros accept `name` and trusted
+`input_attrs`, Input accepts 14 native types, and Data Table accepts `labels`
+for every fixed text.
 
 The 2.5.0 release adds the Image Note component: a photo credit or short note
 behind a small sign in the image's corner, on a native details element, with
@@ -91,7 +98,7 @@ entrypoints; undocumented internal partial paths are not separate public APIs.
 
 ## Installation Facts
 
-- Version-pinned CDN full stylesheet after publication: `https://unpkg.com/@wpmoo/ui@2.5.0/dist/assets/css/moo-ui.css`
+- Version-pinned CDN full stylesheet after publication: `https://unpkg.com/@wpmoo/ui@2.6.0/dist/assets/css/moo-ui.css`
 
 Full replacement:
 

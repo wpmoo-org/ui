@@ -27,15 +27,25 @@
           </div>
           {{ typography("Moo UI " ~ product.version, variant="section-title", id=release_id, extra_class="mb-0") }}
           <p class="text-body-secondary mb-0">
-            A photo credit button that opens in place, by pointer, touch or keyboard.
+            Partner logos that hold up in dark mode, and a row of cards that slides without a carousel.
           </p>
         </header>
 
         <section aria-labelledby="{{ release_id }}-added">
           {{ typography("Added", variant="subsection-title", id=release_id ~ "-added", extra_class="mb-3") }}
           <ul class="mb-0 ps-4">
-            <li><a href="{{ root_path }}components/image-note/">Image Note</a>: a photo credit or short note behind a small i in the image's corner, on a native details element that opens without script and never follows the link of the card around it. It sits in the start or the end corner.</li>
-            <li>The optional <code>@wpmoo/ui/image-note.js</code> module closes the note with Escape or a tap outside and keeps its slip inside the viewport.</li>
+            <li><a href="{{ root_path }}components/logo-cloud/">Logo Cloud</a>: the logos of partners, members or awards in boxes of one size, as a strip or a grid. In dark mode a logo stands on a light ground, shows a second file or is inverted.</li>
+            <li><a href="{{ root_path }}components/card-strip/">Card Strip</a>: cards in one row that slides by swipe, wheel, keyboard or two buttons. It works without script and never moves on its own. The optional <code>@wpmoo/ui/card-strip.js</code> module adds the buttons and a position line.</li>
+            <li>The <code>external-link</code> class puts a small arrow after a link that leaves your site. See <a href="{{ root_path }}components/typography/#external-link">Typography</a>.</li>
+            <li><a href="{{ root_path }}components/input/">Input</a>, Select and Textarea accept a field name and extra attributes, and Input covers all text-like native types, from URL and phone to date and colour.</li>
+            <li>Every fixed text of <a href="{{ root_path }}components/datatable/">Data Table</a> can be translated.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="{{ release_id }}-fixed">
+          {{ typography("Fixed", variant="subsection-title", id=release_id ~ "-fixed", extra_class="mb-3") }}
+          <ul class="mb-0 ps-4">
+            <li>Data Table's pagination shows an ellipsis between distant pages instead of its escape code.</li>
           </ul>
         </section>
 
