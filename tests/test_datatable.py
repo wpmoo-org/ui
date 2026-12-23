@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import re
+import subprocess
 from html.parser import HTMLParser
 
 from build import create_environment
@@ -123,6 +125,71 @@ class DataTableTests(CatalogTestCase):
                     header = parser.root.find_one(tag="th")
                     self.assertNotIn("onmouseover", header.attrs)
                     self.assertIn(payload, header.attrs["style"])
+
+    def render_table(self, **values) -> str:
+        template = create_environment().from_string(
+            '{% from "components/datatable.html.jinja" import datatable %}{{ datatable(**values) }}'
+        )
+        return template.render(values={
+            "id": "pupils",
+            "columns": [{"key": "name", "label": "Name"}],
+            "rows": [{"id": f"row-{index}", "cells": {"name": str(index)}} for index in range(100)],
+            "facets": [{"key": "status", "label": "Status", "options": [
+                {"value": str(index), "label": str(index)} for index in range(8)
+            ]}],
+            **values,
+        })
+
+    def test_first_paint_shows_an_ellipsis_between_the_page_numbers(self) -> None:
+        output = self.render_table()
+        self.assertIn('data-datatable-page-ellipsis><span class="page-link">\u2026</span>', output)
+        self.assertNotIn("\\u2026", output)
+
+    def test_labels_replace_the_fixed_texts_and_reach_the_runtime(self) -> None:
+        output = self.render_table(labels={
+            "showing": "{start}\u2013{end} von {total}",
+            "search_label": "{label} suchen",
+            "clear_selection": 'Auswahl <b> "leeren"',
+            "rows_per_page": "Zeilen pro Seite",
+        })
+        root = _parse_html(output).find_one(class_name="datatable")
+        self.assertEqual(
+            json.loads(root.attrs["data-datatable-labels"]),
+            {"showing": "{start}\u2013{end} von {total}"},
+        )
+        self.assertIn(">1\u201310 von 100</span>", output)
+        self.assertIn('aria-label="Status suchen"', output)
+        self.assertIn('placeholder="Search status..."', output)
+        self.assertIn(">Zeilen pro Seite</span>", output)
+        # The tooltip reads its title as HTML, so the text is escaped twice there.
+        self.assertIn('data-bs-title="Auswahl &amp;lt;b&amp;gt;', output)
+        self.assertNotIn("data-datatable-labels", self.render_table())
+        with self.assertRaisesRegex(ValueError, "Unknown Data Table label: shwoing"):
+            self.render_table(labels={"shwoing": "x"})
+
+    def test_runtime_fills_the_values_of_a_label(self) -> None:
+        script = """
+import assert from "node:assert/strict";
+import DataTable from "./src/js/components/datatable.js";
+const label = (labels, key, values) => DataTable.prototype._label.call({ _labels: labels }, key, values);
+assert.equal(label({ showing: "{start}-{end} von {total}" }, "showing", { start: 1, end: 2, total: 3 }), "1-2 von 3");
+assert.equal(label({ go_to_page: "$& {page} {other}" }, "go_to_page", { page: 4 }), "$& 4 {other}");
+"""
+        result = subprocess.run(
+            ["node", "--input-type=module", "--eval", script],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_macro_and_runtime_share_their_default_texts(self) -> None:
+        module = create_environment().get_template("components/datatable.html.jinja").module
+        source = (ROOT / "src/js/components/datatable.js").read_text(encoding="utf-8")
+        block = re.search(r"const LABELS = \{\n(.*?)\n\};", source, re.DOTALL).group(1)
+        runtime = dict(re.findall(r'^  (\w+): "(.*)",$', block, re.MULTILINE))
+        self.assertEqual(
+            runtime,
+            {key: module.datatable_labels[key] for key in module.datatable_runtime_labels},
+        )
 
     def test_column_minimum_requires_a_length_instead_of_a_percentage(self) -> None:
         template = create_environment().from_string(

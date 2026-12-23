@@ -15,15 +15,63 @@
 {% from "components/kbd.html.jinja" import kbd %}
 {% from "components/separator.html.jinja" import separator %}
 
-{% macro datatable_bulk_actions(selection_noun, bulk_actions) -%}
+{# Every fixed text of the table. A caller passes `labels` with the entries to
+   replace; {name} marks a value. datatable.js writes the entries listed in
+   datatable_runtime_labels again in the browser, so the root carries the
+   replaced ones as JSON in data-datatable-labels. The default search texts
+   lower-case the facet label; a replaced text gets the label as it is,
+   because German nouns, for example, keep their capital. #}
+{% set datatable_labels = {
+  "search_placeholder": "Filter...",
+  "table_filters": "Table filters",
+  "reset": "Reset",
+  "empty_title": "No matching results",
+  "empty_rows_title": "No rows to display",
+  "empty_description": "Try a different search or clear the active filters.",
+  "clear_filters": "Clear filters",
+  "filter_by": "Filter by",
+  "open_filters": "Open filters",
+  "search_label_placeholder": "Search {label}...",
+  "search_label": "Search {label}",
+  "sort_by": "Sort by {label}",
+  "sort_asc": "Asc",
+  "sort_desc": "Desc",
+  "hide_column": "Hide",
+  "view_toggle": "Table or card view",
+  "view_table": "Table",
+  "view_cards": "Cards",
+  "view": "View",
+  "view_columns": "View columns",
+  "toggle_columns": "Toggle columns",
+  "select_visible": "Select visible {noun}",
+  "select_row": "Select {row}",
+  "cards_label": "Responsive {table} cards",
+  "clear_selection": "Clear selection",
+  "escape_key": "Escape",
+  "bulk_selected": "{noun} selected",
+  "filter_selected": "{count} selected",
+  "rows_per_page": "Rows per page",
+  "showing": "Showing {start}-{end} of {total}",
+  "no_results": "No results",
+  "pagination": "Table pagination",
+  "first_page": "Go to first page",
+  "previous_page": "Go to previous page",
+  "next_page": "Go to next page",
+  "last_page": "Go to last page",
+  "go_to_page": "Go to page {page}"
+} %}
+{% set datatable_runtime_labels = ["empty_title", "empty_rows_title", "filter_selected", "showing", "no_results", "go_to_page"] %}
+
+{% macro datatable_bulk_actions(selection_noun, bulk_actions, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   <div class="datatable-bulk-actions" data-datatable-bulk-actions hidden role="status" aria-live="polite" aria-atomic="true">
-    <button type="button" class="btn btn-outline-secondary btn-icon-xs rounded-circle" data-datatable-bulk-clear aria-label="Clear selection" data-bs-placement="top" data-bs-title="Clear selection {{ kbd("Escape") }}" data-bs-html="true">
+    <button type="button" class="btn btn-outline-secondary btn-icon-xs rounded-circle" data-datatable-bulk-clear aria-label="{{ t.clear_selection }}" data-bs-placement="top" data-bs-title="{{ t.clear_selection | e | forceescape }} {{ kbd(t.escape_key) }}" data-bs-html="true">
       {{ render_icon("x", "inline-start") }}
     </button>
     {{ separator(orientation="vertical") }}
     <span class="datatable-bulk-summary small" data-datatable-bulk-summary>
       {{ badge("0", variant="dark", pill=true, attrs="data-datatable-bulk-count") }}
-      <span>{{ selection_noun }} selected</span>
+      <span>{{ t.bulk_selected | replace("{noun}", selection_noun) }}</span>
     </span>
     {% if bulk_actions %}
       {{ separator(orientation="vertical") }}
@@ -63,7 +111,8 @@
   </li>
 {%- endmacro %}
 
-{% macro datatable_facet(key, label, options, hidden=false) -%}
+{% macro datatable_facet(key, label, options, hidden=false, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   {% if not key | trim %}{{ fail("Data Table facet key is required") }}{% endif %}
   {% if not label | trim %}{{ fail("Data Table facet label is required") }}{% endif %}
   {% if not options %}{{ fail("Data Table facet options are required") }}{% endif %}
@@ -77,7 +126,7 @@
       {% if options | length > 7 %}
         <li class="datatable-facet-search-wrap">
           <span class="datatable-dropdown-search-icon" aria-hidden="true">{{ render_icon("search", "inline-start") }}</span>
-          <input class="form-control form-control-sm datatable-facet-search" type="search" placeholder="Search {{ label | lower }}..." aria-label="Search {{ label | lower }}" data-datatable-facet-search="{{ key }}">
+          <input class="form-control form-control-sm datatable-facet-search" type="search" placeholder="{{ t.search_label_placeholder | replace("{label}", label if "search_label_placeholder" in labels else label | lower) }}" aria-label="{{ t.search_label | replace("{label}", label if "search_label" in labels else label | lower) }}" data-datatable-facet-search="{{ key }}">
         </li>
       {% endif %}
       <li class="datatable-facet-options-wrap">
@@ -88,23 +137,24 @@
         </ul>
       </li>
       {{ dropdown_divider() }}
-      {{ dropdown_item("Clear filters", attrs="data-datatable-facet-clear") }}
+      {{ dropdown_item(t.clear_filters, attrs="data-datatable-facet-clear") }}
     {% endcall %}
   </div>
 {%- endmacro %}
 
-{% macro datatable_search_filter(search_placeholder, facets, filter_mode) -%}
+{% macro datatable_search_filter(search_placeholder, facets, filter_mode, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   <div class="datatable-search-filter">
     <div class="input-group input-group-sm datatable-searchbar">
       <span class="datatable-search-icon" aria-hidden="true">{{ render_icon("search", "inline-start") }}</span>
       <input class="form-control datatable-search" type="search" placeholder="{{ search_placeholder }}" aria-label="{{ search_placeholder }}" data-datatable-search>
       {% if filter_mode == "picker" and facets %}
-        <button class="btn btn-ghost btn-icon-sm datatable-filter-picker-trigger" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,8" aria-expanded="false" aria-label="Open filters" data-datatable-filter-menu-trigger>
+        <button class="btn btn-ghost btn-icon-sm datatable-filter-picker-trigger" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,8" aria-expanded="false" aria-label="{{ t.open_filters }}" data-datatable-filter-menu-trigger>
           {{ render_icon("list-filter", "inline-start") }}
         </button>
         {% call dropdown_menu(extra_class="datatable-search-filter-menu", align="end") %}
           <li class="datatable-filter-panel" data-datatable-filter-panel="facets">
-            <h6 class="dropdown-header">Filter by</h6>
+            <h6 class="dropdown-header">{{ t.filter_by }}</h6>
           </li>
           {% for facet in facets %}
             <li class="datatable-filter-panel" data-datatable-filter-panel="facets">
@@ -124,7 +174,7 @@
               {% if facet.options | length > 7 %}
                 <div class="datatable-filter-option-search-wrap">
                   <span class="datatable-dropdown-search-icon" aria-hidden="true">{{ render_icon("search", "inline-start") }}</span>
-                  <input class="form-control form-control-sm datatable-filter-option-search" type="search" placeholder="Search {{ facet.label | lower }}..." aria-label="Search {{ facet.label | lower }}" data-datatable-filter-option-search="{{ facet.key }}">
+                  <input class="form-control form-control-sm datatable-filter-option-search" type="search" placeholder="{{ t.search_label_placeholder | replace("{label}", facet.label if "search_label_placeholder" in labels else facet.label | lower) }}" aria-label="{{ t.search_label | replace("{label}", facet.label if "search_label" in labels else facet.label | lower) }}" data-datatable-filter-option-search="{{ facet.key }}">
                 </div>
               {% endif %}
               <ul class="datatable-filter-options no-scrollbar scroll-fade-y">
@@ -147,7 +197,8 @@
   </div>
 {%- endmacro %}
 
-{% macro datatable_column_header(key, label, sr_label="", align="", sortable=true, width="", sort_state="none", hideable=true, min_width="") -%}
+{% macro datatable_column_header(key, label, sr_label="", align="", sortable=true, width="", sort_state="none", hideable=true, min_width="", labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   {% if min_width and '%' in (min_width | string) %}{{ fail("Data Table min_width must be a CSS length, not a percentage") }}{% endif %}
   {% set th_class = "datatable-col" %}
   {% if align %}{% set th_class = th_class ~ " text-" ~ align %}{% endif %}
@@ -157,18 +208,18 @@
     {% set aria_sort = "ascending" if current_sort == "asc" else "descending" if current_sort == "desc" else "none" %}
     <th scope="col" class="{{ th_class }}" data-datatable-column="{{ key }}"{% if not hideable %} data-datatable-column-fixed="true"{% endif %} data-datatable-sort-state="{{ current_sort }}"{% if current_sort != "none" %} data-datatable-initial-sort="{{ current_sort }}" data-datatable-sort-direction="{{ current_sort }}"{% endif %} aria-sort="{{ aria_sort }}"{% if effective_width %} style="width: {{ effective_width | e }};"{% endif %}>
       <div class="dropdown datatable-sort">
-        <button class="btn btn-ghost btn-sm datatable-sort-trigger" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Sort by {{ label }}" data-datatable-sort-key="{{ key }}">
+        <button class="btn btn-ghost btn-sm datatable-sort-trigger" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ t.sort_by | replace("{label}", label) }}" data-datatable-sort-key="{{ key }}">
           <span>{{ label }}</span>
           <span class="datatable-sort-icon datatable-sort-icon-none" aria-hidden="true">{{ render_icon("chevrons-up-down", "inline-end") }}</span>
           <span class="datatable-sort-icon datatable-sort-icon-asc" aria-hidden="true">{{ render_icon("arrow-up", "inline-end") }}</span>
           <span class="datatable-sort-icon datatable-sort-icon-desc" aria-hidden="true">{{ render_icon("arrow-down", "inline-end") }}</span>
         </button>
         {% call dropdown_menu() %}
-          {{ dropdown_item("Asc", icon="arrow-up", attrs='data-datatable-sort-action="asc"') }}
-          {{ dropdown_item("Desc", icon="arrow-down", attrs='data-datatable-sort-action="desc"') }}
+          {{ dropdown_item(t.sort_asc, icon="arrow-up", attrs='data-datatable-sort-action="asc"') }}
+          {{ dropdown_item(t.sort_desc, icon="arrow-down", attrs='data-datatable-sort-action="desc"') }}
           {% if hideable %}
             {{ dropdown_divider() }}
-            {{ dropdown_item("Hide", icon="eye-off", attrs='data-datatable-sort-action="hide"') }}
+            {{ dropdown_item(t.hide_column, icon="eye-off", attrs='data-datatable-sort-action="hide"') }}
           {% endif %}
         {% endcall %}
       </div>
@@ -184,17 +235,18 @@
   {% endif %}
 {%- endmacro %}
 
-{% macro datatable_view_toggle(id) -%}
-  <div class="btn-group btn-group-sm datatable-view-toggle" role="group" aria-label="Table or card view">
+{% macro datatable_view_toggle(id, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
+  <div class="btn-group btn-group-sm datatable-view-toggle" role="group" aria-label="{{ t.view_toggle }}">
     <input type="radio" class="btn-check" name="{{ id }}-view" id="{{ id }}-view-table" value="table" autocomplete="off" checked>
     <label class="btn btn-outline-secondary datatable-view-option" for="{{ id }}-view-table">
       {{ render_icon("table", "inline-start") }}
-      <span class="visually-hidden">Table</span>
+      <span class="visually-hidden">{{ t.view_table }}</span>
     </label>
     <input type="radio" class="btn-check" name="{{ id }}-view" id="{{ id }}-view-cards" value="cards" autocomplete="off">
     <label class="btn btn-outline-secondary datatable-view-option" for="{{ id }}-view-cards">
       {{ render_icon("layout-grid", "inline-start") }}
-      <span class="visually-hidden">Cards</span>
+      <span class="visually-hidden">{{ t.view_cards }}</span>
     </label>
   </div>
   {#- The root renders its default view server-side (there's
@@ -229,14 +281,15 @@
   </script>
 {%- endmacro %}
 
-{% macro datatable_column_visibility_menu(columns) -%}
+{% macro datatable_column_visibility_menu(columns, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   <div class="dropdown datatable-view">
-    <button class="btn btn-outline-secondary btn-sm datatable-view-trigger" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="View columns">
+    <button class="btn btn-outline-secondary btn-sm datatable-view-trigger" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="{{ t.view_columns }}">
       {{ render_icon("sliders-horizontal", "inline-start") }}
-      <span class="datatable-view-trigger-label">View</span>
+      <span class="datatable-view-trigger-label">{{ t.view }}</span>
     </button>
     {% call dropdown_menu(align="end") %}
-      {{ dropdown_header("Toggle columns") }}
+      {{ dropdown_header(t.toggle_columns) }}
       {% for column in columns %}
         {% if column.hideable | default(true) %}
           {{ dropdown_toggle_item(column.label, pressed=true, attrs='data-datatable-column-toggle="' ~ column.key ~ '"') }}
@@ -246,10 +299,11 @@
   </div>
 {%- endmacro %}
 
-{% macro datatable_frame_header(id, header_id, table_id, selectable, selection_noun) -%}
+{% macro datatable_frame_header(id, header_id, table_id, selectable, selection_noun, labels={}) -%}
+  {% set t = dict(datatable_labels, **labels) -%}
   {% if selectable %}
     <div class="datatable-frame-header">
-      {{ checkbox(id ~ "-" ~ header_id ~ "-select-visible", label="Select visible " ~ selection_noun, extra_class="datatable-select-all", input_attrs='aria-controls="' ~ table_id ~ '" data-datatable-select-all') }}
+      {{ checkbox(id ~ "-" ~ header_id ~ "-select-visible", label=t.select_visible | replace("{noun}", selection_noun), extra_class="datatable-select-all", input_attrs='aria-controls="' ~ table_id ~ '" data-datatable-select-all') }}
     </div>
   {% endif %}
 {%- endmacro %}
@@ -259,7 +313,7 @@
   columns,
   rows,
   facets=[],
-  search_placeholder="Filter...",
+  search_placeholder=none,
   page_sizes=[10, 20, 30, 40, 50],
   default_page_size=10,
   selectable=true,
@@ -268,7 +322,8 @@
   filter_mode="inline",
   responsive_mode="scroll",
   responsive_breakpoint="lg",
-  extra_class=""
+  extra_class="",
+  labels={}
 ) -%}
   {% if not id | trim %}{{ fail("Data Table id is required") }}{% endif %}
   {% if not columns %}{{ fail("Data Table columns are required") }}{% endif %}
@@ -277,6 +332,13 @@
   {% if filter_mode not in ["inline", "picker"] %}{{ fail("Data Table filter_mode must be 'inline' or 'picker'") }}{% endif %}
   {% if responsive_mode not in ["scroll", "cards", "toggle", "auto"] %}{{ fail("Data Table responsive_mode must be 'scroll', 'cards', 'toggle', or 'auto'") }}{% endif %}
   {% if responsive_breakpoint not in ["sm", "md", "lg", "xl", "xxl"] %}{{ fail("Data Table responsive_breakpoint must be a Bootstrap breakpoint") }}{% endif %}
+  {% set runtime_labels = {} %}
+  {% for key in labels %}
+    {% if key not in datatable_labels %}{{ fail("Unknown Data Table label: " ~ key) }}{% endif %}
+    {% if key in datatable_runtime_labels %}{% set _ = runtime_labels.update({key: labels[key] | string}) %}{% endif %}
+  {% endfor %}
+  {% set t = dict(datatable_labels, **labels) -%}
+  {% set search_placeholder = t.search_placeholder if search_placeholder is none else search_placeholder %}
   {% set total_rows = rows | length %}
   {% set page_count = (total_rows + default_page_size - 1) // default_page_size %}
   {#- Server pre-applies the deterministic initial state that datatable.js
@@ -326,27 +388,27 @@
     {% if column.card_role | default("") == "title" %}{% set card_columns.title = column %}{% endif %}
     {% if column.card_role | default("") == "actions" %}{% set card_columns.actions = column %}{% endif %}
   {% endfor %}
-  <div class="{{ root_class }}" id="{{ id }}" data-datatable-page-size="{{ default_page_size }}" data-datatable-filter-mode="{{ filter_mode }}"{% if responsive_mode in ["toggle", "auto"] %} data-datatable-view="{{ 'auto' if responsive_mode == 'auto' else 'table' }}"{% endif %}{% if responsive_mode == "auto" %} data-datatable-responsive-breakpoint="{{ responsive_breakpoint }}"{% endif %}>
+  <div class="{{ root_class }}" id="{{ id }}" data-datatable-page-size="{{ default_page_size }}" data-datatable-filter-mode="{{ filter_mode }}"{% if responsive_mode in ["toggle", "auto"] %} data-datatable-view="{{ 'auto' if responsive_mode == 'auto' else 'table' }}"{% endif %}{% if responsive_mode == "auto" %} data-datatable-responsive-breakpoint="{{ responsive_breakpoint }}"{% endif %}{% if runtime_labels %} data-datatable-labels="{{ runtime_labels | tojson | forceescape }}"{% endif %}>
     <div class="datatable-toolbar" data-datatable-toolbar>
       <div class="datatable-toolbar-query">
-        {{ datatable_search_filter(search_placeholder, facets, filter_mode) }}
+        {{ datatable_search_filter(search_placeholder, facets, filter_mode, labels=labels) }}
       </div>
-      <div class="datatable-toolbar-filters" role="group" aria-label="Table filters">
+      <div class="datatable-toolbar-filters" role="group" aria-label="{{ t.table_filters }}">
         {% for facet in facets %}
-          {{ datatable_facet(facet.key, facet.label, facet.options, hidden=(filter_mode == "picker")) }}
+          {{ datatable_facet(facet.key, facet.label, facet.options, hidden=(filter_mode == "picker"), labels=labels) }}
         {% endfor %}
         <button type="button" class="btn btn-ghost btn-sm datatable-reset" hidden data-datatable-reset>
-          Reset
+          {{ t.reset }}
           {{ render_icon("x", "inline-end") }}
         </button>
       </div>
       <div class="datatable-toolbar-actions">
         {% if responsive_mode in ["toggle", "auto"] %}
         <div class="datatable-layout-switch">
-          {{ datatable_view_toggle(id) }}
+          {{ datatable_view_toggle(id, labels=labels) }}
         </div>
         {% endif %}
-        {{ datatable_column_visibility_menu(columns) }}
+        {{ datatable_column_visibility_menu(columns, labels=labels) }}
       </div>
     </div>
     <div class="{{ frame_class }}">
@@ -356,11 +418,11 @@
             <tr>
               {% if selectable %}
                 <th scope="col" class="datatable-col-select">
-                  {{ checkbox(id ~ "-table-select-visible", aria_label="Select visible " ~ selection_noun, extra_class="datatable-select-all datatable-select-all-table", input_attrs='aria-controls="' ~ table_id ~ '" data-datatable-select-all', label_wrapper=true) }}
+                  {{ checkbox(id ~ "-table-select-visible", aria_label=t.select_visible | replace("{noun}", selection_noun), extra_class="datatable-select-all datatable-select-all-table", input_attrs='aria-controls="' ~ table_id ~ '" data-datatable-select-all', label_wrapper=true) }}
                 </th>
               {% endif %}
               {% for column in columns %}
-                {{ datatable_column_header(column.key, column.label, sr_label=column.sr_label | default(""), align=column.align | default(""), sortable=column.sortable | default(true), width=column.width | default(""), sort_state=column.initial_sort | default("none"), hideable=column.hideable | default(true), min_width=column.min_width | default('16rem' if column.key == card_columns.first_data_key else '')) }}
+                {{ datatable_column_header(column.key, column.label, sr_label=column.sr_label | default(""), align=column.align | default(""), sortable=column.sortable | default(true), width=column.width | default(""), sort_state=column.initial_sort | default("none"), hideable=column.hideable | default(true), min_width=column.min_width | default('16rem' if column.key == card_columns.first_data_key else ''), labels=labels) }}
               {% endfor %}
             </tr>
           </thead>
@@ -370,7 +432,7 @@
               <tr id="{{ row.id }}" data-datatable-row{% if row.search is defined %} data-datatable-search="{{ row.search }}"{% endif %}{% for facet_key, facet_value in (row.facets | default({})).items() %} data-datatable-facet-{{ facet_key }}="{{ facet_value }}"{% endfor %}{% if loop.index > default_page_size %} hidden{% endif %}>
                 {% if selectable %}
                   <td class="datatable-col-select">
-                    {{ checkbox(id ~ "-" ~ row.id ~ "-table-select", aria_label="Select " ~ row_label, extra_class="datatable-checkbox-target", input_attrs="data-datatable-select-row", label_wrapper=true) }}
+                    {{ checkbox(id ~ "-" ~ row.id ~ "-table-select", aria_label=t.select_row | replace("{row}", row_label), extra_class="datatable-checkbox-target", input_attrs="data-datatable-select-row", label_wrapper=true) }}
                   </td>
                 {% endif %}
                 {% for column in columns %}
@@ -387,14 +449,14 @@
     </div>
     {% if responsive_cards_enabled %}
       <div class="{{ card_frame_class }}">
-        {{ datatable_frame_header(id, "cards", table_id, selectable, selection_noun) }}
-        <div class="{{ cards_class }}" data-datatable-cards aria-label="Responsive {{ table_id }} cards">
+        {{ datatable_frame_header(id, "cards", table_id, selectable, selection_noun, labels=labels) }}
+        <div class="{{ cards_class }}" data-datatable-cards aria-label="{{ t.cards_label | replace("{table}", table_id) }}">
           {% for row in ordered_rows %}
             {% set row_label = row.label | default(row.id) %}
             <article class="datatable-card" data-datatable-card data-datatable-card-for="{{ row.id }}"{% if loop.index > default_page_size %} hidden{% endif %}>
               <div class="datatable-card-header">
                 {% if selectable %}
-                  {{ checkbox(id ~ "-" ~ row.id ~ "-card-select", aria_label="Select " ~ row_label, extra_class="datatable-card-select datatable-checkbox-target", input_attrs="data-datatable-select-row", label_wrapper=true) }}
+                  {{ checkbox(id ~ "-" ~ row.id ~ "-card-select", aria_label=t.select_row | replace("{row}", row_label), extra_class="datatable-card-select datatable-checkbox-target", input_attrs="data-datatable-select-row", label_wrapper=true) }}
                 {% endif %}
                 <div class="datatable-card-heading">
                   {% if row.card is defined and row.card.title is defined %}
@@ -436,11 +498,11 @@
     <div class="datatable-empty p-0 border-0" data-datatable-empty hidden role="status" aria-live="polite">
       {% set empty_action %}
         <button type="button" class="btn btn-outline-secondary btn-sm" data-datatable-empty-reset>
-          Clear filters
+          {{ t.clear_filters }}
           {{ render_icon("x", "inline-end") }}
         </button>
       {% endset %}
-      {{ empty(title="No matching results", description="Try a different search or clear the active filters.", action=empty_action) }}
+      {{ empty(title=t.empty_title, description=t.empty_description, action=empty_action) }}
     </div>
     <div class="datatable-pagination mt-3" data-datatable-pagination>
       <div class="datatable-page-size d-flex align-items-center gap-2">
@@ -460,19 +522,19 @@
             {% endfor %}
           {% endcall %}
         </div>
-        <span class="small text-body-secondary text-nowrap" id="{{ id }}-page-size-label">Rows per page</span>
+        <span class="small text-body-secondary text-nowrap" id="{{ id }}-page-size-label">{{ t.rows_per_page }}</span>
       </div>
-      <span class="datatable-results-summary small text-body-secondary" data-datatable-results-summary role="status" aria-live="polite">{% if total_rows == 0 %}No results{% else %}Showing 1-{{ [default_page_size, total_rows] | min }} of {{ total_rows }}{% endif %}</span>
-      <nav aria-label="Table pagination" class="datatable-page-nav">
+      <span class="datatable-results-summary small text-body-secondary" data-datatable-results-summary role="status" aria-live="polite">{% if total_rows == 0 %}{{ t.no_results }}{% else %}{{ t.showing | replace("{start}", "1") | replace("{end}", [default_page_size, total_rows] | min | string) | replace("{total}", total_rows | string) }}{% endif %}</span>
+      <nav aria-label="{{ t.pagination }}" class="datatable-page-nav">
         <ul class="pagination pagination-sm mb-0">
           {#- First paint is always page 1, so first/prev start disabled and
              the page-number window for page 1 is pre-rendered; the runtime's
              first _renderPagination then rebuilds identical markup in place. #}
           <li class="page-item disabled">
-            <button type="button" class="page-link" aria-label="Go to first page" data-datatable-page-first disabled>{{ render_icon("chevrons-left", "inline-start") }}</button>
+            <button type="button" class="page-link" aria-label="{{ t.first_page }}" data-datatable-page-first disabled>{{ render_icon("chevrons-left", "inline-start") }}</button>
           </li>
           <li class="page-item disabled">
-            <button type="button" class="page-link" aria-label="Go to previous page" data-datatable-page-prev disabled>{{ render_icon("chevron-left", "inline-start") }}</button>
+            <button type="button" class="page-link" aria-label="{{ t.previous_page }}" data-datatable-page-prev disabled>{{ render_icon("chevron-left", "inline-start") }}</button>
           </li>
           {% if page_count <= 7 %}
             {% set page_window = range(1, page_count + 1) | list %}
@@ -481,23 +543,23 @@
           {% endif %}
           {% for page in page_window %}
             {% if page == "\u2026" %}
-              <li class="page-item" data-datatable-page-ellipsis><span class="page-link">\u2026</span></li>
+              <li class="page-item" data-datatable-page-ellipsis><span class="page-link">{{ page }}</span></li>
             {% else %}
-              <li class="page-item{% if page == 1 %} active{% endif %}"{% if page == 1 %} aria-current="page"{% endif %} data-datatable-page-number="{{ page }}"><button type="button" class="page-link" aria-label="Go to page {{ page }}" data-datatable-page-go="{{ page }}">{{ page }}</button></li>
+              <li class="page-item{% if page == 1 %} active{% endif %}"{% if page == 1 %} aria-current="page"{% endif %} data-datatable-page-number="{{ page }}"><button type="button" class="page-link" aria-label="{{ t.go_to_page | replace("{page}", page | string) }}" data-datatable-page-go="{{ page }}">{{ page }}</button></li>
             {% endif %}
           {% endfor %}
           <template data-datatable-page-numbers></template>
           <li class="page-item{% if page_count <= 1 %} disabled{% endif %}">
-            <button type="button" class="page-link" aria-label="Go to next page" data-datatable-page-next{% if page_count <= 1 %} disabled{% endif %}>{{ render_icon("chevron-right", "inline-start") }}</button>
+            <button type="button" class="page-link" aria-label="{{ t.next_page }}" data-datatable-page-next{% if page_count <= 1 %} disabled{% endif %}>{{ render_icon("chevron-right", "inline-start") }}</button>
           </li>
           <li class="page-item{% if page_count <= 1 %} disabled{% endif %}">
-            <button type="button" class="page-link" aria-label="Go to last page" data-datatable-page-last{% if page_count <= 1 %} disabled{% endif %}>{{ render_icon("chevrons-right", "inline-start") }}</button>
+            <button type="button" class="page-link" aria-label="{{ t.last_page }}" data-datatable-page-last{% if page_count <= 1 %} disabled{% endif %}>{{ render_icon("chevrons-right", "inline-start") }}</button>
           </li>
         </ul>
       </nav>
     </div>
     {% if selectable %}
-      {{ datatable_bulk_actions(selection_noun, bulk_actions) }}
+      {{ datatable_bulk_actions(selection_noun, bulk_actions, labels=labels) }}
     {% endif %}
   </div>
 {%- endmacro %}

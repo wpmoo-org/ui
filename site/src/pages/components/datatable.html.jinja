@@ -326,7 +326,8 @@
       ["Row selection", "Render native row checkboxes with stable row ids. Table rows and responsive cards receive selected-state feedback, while the bulk bar announces the current selection."],
       ["Bulk actions", "Use button or dropdown actions with <code>data-datatable-bulk-action</code> or <code>data-datatable-bulk-update</code>."],
       ["Empty and result feedback", "The runtime announces the current range and shows the shared Empty surface when no rows match. It offers clear filters for filtered results; when no rows remain, it shows <code>No rows to display</code> without a filter action."],
-      ["Pagination", "Set the default page size on the root and let the footer controls move through the filtered row set."]
+      ["Pagination", "Set the default page size on the root and let the footer controls move through the filtered row set."],
+      ["Other languages", "Translate the texts in your HTML. The runtime writes six of them again while the table is used; put those in a JSON object in <code>data-datatable-labels</code> on the root, for example <code>{&quot;showing&quot;: &quot;{start}-{end} von {total}&quot;}</code>. The keys are <code>showing</code>, <code>no_results</code>, <code>go_to_page</code> (<code>{page}</code>), <code>filter_selected</code> (<code>{count}</code>), <code>empty_title</code> and <code>empty_rows_title</code>; a missing key keeps the English text."]
     ] %}
     {{ table(
       ["Feature", "How to activate it"],
