@@ -1,4 +1,3 @@
-import re
 import unittest
 
 from build import ROOT, _load_evidence_index, create_environment
@@ -40,9 +39,19 @@ class LogoCloudTests(unittest.TestCase):
         swapped = self.render_cloud(dict(LOGO, dark_src="lumen-dark.svg"))
         self.assertIn('class="logo-cloud-image logo-cloud-image-light" src="lumen.svg" alt="Lumen Press"', swapped)
         self.assertIn('class="logo-cloud-image logo-cloud-image-dark" src="lumen-dark.svg" alt="Lumen Press"', swapped)
-        inverted = self.render_cloud(dict(LOGO, dark="invert"))
-        self.assertIn('class="logo-cloud-image logo-cloud-image-invert"', inverted)
-        self.assertEqual(inverted.count("<img"), 1)
+        # Inverting is the default and needs no class of its own.
+        self.assertIn('<img class="logo-cloud-image" ', self.render_cloud(dict(LOGO, dark="invert")))
+        for dark in ("mono", "keep", "sheet"):
+            with self.subTest(dark=dark):
+                expected = f'<img class="logo-cloud-image logo-cloud-image-{dark}" src="lumen.svg"'
+                self.assertIn(expected, self.render_cloud(dict(LOGO, dark=dark)))
+                self.assertIn(expected, self.render_cloud(LOGO, dark=dark))
+        mixed = self.render_cloud(
+            LOGO, dict(LOGO, dark="invert"), dict(LOGO, dark_src="lumen-dark.svg"), dark="mono"
+        )
+        self.assertEqual(mixed.count("logo-cloud-image-mono"), 1)
+        self.assertIn('<img class="logo-cloud-image" ', mixed)
+        self.assertIn("logo-cloud-image-dark", mixed)
 
     def test_values_are_escaped(self):
         output = self.render_cloud(
@@ -59,9 +68,10 @@ class LogoCloudTests(unittest.TestCase):
             ((LOGO,), {"label": ""}, "exactly one of label or labelledby"),
             ((LOGO,), {"labelledby": "x"}, "exactly one of label or labelledby"),
             ((LOGO,), {"layout": "wall"}, "Unknown Logo Cloud layout"),
+            ((LOGO,), {"dark": "black"}, "Unknown Logo Cloud dark value"),
             (({"src": "a.svg"},), {}, "item name is required"),
             ((dict(LOGO, dark="black"),), {}, "Unknown Logo Cloud item dark value"),
-            ((dict(LOGO, dark="invert", dark_src="b.svg"),), {}, "dark_src needs a src"),
+            ((dict(LOGO, dark="keep", dark_src="b.svg"),), {}, "dark_src needs a src"),
             (({"name": "A", "dark_src": "b.svg"},), {}, "dark_src needs a src"),
         )
         for items, values, message in cases:
@@ -69,18 +79,20 @@ class LogoCloudTests(unittest.TestCase):
                 with self.assertRaisesRegex(Exception, message):
                     self.render_cloud(*items, **values)
 
-    def test_only_one_logo_of_a_pair_is_displayed_in_each_theme(self):
+    def test_dark_mode_rules_leave_forced_colours_alone(self):
         source = (ROOT / "scss/components/_logo_cloud.scss").read_text(encoding="utf-8")
-
-        def display(selector):
-            block = re.search(rf"^{re.escape(selector)} \{{(.*?)\n\}}", source, re.DOTALL | re.MULTILINE)
-            return re.search(r"display: (\w+);", block.group(1)).group(1)
-
-        dark = ':scope[data-bs-theme="dark"] '
-        self.assertEqual(display(".logo-cloud-image"), "block")
-        self.assertEqual(display(".logo-cloud-image-dark"), "none")
-        self.assertEqual(display(dark + ".logo-cloud-image-light"), "none")
-        self.assertEqual(display(dark + ".logo-cloud-image-dark"), "block")
+        start = source.index("@media (forced-colors: none) {")
+        end = source.index("\n}\n", start)
+        dark, outside = source[start:end], source[:start] + source[end:]
+        # System colours can turn the page either way, so the theme decides
+        # nothing there and only the file for light grounds is displayed.
+        self.assertNotIn('data-bs-theme="dark"', outside)
+        self.assertRegex(outside, r"\n\.logo-cloud-image-dark \{\s*display: none;")
+        self.assertRegex(dark, r'\[data-bs-theme="dark"\] \.logo-cloud-image-light \{\s*display: none;')
+        self.assertRegex(dark, r'\[data-bs-theme="dark"\] \.logo-cloud-image-dark \{\s*display: block;')
+        # The unchanged logos come after the inverted default they undo.
+        self.assertLess(dark.index("filter: invert(1)"), dark.index("filter: none"))
+        self.assertIn("forced-color-adjust: none", outside)
 
     def test_source_evidence_does_not_claim_release_certification(self):
         evidence = _load_evidence_index()["logo-cloud"]

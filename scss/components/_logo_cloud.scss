@@ -35,7 +35,7 @@
   align-items: center;
   height: var(--moo-logo-cloud-height);
   // The start stays free, so a strip is flush with the text above it. Both
-  // sides together are the room of the light ground in dark mode.
+  // sides together are the room of a light ground.
   padding-block: $moo-logo-cloud-padding-y;
   padding-inline: 0 ($moo-logo-cloud-padding-x * 2);
   border-radius: var(--bs-border-radius);
@@ -82,26 +82,51 @@
   display: none;
 }
 
-// A logo is drawn for a light ground, so its box becomes one in dark mode. The
-// boxes keep their size, so nothing moves between the themes.
-:scope[data-bs-theme="dark"] .logo-cloud-item:has(> .logo-cloud-image:not(.logo-cloud-image-invert, .logo-cloud-image-light, .logo-cloud-image-dark)) {
-  justify-content: center;
-  padding-inline: $moo-logo-cloud-padding-x;
-  background-color: var(--moo-logo-cloud-sheet-bg);
-  forced-color-adjust: none;
+// Most logos are drawn for a light ground. In dark mode light and dark change
+// places and the hues are turned back; "screen" then drops a ground inside the
+// file, which is black after the change.
+@media (forced-colors: none) {
+  :scope[data-bs-theme="dark"] .logo-cloud-image {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-mono {
+    filter: grayscale(1) invert(1) contrast(1.15);
+    opacity: .85;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-dark,
+  :scope[data-bs-theme="dark"] .logo-cloud-image-keep,
+  :scope[data-bs-theme="dark"] .logo-cloud-image-sheet {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-light {
+    display: none;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-dark {
+    display: block;
+  }
+
+  // The box becomes the light ground and keeps its size, so nothing moves
+  // between the themes.
+  :scope[data-bs-theme="dark"] .logo-cloud-item:has(> .logo-cloud-image-sheet) {
+    justify-content: center;
+    padding-inline: $moo-logo-cloud-padding-x;
+    background-color: var(--moo-logo-cloud-sheet-bg);
+  }
 }
 
-:scope[data-bs-theme="dark"] .logo-cloud-image-light {
-  display: none;
-}
-
-:scope[data-bs-theme="dark"] .logo-cloud-image-dark {
-  display: block;
-}
-
-// Light and dark change places and the hues are turned back; "screen" then
-// drops the ground, which is black after the change.
-:scope[data-bs-theme="dark"] .logo-cloud-image-invert {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
+// System colours can turn the page light or dark against the theme, so every
+// logo then shows its own colours on a light ground.
+@media (forced-colors: active) {
+  .logo-cloud-item:has(> .logo-cloud-image) {
+    justify-content: center;
+    padding-inline: $moo-logo-cloud-padding-x;
+    background-color: var(--moo-logo-cloud-sheet-bg);
+    forced-color-adjust: none;
+  }
 }

@@ -2,30 +2,37 @@
    needs a `name`, which is the logo's text alternative and, for a link, its
    name; an item without `src` shows the name as text. Every logo is fitted
    into a box of the same size; `width` and `height` are the file's own size.
-   In dark mode a logo stays unchanged on a light ground. An item can opt out:
-   `dark_src` shows another file there, without a ground, and `dark: "invert"`
-   turns light and dark round. Inverting changes a brand's colours, so it needs
-   the brand's permission. #}
-{% macro logo_cloud(items, label="", labelledby="", layout="strip", id="", extra_class="") -%}
+   An item's `dark_src` is the file for dark mode. Without one, `dark` says how
+   the logo appears there, for the list or for one item:
+     invert  light and dark change places, the hues stay (default)
+     mono    the same in shades of grey
+     keep    unchanged, for a logo that is legible on a dark page
+     sheet   unchanged on a light ground
+   The first two change a brand's colours; for a brand that does not allow
+   that, use its own file for dark grounds, `keep` or `sheet`. #}
+{% set logo_cloud_dark = ["invert", "mono", "keep", "sheet"] %}
+
+{% macro logo_cloud(items, label="", labelledby="", layout="strip", dark="invert", id="", extra_class="") -%}
   {% if not items %}{{ fail("Logo Cloud requires at least one item") }}{% endif %}
   {% if (label | trim and labelledby | trim) or (not label | trim and not labelledby | trim) %}{{ fail("Logo Cloud requires exactly one of label or labelledby") }}{% endif %}
   {% if layout not in ["strip", "grid"] %}{{ fail("Unknown Logo Cloud layout: " ~ layout) }}{% endif %}
+  {% if dark not in logo_cloud_dark %}{{ fail("Unknown Logo Cloud dark value: " ~ dark) }}{% endif %}
   <ul class="logo-cloud{% if layout == "grid" %} logo-cloud-grid{% endif %}{% if extra_class %} {{ extra_class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %} role="list"{% if label | trim %} aria-label="{{ label }}"{% else %} aria-labelledby="{{ labelledby }}"{% endif %}>
     {% for item in items %}
       {% set name = item.name | default("", true) %}
       {% set src = item.src | default("", true) %}
       {% set href = item.href | default("", true) %}
-      {% set dark = item.dark | default("ground", true) %}
+      {% set item_dark = item.dark | default(dark, true) %}
       {% set dark_src = item.dark_src | default("", true) %}
       {% if not name | trim %}{{ fail("Logo Cloud item name is required") }}{% endif %}
-      {% if dark not in ["ground", "invert"] %}{{ fail("Unknown Logo Cloud item dark value: " ~ dark) }}{% endif %}
-      {% if dark_src and (not src or dark == "invert") %}{{ fail("Logo Cloud item dark_src needs a src and cannot be combined with dark=\"invert\"") }}{% endif %}
+      {% if item_dark not in logo_cloud_dark %}{{ fail("Unknown Logo Cloud item dark value: " ~ item_dark) }}{% endif %}
+      {% if dark_src and (not src or item.dark | default("", true)) %}{{ fail("Logo Cloud item dark_src needs a src and cannot be combined with dark") }}{% endif %}
       {% set size %}{% if item.width | default(0) %} width="{{ item.width }}"{% endif %}{% if item.height | default(0) %} height="{{ item.height }}"{% endif %}{% endset %}
       {% set tag = "a" if href else "span" %}
       <li>
         <{{ tag }} class="logo-cloud-item"{% if href %} href="{{ href }}"{% endif %}>
           {% if src %}
-            <img class="logo-cloud-image{% if dark_src %} logo-cloud-image-light{% elif dark == "invert" %} logo-cloud-image-invert{% endif %}" src="{{ src }}" alt="{{ name }}"{{ size }} loading="lazy" decoding="async">
+            <img class="logo-cloud-image{% if dark_src %} logo-cloud-image-light{% elif item_dark != "invert" %} logo-cloud-image-{{ item_dark }}{% endif %}" src="{{ src }}" alt="{{ name }}"{{ size }} loading="lazy" decoding="async">
             {# Only one of the two is displayed, so the name is read once. #}
             {% if dark_src %}<img class="logo-cloud-image logo-cloud-image-dark" src="{{ dark_src }}" alt="{{ name }}"{{ size }} loading="lazy" decoding="async">{% endif %}
           {% else %}

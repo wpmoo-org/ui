@@ -23,7 +23,7 @@ implementation.
 - Support policy: https://github.com/wpmoo-org/ui/blob/main/SUPPORT.md
 
 The 2.6.0 release adds Logo Cloud (partner and member logos in equal boxes,
-with three dark-mode treatments), Card Carousel (a row of cards on a native scroll
+with five ways to appear in dark mode), Card Carousel (a row of cards on a native scroll
 container, with the optional card-carousel.js runtime) and the `external-link`
 utility class. Input, Select and Textarea macros accept `name` and trusted
 `input_attrs`, Input accepts 14 native types, and Data Table accepts `labels`

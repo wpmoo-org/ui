@@ -43,10 +43,10 @@
         "command": ".venv/bin/python3 -m unittest tests.test_logo_cloud",
         "testsPassed": 7,
         "testsFailed": 0,
-        "scope": "List semantics and accessible name, escaped names and addresses, text fallback, strip and grid layouts, and the three dark-mode treatments"
+        "scope": "List semantics and accessible name, escaped names and addresses, text fallback, strip and grid layouts, and the five dark-mode treatments"
       },
       "limitations": [
-        "The public .logo-cloud namespace owns the box, grid and dark-mode ground of the logos. Whether a brand allows its logo to be inverted is the site's decision."
+        "The public .logo-cloud namespace owns the box, grid and dark-mode appearance of the logos. Whether a brand allows its colours to change is the site's decision."
       ]
     }
   ]

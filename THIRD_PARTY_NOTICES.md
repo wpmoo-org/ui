@@ -80,7 +80,7 @@ The catalog serves its native ESM file and unchanged license separately under
 
 ## Technology logos in the catalog
 
-The Logo Cloud page of the catalog shows these logos unchanged, to name the
+The Logo Cloud page of the catalog shows these logos to name the
 technologies Moo UI builds on or works with. The files are in
 `site/static/images/logos/` and are not included in the npm package. They
 belong to their owners, who do not endorse Moo UI. Only line endings and
@@ -99,7 +99,7 @@ indentation inside the files were normalised.
   <https://www.typescriptlang.org/branding/>.
 - **JavaScript:** the community logo by Christopher Williams and Manuel Strehl,
   MIT licensed, see <https://github.com/voodootikigod/logo.js>. The file
-  carries its license text.
+  carries its license text. One example shows it in shades of grey.
 
 ## WPMoo visual assets
 

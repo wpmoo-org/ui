@@ -21,8 +21,10 @@ instance registry, would be a later Core change.
 
 Logo Cloud adds the `.logo-cloud` namespace without a runtime. Its public
 owner tokens are `--moo-logo-cloud-width`, `--moo-logo-cloud-height`,
-`--moo-logo-cloud-columns` and `--moo-logo-cloud-sheet-bg`. Lines, headings and
-brand colours around the logos stay with the site.
+`--moo-logo-cloud-columns` and `--moo-logo-cloud-sheet-bg`. In dark mode
+light and dark of a logo change places by default; `.logo-cloud-image-mono`,
+`-keep`, `-sheet` and the pair `-light` and `-dark` choose another appearance.
+Lines, headings and brand colours around the logos stay with the site.
 
 Card Carousel adds the `.card-carousel` namespace and the optional
 `@wpmoo/ui/card-carousel.js` entrypoint with the default `CardCarousel` class and the
