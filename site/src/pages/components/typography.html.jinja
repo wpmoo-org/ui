@@ -316,6 +316,16 @@
       inline_code
     ) }}
 
+    {% set external_link %}
+      <p class="mb-0">The rules are on <a class="external-link" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">the pages of the W3C<span class="visually-hidden"> (opens in a new tab)</span></a>, and the short version is <a href="#external-link">on this page</a>.</p>
+    {% endset %}
+    {{ render_component_example("typography", "Typography",
+      "external-link",
+      "External link",
+      "Add <code>external-link</code> to a link that leaves your site. The small arrow follows the text in the link's own colour and turns round in right-to-left text. It is drawn for the eye only, so when the link opens a new tab, say so in a <code>visually-hidden</code> text inside it.",
+      external_link
+    ) }}
+
     {% set typography_rtl_arabic %}
       <div dir="rtl" class="d-grid gap-3">
         {{ typography("إرشادات التدقيق اليومي", variant="section-title") }}

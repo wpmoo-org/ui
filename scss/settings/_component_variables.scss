@@ -549,3 +549,29 @@ $moo-image-note-paper: var(--moo-image-note-sign-bg, var(--bs-white)) !default;
 // Bootstrap's focus ring has one colour; this one pairs both sign colours, so
 // it shows on a photo of any colour.
 $moo-image-note-ring-shadow: 0 0 0 $moo-form-focus-ring-width var(--moo-image-note-paper), 0 0 0 calc(#{$moo-form-focus-ring-width} + 2px) var(--moo-image-note-ink) !default;
+
+// Logo Cloud: Bootstrap has no component that gives logos of different shapes
+// the same weight, nor a ground for a logo drawn for white paper. Every logo
+// is fitted into a box of this size.
+$moo-logo-cloud-width: 11.25rem !default;
+$moo-logo-cloud-height: 4.5rem !default;
+$moo-logo-cloud-sheet-bg: var(--bs-white) !default;
+$moo-logo-cloud-columns: 2 !default;
+$moo-logo-cloud-columns-lg: 4 !default;
+$moo-logo-cloud-padding-x: .75rem !default;
+$moo-logo-cloud-padding-y: .5rem !default;
+$moo-logo-cloud-gap-x: 1.5rem !default;
+$moo-logo-cloud-gap-y: 1rem !default;
+
+// Card Carousel: Bootstrap has no row of cards that scrolls sideways, so the
+// number of cards in view (a fraction lets the next one peek in as the cue to
+// swipe), their gap and the room for focus rings are scoped to the root.
+$moo-card-carousel-columns: 1.15 !default;
+$moo-card-carousel-columns-sm: 2 !default;
+$moo-card-carousel-columns-lg: 3 !default;
+$moo-card-carousel-gap: 1rem !default;
+$moo-card-carousel-room: .5rem !default;
+
+// External link arrow: Bootstrap has no icon that needs no markup. $black only
+// fills the mask; the arrow takes the link's colour.
+$moo-external-link-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#{$black}' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17 17 7M8 7h9v9'/></svg>") !default;

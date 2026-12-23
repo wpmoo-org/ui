@@ -34,6 +34,25 @@ function normalize(value) {
   return (value ?? "").toString().trim().toLowerCase();
 }
 
+// The texts this module writes itself. The server can replace any of them
+// with a JSON object in data-datatable-labels; the keys are the macro's.
+const LABELS = {
+  empty_title: "No matching results",
+  empty_rows_title: "No rows to display",
+  filter_selected: "{count} selected",
+  showing: "Showing {start}-{end} of {total}",
+  no_results: "No results",
+  go_to_page: "Go to page {page}",
+};
+
+function readLabels(element) {
+  try {
+    return { ...LABELS, ...JSON.parse(element.dataset.datatableLabels || "{}") };
+  } catch {
+    return LABELS;
+  }
+}
+
 // Escape that closes a menu, dialog or popup list belongs to that overlay,
 // not to the table selection. Read in the window capture phase, before
 // Bootstrap's document-level handlers have closed the overlay.
@@ -77,6 +96,7 @@ export default class DataTable {
     );
 
     this._config = { ...config };
+    this._labels = readLabels(element);
     this._listeners = [];
     this._pageSize = Number(element.dataset.datatablePageSize) || 10;
     this._currentPage = 1;
@@ -664,7 +684,7 @@ export default class DataTable {
         summary.hidden = selected.size === 0;
         summary.replaceChildren();
         if (selected.size > 2) {
-          summary.appendChild(this._createFacetBadge(`${selected.size} selected`));
+          summary.appendChild(this._createFacetBadge(this._label("filter_selected", { count: selected.size })));
         } else {
           selected.forEach((value) => {
             const option = facetRoot.querySelector(`[data-datatable-facet-option="${CSS.escape(String(value))}"]`);
@@ -698,8 +718,12 @@ export default class DataTable {
     this._element.querySelectorAll("[data-datatable-filter-group-summary]").forEach((summary) => {
       const selected = this._facetSelections.get(summary.dataset.datatableFilterGroupSummary) || new Set();
       summary.hidden = selected.size === 0;
-      summary.textContent = selected.size > 0 ? `${selected.size} selected` : "";
+      summary.textContent = selected.size > 0 ? this._label("filter_selected", { count: selected.size }) : "";
     });
+  }
+
+  _label(key, values = {}) {
+    return String(this._labels[key]).replace(/\{(\w+)\}/g, (match, name) => String(values[name] ?? match));
   }
 
   _createFacetBadge(text) {
@@ -755,7 +779,7 @@ export default class DataTable {
     const hasRows = this._rows.length > 0;
     empty.hidden = totalRows !== 0;
     empty.querySelector(".empty-state-title, .datatable-empty-title")?.replaceChildren(
-      this._document.createTextNode(hasRows ? "No matching results" : "No rows to display")
+      this._document.createTextNode(this._label(hasRows ? "empty_title" : "empty_rows_title"))
     );
     const copy = empty.querySelector(".empty-state-description, .datatable-empty-copy");
     if (copy) {
@@ -815,11 +839,11 @@ export default class DataTable {
     const summary = this._element.querySelector("[data-datatable-results-summary]");
     if (summary) {
       if (totalRows === 0) {
-        summary.textContent = "No results";
+        summary.textContent = this._label("no_results");
       } else {
         const start = (this._currentPage - 1) * this._pageSize + 1;
         const end = Math.min(this._currentPage * this._pageSize, totalRows);
-        summary.textContent = `Showing ${start}-${end} of ${totalRows}`;
+        summary.textContent = this._label("showing", { start, end, total: totalRows });
       }
     }
 
@@ -865,7 +889,7 @@ export default class DataTable {
           button.type = "button";
           button.className = "page-link";
           button.textContent = String(page);
-          button.setAttribute("aria-label", `Go to page ${page}`);
+          button.setAttribute("aria-label", this._label("go_to_page", { page }));
           button.dataset.datatablePageGo = String(page);
           li.appendChild(button);
         }

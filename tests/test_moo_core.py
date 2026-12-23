@@ -432,6 +432,7 @@ class MooCoreTests(CatalogTestCase):
                 "../utilities/scroll_fade",
                 "../utilities/scroll_smooth",
                 "../utilities/motion",
+                "../utilities/external_link",
                 "../layouts/app",
                 "../layouts/page_grid",
                 "../themes/forms",

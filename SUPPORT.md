@@ -4,6 +4,13 @@ Moo UI Core is an open-source Bootstrap component system. This document defines
 the public support boundary for the Core package. It does not cover separate
 platform integrations or commercial products.
 
+Moo UI `2.6.0` adds Logo Cloud, Card Carousel and the `external-link` utility.
+Card Carousel scrolls natively without script; its optional runtime stores
+nothing, makes no request and never moves the cards on its own. Form control
+macros accept a field name and trusted attributes, and every fixed text of
+Data Table can be replaced. The preview certification status remains
+unchanged.
+
 Moo UI `2.5.0` adds the Image Note component: a small sign in an image's corner
 that opens its credit or another short note. It is a native `details` element
 and opens without script. The optional runtime adds Escape, outside dismissal
@@ -237,9 +244,9 @@ conformance pass for that host. The runner needs Python 3 and Playwright
 only; no Moo UI build tooling is involved.
 
 The archive is reproducible byte-for-byte from the repository source at any
-time. The Moo UI 2.5.0 source carries kit contract
+time. The Moo UI 2.6.0 source carries kit contract
 version 1.0; its development archive hashes to SHA-256
-`30dbd1fc553c41462d1bb1b498bf0479735ba966e98b976e9ee5a66218d83e05`.
+`05a727dc9dcca4e4528e152ae8baa3a981592fa5d9bb9f06cd31cad35a269cbc`.
 The [released Moo UI 1.1.0 source](https://github.com/wpmoo-org/ui/releases/tag/v1.1.0)
 archive hashes to SHA-256
 `e4ab6c256ce4e2e1a3a82a42fdfbbf90f5c5871c14d4853fce928546a8cafbac`.

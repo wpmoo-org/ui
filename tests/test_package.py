@@ -38,6 +38,8 @@ EXPECTED_SCSS_SOURCE_FILES = {
     "scss/components/_empty.scss",
     "scss/components/_item.scss",
     "scss/components/_image_note.scss",
+    "scss/components/_logo_cloud.scss",
+    "scss/components/_card_carousel.scss",
     "scss/components/_field.scss",
     "scss/components/_gallery.scss",
     "scss/components/_input.scss",
@@ -97,6 +99,7 @@ EXPECTED_SCSS_SOURCE_FILES = {
     "scss/utilities/_border.scss",
     "scss/utilities/_gallery.scss",
     "scss/utilities/_motion.scss",
+    "scss/utilities/_external_link.scss",
     "scss/utilities/_motion_primitives.scss",
     "scss/utilities/_overlay_scrollbar.scss",
     "scss/utilities/_overlay_scrollbar_native.scss",
@@ -119,6 +122,7 @@ EXPECTED_PACKAGE_FILES = {
     "dist/js/floating-panel.js",
     "dist/js/image-gallery.js",
     "dist/js/image-note.js",
+    "dist/js/card-carousel.js",
     "dist/js/consent.js",
     "dist/js/password-requirements.js",
     "dist/js/toc.js",
@@ -153,6 +157,7 @@ EXPECTED_PACKAGE_EXPORTS = {
     "./floating-panel.js": "./dist/js/floating-panel.js",
     "./image-gallery.js": "./dist/js/image-gallery.js",
     "./image-note.js": "./dist/js/image-note.js",
+    "./card-carousel.js": "./dist/js/card-carousel.js",
     "./consent.js": "./dist/js/consent.js",
     "./password-requirements.js": "./dist/js/password-requirements.js",
     "./toc.js": "./dist/js/toc.js",
@@ -517,6 +522,7 @@ class PackageMetadataTests(unittest.TestCase):
                 "floating-panel.js",
                 "image-gallery.js",
                 "image-note.js",
+                "card-carousel.js",
                 "consent.js",
                 "password-requirements.js",
                 "toc.js",
@@ -745,6 +751,7 @@ import { initSheets } from "@wpmoo/ui/sheet.js";
 import FloatingPanel from "@wpmoo/ui/floating-panel.js";
 import ImageGallery, { initImageGalleries } from "@wpmoo/ui/image-gallery.js";
 import ImageNote, { initImageNotes } from "@wpmoo/ui/image-note.js";
+import CardCarousel, { initCardCarousels } from "@wpmoo/ui/card-carousel.js";
 import ConsentManager, { initConsent, consentRevision } from "@wpmoo/ui/consent.js";
 import PasswordRequirements from "@wpmoo/ui/password-requirements.js";
 import MooUI, {
@@ -762,6 +769,7 @@ import MooUI, {
   FloatingPanel as AggregateFloatingPanel,
   ImageGallery as AggregateImageGallery,
   ImageNote as AggregateImageNote,
+  CardCarousel as AggregateCardCarousel,
   ConsentManager as AggregateConsentManager,
   PasswordRequirements as AggregatePasswordRequirements,
 } from "@wpmoo/ui/moo-ui.js";
@@ -822,6 +830,10 @@ if (
   typeof initImageNotes !== "function" ||
   MooUI.ImageNote !== AggregateImageNote ||
   typeof AggregateImageNote.getOrCreateInstance !== "function" ||
+  typeof CardCarousel.getOrCreateInstance !== "function" ||
+  typeof initCardCarousels !== "function" ||
+  MooUI.CardCarousel !== AggregateCardCarousel ||
+  typeof AggregateCardCarousel.getOrCreateInstance !== "function" ||
   typeof ConsentManager.getOrCreateInstance !== "function" ||
   typeof initConsent !== "function" ||
   typeof consentRevision !== "function" ||
@@ -1057,6 +1069,7 @@ for (const specifier of [
             "floating-panel.js",
             "image-gallery.js",
             "image-note.js",
+            "card-carousel.js",
             "consent.js",
             "password-requirements.js",
             "slider.js",

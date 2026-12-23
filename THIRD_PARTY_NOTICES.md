@@ -78,10 +78,40 @@ The catalog serves its native ESM file and unchanged license separately under
 - **License:** MIT
 - **Source and license:** <https://github.com/kurkle/color/blob/v0.3.4/LICENSE.md>
 
+## Technology logos in the catalog
+
+The Logo Cloud page of the catalog shows these logos to name the
+technologies Moo UI builds on or works with. The files are in
+`site/static/images/logos/` and are not included in the npm package. They
+belong to their owners, who do not endorse Moo UI. Only line endings and
+indentation inside the files were normalised.
+
+- **Bootstrap:** the logo mark of the Bootstrap project, see
+  <https://getbootstrap.com/docs/5.3/about/brand/>.
+- **Astro:** the logo of the Astro project, see <https://astro.build/press/>.
+- **PHP:** the alternative PHP logo Levi Morrison created for PHP.net, from
+  <https://www.php.net/download-logos.php>, and the white file PHP.net shows in
+  its own header. That page states [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  for the PHP logo by Colin Viebrock and names no separate terms for the
+  alternative.
+- **Python:** "Python" and the Python logos are trademarks or registered
+  trademarks of the Python Software Foundation, see
+  <https://www.python.org/psf/trademarks/>.
+- **HTML:** the HTML5 logo by the W3C, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/),
+  see <https://www.w3.org/html/logo/>.
+- **CSS:** the CSS logo of the CSS-Next community group, CC0 1.0, see
+  <https://github.com/CSS-Next/logo.css>.
+- **TypeScript:** the TypeScript logo of Microsoft, see
+  <https://www.typescriptlang.org/branding/>.
+- **JavaScript:** the community logo by Christopher Williams and Manuel Strehl,
+  MIT licensed, see <https://github.com/voodootikigod/logo.js>. The file
+  carries its license text. One example shows it in shades of grey.
+
 ## WPMoo visual assets
 
-WPMoo-generated visual assets, including image assets under `site/static/images/`,
+WPMoo-generated visual assets, including image assets under `site/static/images/`
+other than the technology logos above,
 are original WPMoo work and are not licensed under MIT unless explicitly
 stated. See the
-[repository visual asset license](https://github.com/wpmoo-org/ui/blob/v2.5.0/ASSET_LICENSE.md).
+[repository visual asset license](https://github.com/wpmoo-org/ui/blob/v2.6.0/ASSET_LICENSE.md).
 These assets and their license file are not included in the npm package.

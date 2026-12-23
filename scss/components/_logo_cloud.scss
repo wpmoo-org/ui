@@ -1,0 +1,132 @@
+// Bootstrap has no component for a set of logos: its images scale by width
+// only, so logos of different shapes get different weights, and it has no
+// answer for a logo drawn for white paper on a dark page. Every logo stands in
+// an equal box here and is fitted into it with its own proportions. Sites set
+// the --moo-logo-cloud-* properties on the list, at breakpoints of their own.
+
+/* Logo Cloud */
+.logo-cloud {
+  --moo-logo-cloud-width: #{$moo-logo-cloud-width};
+  --moo-logo-cloud-height: #{$moo-logo-cloud-height};
+  --moo-logo-cloud-columns: #{$moo-logo-cloud-columns};
+  --moo-logo-cloud-sheet-bg: #{$moo-logo-cloud-sheet-bg};
+  display: grid;
+  grid-template-columns: repeat(var(--moo-logo-cloud-columns), minmax(0, 1fr));
+  gap: $moo-logo-cloud-gap-y $moo-logo-cloud-gap-x;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// From here on a strip has room for boxes of their own width.
+.logo-cloud:not(.logo-cloud-grid) {
+  @include media-breakpoint-up(sm) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.logo-cloud > li {
+  max-width: 100%;
+}
+
+.logo-cloud-item {
+  display: flex;
+  align-items: center;
+  height: var(--moo-logo-cloud-height);
+  // The start stays free, so a strip is flush with the text above it. Both
+  // sides together are the room of a light ground.
+  padding-block: $moo-logo-cloud-padding-y;
+  padding-inline: 0 ($moo-logo-cloud-padding-x * 2);
+  border-radius: var(--bs-border-radius);
+  color: inherit;
+  text-decoration: none;
+
+  @include media-breakpoint-up(sm) {
+    width: var(--moo-logo-cloud-width);
+    max-width: 100%;
+  }
+}
+
+.logo-cloud-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.logo-cloud-name {
+  font-weight: $font-weight-medium;
+  line-height: $line-height-sm;
+}
+
+// Equal columns across the whole width; the box fills its column.
+.logo-cloud-grid {
+  --moo-logo-cloud-width: 100%;
+  width: 100%;
+
+  @include media-breakpoint-up(lg) {
+    --moo-logo-cloud-columns: #{$moo-logo-cloud-columns-lg};
+  }
+}
+
+.logo-cloud-grid .logo-cloud-item {
+  justify-content: center;
+  padding-inline: $moo-logo-cloud-padding-x;
+  text-align: center;
+}
+
+.logo-cloud-image-dark {
+  display: none;
+}
+
+// Most logos are drawn for a light ground. In dark mode light and dark change
+// places and the hues are turned back; "screen" then drops a ground inside the
+// file, which is black after the change.
+@media (forced-colors: none) {
+  :scope[data-bs-theme="dark"] .logo-cloud-image {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-mono {
+    filter: grayscale(1) invert(1) contrast(1.15);
+    opacity: .85;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-dark,
+  :scope[data-bs-theme="dark"] .logo-cloud-image-keep,
+  :scope[data-bs-theme="dark"] .logo-cloud-image-sheet {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-light {
+    display: none;
+  }
+
+  :scope[data-bs-theme="dark"] .logo-cloud-image-dark {
+    display: block;
+  }
+
+  // The box becomes the light ground and keeps its size, so nothing moves
+  // between the themes.
+  :scope[data-bs-theme="dark"] .logo-cloud-item:has(> .logo-cloud-image-sheet) {
+    justify-content: center;
+    padding-inline: $moo-logo-cloud-padding-x;
+    background-color: var(--moo-logo-cloud-sheet-bg);
+  }
+}
+
+// System colours can turn the page light or dark against the theme, so every
+// logo then shows its own colours on a light ground.
+@media (forced-colors: active) {
+  .logo-cloud-item:has(> .logo-cloud-image) {
+    justify-content: center;
+    padding-inline: $moo-logo-cloud-padding-x;
+    background-color: var(--moo-logo-cloud-sheet-bg);
+    forced-color-adjust: none;
+  }
+}

@@ -28,6 +28,7 @@ CORE_OUTPUTS = {
     "dist/js/floating-panel.js",
     "dist/js/image-gallery.js",
     "dist/js/image-note.js",
+    "dist/js/card-carousel.js",
     "dist/js/consent.js",
     "dist/js/password-requirements.js",
     "dist/js/toc.js",

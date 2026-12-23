@@ -82,6 +82,8 @@ COMPONENT_MACROS_BY_FILE = {
     "empty.html.jinja": {"empty"},
     "item.html.jinja": {"item", "item_group"},
     "image_note.html.jinja": {"image_note"},
+    "logo_cloud.html.jinja": {"logo_cloud"},
+    "card_carousel.html.jinja": {"card_carousel"},
     "field.html.jinja": {
         "form",
         "field",
@@ -254,15 +256,15 @@ class LayoutRegistryTests(unittest.TestCase):
             ROOT / "src/certification/evidence-inventory.json"
         )
 
-        self.assertEqual(len(components), 49)
-        self.assertEqual(len({entry["slug"] for entry in components}), 49)
-        self.assertEqual(len(evidence_inventory["components"]), 49)
+        self.assertEqual(len(components), 51)
+        self.assertEqual(len({entry["slug"] for entry in components}), 51)
+        self.assertEqual(len(evidence_inventory["components"]), 51)
         self.assertEqual(evidence_inventory["plannedComponents"], [])
         self.assertEqual(
             [entry["slug"] for entry in components],
             [entry["slug"] for entry in evidence_inventory["components"]],
         )
-        self.assertEqual(len(COMPONENT_SOURCE_FILES), 48)
+        self.assertEqual(len(COMPONENT_SOURCE_FILES), 50)
         self.assertIn("field.html.jinja", COMPONENT_SOURCE_FILES)
         self.assertIn("src/includes/field.html.jinja", COMPONENT_MACROS_BY_FILE)
         self.assertIn("form", COMPONENT_MACROS_BY_FILE["field.html.jinja"])

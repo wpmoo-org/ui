@@ -17,6 +17,40 @@ the two for one component. This rule adds no export and needs no release;
 making the aggregate re-export the component modules, so both share one
 instance registry, would be a later Core change.
 
+## 2.6.0 Logo Cloud, Card Carousel, External Link and API Inventory
+
+Logo Cloud adds the `.logo-cloud` namespace without a runtime. Its public
+owner tokens are `--moo-logo-cloud-width`, `--moo-logo-cloud-height`,
+`--moo-logo-cloud-columns` and `--moo-logo-cloud-sheet-bg`. In dark mode
+light and dark of a logo change places by default; `.logo-cloud-image-mono`,
+`-keep`, `-sheet` and the pair `-light` and `-dark` choose another appearance.
+Lines, headings and brand colours around the logos stay with the site.
+
+Card Carousel adds the `.card-carousel` namespace and the optional
+`@wpmoo/ui/card-carousel.js` entrypoint with the default `CardCarousel` class and the
+named `initCardCarousels` helper; the aggregate ESM also exports the class.
+Importing the module does not scan the document. It is not an option of
+Bootstrap's Carousel, which shows one slide, hides the others from assistive
+technology and needs script. The public owner tokens are
+`--moo-card-carousel-columns`, `--moo-card-carousel-gap` and
+`--moo-card-carousel-room`; `data-card-carousel-ready`, `--moo-card-carousel-from` and
+`--moo-card-carousel-share` are internal.
+
+The `external-link` utility draws an arrow after a link's text. Bootstrap's
+`.icon-link` needs an SVG in the markup of every link, which links from
+Markdown do not have. Hosts decide which links take the class and add the text
+for assistive technology.
+
+Input, Select and Textarea gain `name` and `input_attrs`, Input gains nine
+native types, and Data Table gains `labels`. All are additive. Data Table's
+pagination now renders its ellipsis, which was printed as an escape sequence.
+
+From this version on `scripts/record-api-freeze.py` records the public API of
+every version in `src/certification/api-freeze-<version>.json`, and a test
+fails while the current version has none. The versions 2.0.0 to 2.5.0 have no
+inventory. Existing exports and peer ranges are preserved. These additions
+require a minor release; certification remains preview.
+
 ## 2.5.0 Image Note
 
 Image Note adds the `.image-note` namespace, with `.image-note-end` for the

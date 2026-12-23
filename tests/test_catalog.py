@@ -4407,7 +4407,10 @@ class CatalogContractTests(CatalogTestCase):
         release_links.feed(active_release)
         hrefs = {link.get("href") for link in release_links.links}
         for feature_path in (
-            "../components/image-note/",
+            "../components/logo-cloud/",
+            "../components/card-carousel/",
+            "../components/input/",
+            "../components/datatable/",
         ):
             with self.subTest(feature_path=feature_path):
                 self.assertIn(feature_path, hrefs)

@@ -72,6 +72,7 @@ CORE_JS_MODULES = (
     "floating-panel.js",
     "image-gallery.js",
     "image-note.js",
+    "card-carousel.js",
     "consent.js",
     "overlay-scrollbar.js",
     "combobox.js",
@@ -117,6 +118,8 @@ EVIDENCE_FILES = (
     "2026-10-09-empty-evidence.json",
     "2026-11-08-item-evidence.json",
     "2026-12-22-image-note-evidence.json",
+    "2026-12-23-logo-cloud-evidence.json",
+    "2026-12-23-card-carousel-evidence.json",
 )
 ACCEPTED_COMPONENT_EVIDENCE_STATUSES = {
     "preview-passed",
@@ -143,6 +146,8 @@ MOO_MARKUP_EXTENSION_SOURCES = {
     "field": "src/components/field.html.jinja",
     "empty": "src/components/empty.html.jinja",
     "image-note": "src/components/image_note.html.jinja",
+    "logo-cloud": "src/components/logo_cloud.html.jinja",
+    "card-carousel": "src/components/card_carousel.html.jinja",
     "form": "src/components/field.html.jinja",
     "menubar": "src/components/menubar.html.jinja",
     "radio-group": "src/components/radio_group.html.jinja",

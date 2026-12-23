@@ -1,0 +1,65 @@
+{% extends "layouts/catalog.html.jinja" %}
+{% from "components/logo_cloud.html.jinja" import logo_cloud %}
+{% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
+{% from "includes/page-header.html.jinja" import render_page_header with context %}
+{% from "includes/documentation-reference.html.jinja" import render_reference with context %}
+
+{% block content %}
+  {{ render_page_header("Logo Cloud", "Show the logos of members, partners or awards at one weight, as a strip or a grid, in light and dark mode.") }}
+  <div class="moo-component-examples">
+    {% set logos = root_path ~ "assets/images/logos/" %}
+    {% set bootstrap = {"name": "Bootstrap", "href": "https://getbootstrap.com/", "src": logos ~ "bootstrap.svg", "dark_src": logos ~ "bootstrap-white.svg", "width": 512, "height": 408} %}
+    {% set astro = {"name": "Astro", "href": "https://astro.build/", "src": logos ~ "astro.svg", "dark_src": logos ~ "astro-light.svg", "width": 460, "height": 160} %}
+    {% set php = {"name": "PHP", "href": "https://www.php.net/", "src": logos ~ "php.svg", "width": 100, "height": 50, "dark_src": logos ~ "php-white.svg"} %}
+    {% set python = {"name": "Python", "href": "https://www.python.org/", "src": logos ~ "python.svg", "dark": "keep", "width": 111, "height": 135} %}
+    {% set html = {"name": "HTML", "href": "https://developer.mozilla.org/en-US/docs/Web/HTML", "src": logos ~ "html5.svg", "dark": "keep", "width": 512, "height": 512} %}
+    {% set css = {"name": "CSS", "href": "https://developer.mozilla.org/en-US/docs/Web/CSS", "src": logos ~ "css.svg", "dark": "keep", "width": 1000, "height": 1000} %}
+    {% set typescript = {"name": "TypeScript", "href": "https://www.typescriptlang.org/", "src": logos ~ "typescript.svg", "dark": "keep", "width": 256, "height": 256} %}
+    {% set javascript = {"name": "JavaScript", "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "src": logos ~ "javascript.svg", "dark": "keep", "width": 630, "height": 630} %}
+
+    {% set strip %}
+      {{ logo_cloud([bootstrap, astro, php], label="Technologies behind Moo UI") }}
+    {% endset %}
+    {% set usage %}
+      <p>Put the logos in a <code>ul.logo-cloud</code> with an accessible name. Every logo is an <code>img.logo-cloud-image</code> inside <code>.logo-cloud-item</code>, a link or a <code>span</code>. All items are boxes of one size, and each logo is fitted into its box with its own proportions, so a crest and a long word mark carry about the same weight. The <code>alt</code> text is the organisation's name; <code>width</code> and <code>height</code> are the file's own size.</p>
+      <p>Phones show two logos side by side. Set <code>--moo-logo-cloud-width</code> and <code>--moo-logo-cloud-height</code> on the list to change the box, and <code>--moo-logo-cloud-columns</code> to change the columns of phones and of the grid. Lines, frames and headings around the logos stay your own.</p>
+      <p>A logo file with a white ground, such as a JPEG, blends into a dark page. A parent with <code>transform</code>, <code>opacity</code> or <code>filter</code>, as many entrance animations set, stops that and leaves a black box; give the list <code>.bg-body</code> there.</p>
+    {% endset %}
+    {{ render_component_intro(strip, usage, preview_class="moo-example__preview--wide") }}
+
+    {% set grid %}
+      {{ logo_cloud([
+        bootstrap, astro, php, python, html, css, javascript, typescript
+      ], label="Works with", layout="grid") }}
+    {% endset %}
+    {{ render_component_example("logo-cloud", "Logo Cloud", "grid", "Grid", "Add <code>.logo-cloud-grid</code> for equal columns across the whole width, two on phones and four from the large breakpoint. An organisation without a logo file shows its name.", grid, preview_class="moo-example__preview--wide") }}
+
+    {% set dark_mode %}
+      <div class="moo-ui w-100 rounded p-4 bg-body text-body" data-bs-theme="dark">
+        {{ logo_cloud([
+          {"name": "Moo UI", "src": root_path ~ "assets/images/site-header/logo.svg", "width": 32, "height": 32},
+          {"name": "JavaScript", "src": logos ~ "javascript.svg", "dark": "mono", "width": 630, "height": 630},
+          {"name": "TypeScript", "src": logos ~ "typescript.svg", "dark": "keep", "width": 256, "height": 256},
+          {"name": "Python", "src": logos ~ "python.svg", "dark": "sheet", "width": 111, "height": 135}
+        ], label="Logos in dark mode", layout="grid") }}
+      </div>
+    {% endset %}
+    {{ render_component_example("logo-cloud", "Logo Cloud", "dark-mode", "Dark mode", "Most logos are drawn for white paper. In dark mode light and dark change places and the hues stay, so a logo needs no box around it. The other choices, from the second logo on: <code>.logo-cloud-image-mono</code> shows shades of grey, <code>.logo-cloud-image-keep</code> changes nothing, and <code>.logo-cloud-image-sheet</code> puts the unchanged logo on a light ground. When the organisation offers a file for dark grounds, show it with <code>.logo-cloud-image-dark</code> beside <code>.logo-cloud-image-light</code>, as for Bootstrap above. The first two change a brand's colours; use one of the others where the brand does not allow that.", dark_mode, preview_class="moo-example__preview--wide") }}
+
+    {% set arabic %}
+      <div class="w-100" dir="rtl">{{ logo_cloud([bootstrap, astro, php], label="التقنيات وراء Moo UI") }}</div>
+    {% endset %}
+    {% set hebrew %}
+      <div class="w-100" dir="rtl">{{ logo_cloud([bootstrap, astro, php], label="הטכנולוגיות מאחורי Moo UI") }}</div>
+    {% endset %}
+    {{ render_rtl_example("logo-cloud", "The strip starts at the right edge in right-to-left text; the logos themselves are never mirrored.", arabic, hebrew, strip, preview_class="moo-example__preview--wide") }}
+
+    <p class="small text-body-secondary">The names and logos shown here belong to their owners and appear unchanged, except for the JavaScript logo in shades of grey under Dark mode. Showing them does not mean that their owners endorse Moo UI. Sources and terms are in the <a href="https://github.com/wpmoo-org/ui/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+
+    {{ render_reference(
+      "Logo Cloud is a Moo-owned component. Bootstrap scales images by their width only, see",
+      "https://getbootstrap.com/docs/5.3/content/images/",
+      "the Bootstrap Images documentation"
+    ) }}
+  </div>
+{% endblock %}

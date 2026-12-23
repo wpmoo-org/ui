@@ -225,6 +225,18 @@ const release = initImageNotes(document);
 
 See [Image Note](https://ui.wpmoo.org/components/image-note/) for markup.
 
+For Card Carousel, the row scrolls natively without script. The module puts a
+position line and two buttons in place of the scrollbar while cards lie
+outside the row:
+
+```js
+import { initCardCarousels } from "@wpmoo/ui/card-carousel.js";
+const release = initCardCarousels(document);
+// release(); // remove the listeners again
+```
+
+See [Card Carousel](https://ui.wpmoo.org/components/card-carousel/) for markup.
+
 For the Consent block, bind the card once per document. Gated scripts,
 frames and images carry `data-consent-category` and `data-consent-src` and
 are activated only after their category is granted:
@@ -330,6 +342,13 @@ calm.
 
 ## Status And Support
 
+The `2.6.0` minor release adds Logo Cloud, for the logos of partners and
+members in light and dark mode, and Card Carousel, a row of cards that slides
+sideways and works without script. The `external-link` utility marks links that
+leave the site. Input, Select and Textarea accept a field name and attributes,
+Input covers all text-like native types, and every text of Data Table can be
+translated.
+
 The `2.5.0` minor release adds the Image Note component: a photo credit or
 another short note behind a small "i" in the image's corner. It is a native
 `details` element that opens without script; the optional
@@ -387,7 +406,7 @@ paths live in the [Installation guide](https://ui.wpmoo.org/installation/).
 Moo UI source code is MIT licensed. License details live in
 [LICENSE](LICENSE) and the [License page](https://ui.wpmoo.org/license/).
 Third-party distribution details and notices are kept separately in
-[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.5.0/THIRD_PARTY_NOTICES.md).
+[THIRD_PARTY_NOTICES.md](https://github.com/wpmoo-org/ui/blob/v2.6.0/THIRD_PARTY_NOTICES.md).
 Catalog visual assets and their license are repository-only and are not
 included in the npm package. Asset terms live in the
-[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.5.0/ASSET_LICENSE.md).
+[visual asset license](https://github.com/wpmoo-org/ui/blob/v2.6.0/ASSET_LICENSE.md).

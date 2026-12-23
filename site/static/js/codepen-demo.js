@@ -37,6 +37,8 @@
     "field": "Field",
     "form": "Form",
     "image-note": "Image Note",
+    "logo-cloud": "Logo Cloud",
+    "card-carousel": "Card Carousel",
     "input": "Input",
     "input-group": "Input Group",
     "kbd": "Kbd",
@@ -77,6 +79,8 @@
     { slug: "datatable", selector: ".datatable" },
     { slug: "datepicker", selector: "[data-datepicker], [data-datepicker-range], [data-calendar]" },
     { slug: "image-note", selector: "[data-image-note]" },
+    { slug: "logo-cloud", selector: ".logo-cloud" },
+    { slug: "card-carousel", selector: "[data-card-carousel]" },
     { slug: "slider", selector: "[data-slider]" },
     { slug: "dialog", selector: ".modal" },
     { slug: "dropdown-menu", selector: ".dropdown-menu" },
@@ -1151,6 +1155,16 @@
       init: function (module, root) {
         if (module.initImageNotes) {
           module.initImageNotes(root);
+        }
+      }
+    },
+    "card-carousel": {
+      entrypoint: "dist/js/card-carousel.js",
+      selector: "[data-card-carousel]",
+      label: "Card Carousel",
+      init: function (module, root) {
+        if (module.initCardCarousels) {
+          module.initCardCarousels(root);
         }
       }
     },

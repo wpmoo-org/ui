@@ -1,0 +1,84 @@
+{% extends "layouts/catalog.html.jinja" %}
+{% from "components/card.html.jinja" import card %}
+{% from "components/card_carousel.html.jinja" import card_carousel %}
+{% from "includes/example.html.jinja" import render_component_intro, render_component_example, render_rtl_example with context %}
+{% from "includes/page-header.html.jinja" import render_page_header with context %}
+{% from "includes/documentation-reference.html.jinja" import render_reference with context %}
+
+{% macro screen(slug, category, label) %}
+  {% call card(image={"src": example_preview_src(slug, root_path), "alt": ""}) %}
+    <p class="small text-body-secondary mb-1">{{ category }}</p>
+    <h3 class="h6 mb-0"><a class="stretched-link text-reset text-decoration-none" href="{{ site_href("examples/" ~ slug ~ ".html", root_path) }}">{{ label }}</a></h3>
+  {% endcall %}
+{% endmacro %}
+
+{% block content %}
+  {{ render_page_header("Card Carousel", "Lay cards out in one row that slides sideways by swipe, wheel, keyboard or two buttons.") }}
+  <div class="moo-component-examples">
+    {% set basic %}
+      {{ card_carousel([
+        screen("dashboard/overview", "Dashboard", "Overview"),
+        screen("dashboard/tasks", "Dashboard", "Tasks"),
+        screen("marketing/pricing", "Marketing", "Pricing"),
+        screen("settings/profile", "Settings", "Profile"),
+        screen("auth/sign-in", "Auth", "Sign in"),
+        screen("marketing/faq", "Marketing", "FAQ")
+      ], id="example-pages", label="Example pages", previous_label="Previous pages", next_label="Next pages") }}
+    {% endset %}
+    {% set usage %}
+      <p>Put the cards in the items of <code>ul.card-carousel-track</code> inside <code>.card-carousel[data-card-carousel]</code>, and name the group with <code>aria-label</code> or <code>aria-labelledby</code>. The row is a native scroll container with snap points. Swipe, wheel, Tab and the scrollbar work without script, and all cards stay in the page for search and assistive technology.</p>
+      <p>Initialize the optional <code>@wpmoo/ui/card-carousel.js</code> module with <code>initCardCarousels(root)</code>. While cards lie outside the row, it replaces the scrollbar with a line for the part in view and two buttons that move by the cards in view. It hides both again when every card fits. The carousel never moves on its own.</p>
+      <p>One card and the edge of the next show on phones, two cards from the small and three from the large breakpoint. Set <code>--moo-card-carousel-columns</code>, <code>--moo-card-carousel-gap</code> and <code>--moo-card-carousel-room</code> on the root to change that; the room keeps focus rings and shadows inside the row.</p>
+    {% endset %}
+    {{ render_component_intro(basic, usage, preview_class="moo-example__preview--wide") }}
+
+    {% set few %}
+      {{ card_carousel([
+        screen("dashboard/users", "Dashboard", "Users"),
+        screen("settings/appearance", "Settings", "Appearance")
+      ], id="two-pages", label="Two example pages") }}
+    {% endset %}
+    {{ render_component_example("card-carousel", "Card Carousel", "few-cards", "Few cards", "When every card fits, there is nothing to slide: no line, no buttons and no scrollbar.", few, preview_class="moo-example__preview--wide") }}
+
+    {% set arabic %}
+      <div class="w-100" dir="rtl">
+        {{ card_carousel([
+          screen("dashboard/overview", "لوحة التحكم", "نظرة عامة"),
+          screen("dashboard/tasks", "لوحة التحكم", "المهام"),
+          screen("marketing/pricing", "التسويق", "الأسعار"),
+          screen("settings/profile", "الإعدادات", "الملف الشخصي")
+        ], id="pages-ar", label="صفحات الأمثلة", previous_label="الصفحات السابقة", next_label="الصفحات التالية") }}
+      </div>
+    {% endset %}
+    {% set hebrew %}
+      <div class="w-100" dir="rtl">
+        {{ card_carousel([
+          screen("dashboard/overview", "לוח בקרה", "סקירה"),
+          screen("dashboard/tasks", "לוח בקרה", "משימות"),
+          screen("marketing/pricing", "שיווק", "מחירים"),
+          screen("settings/profile", "הגדרות", "פרופיל")
+        ], id="pages-he", label="דפי דוגמה", previous_label="הדפים הקודמים", next_label="הדפים הבאים") }}
+      </div>
+    {% endset %}
+    {% set english %}
+      {{ card_carousel([
+        screen("dashboard/overview", "Dashboard", "Overview"),
+        screen("dashboard/tasks", "Dashboard", "Tasks"),
+        screen("marketing/pricing", "Marketing", "Pricing"),
+        screen("settings/profile", "Settings", "Profile")
+      ], id="pages-en", label="Example pages", previous_label="Previous pages", next_label="Next pages") }}
+    {% endset %}
+    {{ render_rtl_example("card-carousel", "The row starts at the right edge, and the buttons and the line follow the reading direction.", arabic, hebrew, english, preview_class="moo-example__preview--wide") }}
+
+    {{ render_reference(
+      "Card Carousel is a Moo-owned component on CSS scroll snapping. For one slide at a time use Bootstrap's own Carousel, see",
+      "https://getbootstrap.com/docs/5.3/components/carousel/",
+      "the Bootstrap Carousel documentation",
+      extra_references=[{
+        "lead": "How the row settles on a card comes from",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap",
+        "label": "CSS scroll snap"
+      }]
+    ) }}
+  </div>
+{% endblock %}
