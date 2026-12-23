@@ -519,6 +519,7 @@ console.log(JSON.stringify(Object.fromEntries(
             {
                 "_background_color.scss",
                 "_border.scss",
+                "_external_link.scss",
                 "_gallery.scss",
                 "_motion.scss",
                 "_motion_primitives.scss",
@@ -691,6 +692,7 @@ console.log(JSON.stringify(Object.fromEntries(
                 "../utilities/scroll_fade",
                 "../utilities/scroll_smooth",
                 "../utilities/motion",
+                "../utilities/external_link",
                 "../layouts/app",
                 "../layouts/page_grid",
                 "../themes/forms",

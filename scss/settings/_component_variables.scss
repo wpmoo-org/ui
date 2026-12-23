@@ -549,3 +549,7 @@ $moo-image-note-paper: var(--moo-image-note-sign-bg, var(--bs-white)) !default;
 // Bootstrap's focus ring has one colour; this one pairs both sign colours, so
 // it shows on a photo of any colour.
 $moo-image-note-ring-shadow: 0 0 0 $moo-form-focus-ring-width var(--moo-image-note-paper), 0 0 0 calc(#{$moo-form-focus-ring-width} + 2px) var(--moo-image-note-ink) !default;
+
+// External link arrow: Bootstrap has no icon that needs no markup. $black only
+// fills the mask; the arrow takes the link's colour.
+$moo-external-link-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#{$black}' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><path d='M7 17 17 7M8 7h9v9'/></svg>") !default;

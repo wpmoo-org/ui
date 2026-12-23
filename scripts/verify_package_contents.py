@@ -132,6 +132,7 @@ APPROVED_TARBALL_FILES = {
     "scss/utilities/_border.scss",
     "scss/utilities/_gallery.scss",
     "scss/utilities/_motion.scss",
+    "scss/utilities/_external_link.scss",
     "scss/utilities/_motion_primitives.scss",
     "scss/utilities/_overlay_scrollbar.scss",
     "scss/utilities/_overlay_scrollbar_native.scss",

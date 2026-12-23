@@ -1,0 +1,27 @@
+// A small arrow after a link that leaves the site. Bootstrap's .icon-link
+// needs an SVG in the markup of every link and turns the link into a flex box,
+// so a long link no longer wraps inside a paragraph
+// (vendor/bootstrap/scss/helpers/_icon-link.scss). The arrow is drawn in the
+// link's own colour; the text for assistive technology belongs in the markup.
+.external-link::after {
+  display: inline-block;
+  width: .75em;
+  height: .75em;
+  margin-inline-start: .25em;
+  vertical-align: -.05em;
+  content: "";
+  background-color: currentColor;
+  -webkit-mask: escape-svg($moo-external-link-icon) center / contain no-repeat;
+  mask: escape-svg($moo-external-link-icon) center / contain no-repeat;
+}
+
+.external-link:dir(rtl)::after {
+  transform: scaleX(-1);
+}
+
+@media (forced-colors: active) {
+  .external-link::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}

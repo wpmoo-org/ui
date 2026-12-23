@@ -10,6 +10,7 @@
   @include moo-overlay-scrollbar;
   @import "../utilities/scroll_smooth";
   @import "../utilities/motion";
+  @import "../utilities/external_link";
   /* Application layout */
   @import "../layouts/app";
   @import "../layouts/page_grid";
