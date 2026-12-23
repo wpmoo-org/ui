@@ -91,9 +91,10 @@ class CardCarouselBrowserTests(CatalogTestCase):
           return Math.abs(width("centred") - width("flex-parent")) < 1;
         }'''))
 
-        # At the start the previous button is off but keeps its place.
+        # At the start the previous button is off but keeps its place. The pointer
+        # cannot reach a button that is off; the keyboard can.
         expect(previous).to_have_attribute("aria-disabled", "true")
-        previous.click()
+        previous.press("Enter")
         self.assertEqual(position(), 0)
 
         # Next follows the reading direction and ends on a card's edge.
